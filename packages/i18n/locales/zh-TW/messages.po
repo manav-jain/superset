@@ -9608,6 +9608,9 @@ msgstr "隱藏詳情"
 msgid "Hide Details"
 msgstr "隱藏詳情"
 
+msgid "Hide done"
+msgstr "隱藏已完成"
+
 msgid "Hide emails"
 msgstr "隱藏電子郵件"
 
@@ -17930,6 +17933,9 @@ msgstr "顯示裝置工具列"
 
 msgid "Show diff panel"
 msgstr "顯示差異面板"
+
+msgid "Show done"
+msgstr "顯示已完成"
 
 msgid "Show emails"
 msgstr "顯示電子郵件"

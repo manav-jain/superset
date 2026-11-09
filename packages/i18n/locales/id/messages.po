@@ -9608,6 +9608,9 @@ msgstr "Sembunyikan detail"
 msgid "Hide Details"
 msgstr "Sembunyikan Detail"
 
+msgid "Hide done"
+msgstr "Sembunyikan yang selesai"
+
 msgid "Hide emails"
 msgstr "Sembunyikan email"
 
@@ -17930,6 +17933,9 @@ msgstr "Tampilkan toolbar perangkat"
 
 msgid "Show diff panel"
 msgstr "Tampilkan panel diff"
+
+msgid "Show done"
+msgstr "Tampilkan yang selesai"
 
 msgid "Show emails"
 msgstr "Tampilkan email"

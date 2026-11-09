@@ -8,7 +8,6 @@ interface ChecklistRowProps {
 	disabled: boolean;
 	onDoneChange: (done: boolean) => void;
 	leading?: ReactNode;
-	trailing?: ReactNode;
 }
 
 export function ChecklistRow({
@@ -17,11 +16,10 @@ export function ChecklistRow({
 	disabled,
 	onDoneChange,
 	leading,
-	trailing,
 }: ChecklistRowProps) {
 	const id = useId();
 	return (
-		<div className="flex items-start gap-2 rounded-sm px-1.5 py-1 hover:bg-muted/50">
+		<div className="flex items-start gap-2 rounded-sm px-1.5 py-0.5 hover:bg-muted/50">
 			{leading}
 			<Checkbox
 				id={id}
@@ -32,14 +30,14 @@ export function ChecklistRow({
 			/>
 			<label
 				htmlFor={id}
+				title={text}
 				className={cn(
-					"min-w-0 flex-1 cursor-pointer break-words leading-4",
+					"min-w-0 flex-1 cursor-pointer truncate leading-4",
 					done && "text-muted-foreground line-through",
 				)}
 			>
 				{text}
 			</label>
-			{trailing}
 		</div>
 	);
 }

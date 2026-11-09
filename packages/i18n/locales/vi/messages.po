@@ -9608,6 +9608,9 @@ msgstr "Ẩn chi tiết"
 msgid "Hide Details"
 msgstr "Ẩn chi tiết"
 
+msgid "Hide done"
+msgstr "Ẩn mục đã xong"
+
 msgid "Hide emails"
 msgstr "Ẩn email"
 
@@ -17930,6 +17933,9 @@ msgstr "Hiện thanh công cụ thiết bị"
 
 msgid "Show diff panel"
 msgstr "Hiện khung diff"
+
+msgid "Show done"
+msgstr "Hiện mục đã xong"
 
 msgid "Show emails"
 msgstr "Hiện email"

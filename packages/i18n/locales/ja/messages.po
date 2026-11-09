@@ -9608,6 +9608,9 @@ msgstr "詳細を隠す"
 msgid "Hide Details"
 msgstr "詳細を隠す"
 
+msgid "Hide done"
+msgstr "完了を非表示"
+
 msgid "Hide emails"
 msgstr "メールを隠す"
 
@@ -17930,6 +17933,9 @@ msgstr "デバイスツールバーを表示"
 
 msgid "Show diff panel"
 msgstr "差分パネルを表示"
+
+msgid "Show done"
+msgstr "完了を表示"
 
 msgid "Show emails"
 msgstr "メールを表示"

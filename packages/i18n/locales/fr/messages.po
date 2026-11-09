@@ -9608,6 +9608,9 @@ msgstr "Masquer les détails"
 msgid "Hide Details"
 msgstr "Masquer les détails"
 
+msgid "Hide done"
+msgstr "Masquer les terminées"
+
 msgid "Hide emails"
 msgstr "Masquer les e-mails"
 
@@ -17930,6 +17933,9 @@ msgstr "Afficher la barre d'appareils"
 
 msgid "Show diff panel"
 msgstr "Afficher le panneau de diff"
+
+msgid "Show done"
+msgstr "Afficher les terminées"
 
 msgid "Show emails"
 msgstr "Afficher les e-mails"
