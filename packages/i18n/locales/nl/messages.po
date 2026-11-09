@@ -9611,6 +9611,9 @@ msgstr "Details verbergen"
 msgid "Hide Details"
 msgstr "Details verbergen"
 
+msgid "Hide done"
+msgstr "Afgeronde verbergen"
+
 msgid "Hide emails"
 msgstr "E-mails verbergen"
 
@@ -17936,6 +17939,9 @@ msgstr "Apparaatbalk tonen"
 
 msgid "Show diff panel"
 msgstr "Diff-paneel tonen"
+
+msgid "Show done"
+msgstr "Afgeronde tonen"
 
 msgid "Show emails"
 msgstr "E-mails tonen"

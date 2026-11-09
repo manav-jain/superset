@@ -9611,6 +9611,9 @@ msgstr "Ayrıntıları gizle"
 msgid "Hide Details"
 msgstr "Ayrıntıları gizle"
 
+msgid "Hide done"
+msgstr "Tamamlananları gizle"
+
 msgid "Hide emails"
 msgstr "E-postaları gizle"
 
@@ -17936,6 +17939,9 @@ msgstr "Cihaz araç çubuğunu göster"
 
 msgid "Show diff panel"
 msgstr "Fark panelini göster"
+
+msgid "Show done"
+msgstr "Tamamlananları göster"
 
 msgid "Show emails"
 msgstr "E-postaları göster"

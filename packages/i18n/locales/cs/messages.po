@@ -9611,6 +9611,9 @@ msgstr "Skrýt podrobnosti"
 msgid "Hide Details"
 msgstr "Skrýt podrobnosti"
 
+msgid "Hide done"
+msgstr "Skrýt hotové"
+
 msgid "Hide emails"
 msgstr "Skrýt e-maily"
 
@@ -17936,6 +17939,9 @@ msgstr "Zobrazit panel zařízení"
 
 msgid "Show diff panel"
 msgstr "Zobrazit panel rozdílů"
+
+msgid "Show done"
+msgstr "Zobrazit hotové"
 
 msgid "Show emails"
 msgstr "Zobrazit e-maily"

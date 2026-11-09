@@ -1,10 +1,13 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { workspaceTrpc } from "@superset/workspace-client";
+import { useState } from "react";
 import { ChecklistItems } from "./components/ChecklistItems";
 
 /** The checklist the workspace's agent keeps with `superset ws checklist set`. */
 export function WorkspaceChecklist({ workspaceId }: { workspaceId: string }) {
+	const { t } = useLingui();
 	const { data: checklist } = useWorkspaceChecklist(workspaceId);
+	const [showDone, setShowDone] = useState(false);
 	const utils = workspaceTrpc.useUtils();
 	const save = workspaceTrpc.workspace.setChecklist.useMutation({
 		onSuccess: (saved) =>
@@ -29,7 +32,10 @@ export function WorkspaceChecklist({ workspaceId }: { workspaceId: string }) {
 	}
 
 	const { items, updatedAt } = checklist;
-	const entries = items.flatMap((item) => [item, ...item.children]);
+	// A group header is not a task: only items without sub-items count.
+	const entries = items.flatMap((item) =>
+		item.children.length > 0 ? item.children : [item],
+	);
 	const doneCount = entries.filter((entry) => entry.done).length;
 	const total = entries.length;
 
@@ -53,13 +59,27 @@ export function WorkspaceChecklist({ workspaceId }: { workspaceId: string }) {
 
 	return (
 		<div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto p-2 text-xs">
-			<div className="px-1.5 pb-1 text-muted-foreground">
-				<Trans>
-					{doneCount} of {total} done
-				</Trans>
+			<div className="flex items-center justify-between gap-2 px-1.5 pb-1 text-muted-foreground">
+				<span>
+					<Trans>
+						{doneCount} of {total} done
+					</Trans>
+				</span>
+				{doneCount > 0 && (
+					<button
+						type="button"
+						onClick={() => setShowDone((current) => !current)}
+						className="shrink-0 hover:text-foreground"
+					>
+						{showDone
+							? t({ message: "Hide done" })
+							: t({ message: "Show done" })}
+					</button>
+				)}
 			</div>
 			<ChecklistItems
 				items={items}
+				showDone={showDone}
 				disabled={save.isPending}
 				onDoneChange={setDone}
 			/>

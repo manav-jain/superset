@@ -9611,6 +9611,9 @@ msgstr "Hide details"
 msgid "Hide Details"
 msgstr "Hide Details"
 
+msgid "Hide done"
+msgstr "Hide done"
+
 msgid "Hide emails"
 msgstr "Hide emails"
 
@@ -17936,6 +17939,9 @@ msgstr "Show device toolbar"
 
 msgid "Show diff panel"
 msgstr "Show diff panel"
+
+msgid "Show done"
+msgstr "Show done"
 
 msgid "Show emails"
 msgstr "Show emails"

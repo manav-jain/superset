@@ -9611,6 +9611,9 @@ msgstr "상세 정보 숨기기"
 msgid "Hide Details"
 msgstr "상세 정보 숨기기"
 
+msgid "Hide done"
+msgstr "완료 항목 숨기기"
+
 msgid "Hide emails"
 msgstr "이메일 숨기기"
 
@@ -17936,6 +17939,9 @@ msgstr "기기 툴바 표시"
 
 msgid "Show diff panel"
 msgstr "차이 패널 표시"
+
+msgid "Show done"
+msgstr "완료 항목 표시"
 
 msgid "Show emails"
 msgstr "이메일 표시"

@@ -9605,6 +9605,9 @@ msgstr "Приховати подробиці"
 msgid "Hide Details"
 msgstr "Приховати подробиці"
 
+msgid "Hide done"
+msgstr "Приховати виконані"
+
 msgid "Hide emails"
 msgstr "Приховати адреси електронної пошти"
 
@@ -17930,6 +17933,9 @@ msgstr "Показати панель пристрою"
 
 msgid "Show diff panel"
 msgstr "Показати панель diff"
+
+msgid "Show done"
+msgstr "Показати виконані"
 
 msgid "Show emails"
 msgstr "Показати електронні адреси"
