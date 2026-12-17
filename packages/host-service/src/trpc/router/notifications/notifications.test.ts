@@ -191,6 +191,31 @@ function createDbContext({
 }
 
 describe("notificationsRouter.hook", () => {
+	it("answers Claude's next prompt with the renamed workspace's title, once", async () => {
+		const { ctx, terminalAgentStore } = createContext("workspace-1");
+		const caller = notificationsRouter.createCaller(ctx);
+		const send = (eventType: string) =>
+			caller.hook({
+				terminalId: "terminal-1",
+				eventType,
+				agent: { agentId: "claude", sessionId: "session-1" },
+			});
+		await send("Start");
+		terminalAgentStore.queueSessionTitle("workspace-1", "New name");
+
+		// Only a submitted prompt can carry a title back to Claude.
+		expect(await send("PostToolUse")).toEqual({
+			success: true,
+			ignored: false,
+		});
+		expect(await send("Start")).toEqual({
+			success: true,
+			ignored: false,
+			sessionTitle: "New name",
+		});
+		expect(await send("Start")).toEqual({ success: true, ignored: false });
+	});
+
 	it("routes subagent events to the roster without a lifecycle broadcast or session capture", async () => {
 		const {
 			ctx,

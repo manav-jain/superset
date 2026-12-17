@@ -69,15 +69,16 @@ async function runNotifyHookAsync(
 		stdout: "pipe",
 		stderr: "pipe",
 	});
-	const [exitCode, stderr] = await Promise.all([
+	const [exitCode, stdout, stderr] = await Promise.all([
 		proc.exited,
+		new Response(proc.stdout).text(),
 		new Response(proc.stderr).text(),
 	]);
-	return { exitCode, stderr };
+	return { exitCode, stdout, stderr };
 }
 
 /** Fake host-service answering notifications.hook like the real router. */
-function fakeHostService(ignored: boolean) {
+function fakeHostService(ignored: boolean, sessionTitle?: string) {
 	const requests: Array<{ json: Record<string, unknown> }> = [];
 	const server = Bun.serve({
 		hostname: "127.0.0.1",
@@ -85,7 +86,7 @@ function fakeHostService(ignored: boolean) {
 		fetch: async (req) => {
 			requests.push((await req.json()) as (typeof requests)[number]);
 			return Response.json({
-				result: { data: { json: { success: true, ignored } } },
+				result: { data: { json: { success: true, ignored, sessionTitle } } },
 			});
 		},
 	});
@@ -113,7 +114,36 @@ function writeHookManifest(home: string, orgId: string, endpoint: string) {
 
 describe("getNotifyScriptContent", () => {
 	it("bumps the notify hook marker when hook semantics change", () => {
-		expect(NOTIFY_SCRIPT_MARKER).toBe("# Superset agent notification hook v21");
+		expect(NOTIFY_SCRIPT_MARKER).toBe("# Superset agent notification hook v22");
+	});
+
+	it("passes the host's session title to Claude and prints nothing without one", async () => {
+		const prompt = async (title?: string) => {
+			const host = fakeHostService(false, title);
+			try {
+				const { exitCode, stdout } = await runNotifyHookAsync(
+					{ hook_event_name: "UserPromptSubmit", session_id: "s" },
+					{
+						SUPERSET_AGENT_ID: "claude",
+						SUPERSET_HOOK_HARNESS: "claude",
+						SUPERSET_HOST_AGENT_HOOK_URL: host.url,
+					},
+				);
+				expect(exitCode).toBe(0);
+				return stdout;
+			} finally {
+				host.stop();
+			}
+		};
+
+		const title = 'Fix "quotes" \\ and 50% é 🚂 {x}';
+		expect(JSON.parse(await prompt(title))).toEqual({
+			hookSpecificOutput: {
+				hookEventName: "UserPromptSubmit",
+				sessionTitle: title,
+			},
+		});
+		expect(await prompt()).toBe("");
 	});
 
 	it("forwards the main session's transcript path with its identity", async () => {
