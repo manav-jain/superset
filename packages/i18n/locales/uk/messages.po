@@ -304,7 +304,7 @@ msgstr "{0, plural, one {Створення # робочого простору.
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Видалити # автоматизацію назавжди?} few {Видалити # автоматизації назавжди?} many {Видалити # автоматизацій назавжди?} other {Видалити # автоматизації назавжди?}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {Видалити # робочий простір?} few {Видалити # робочі простори?} many {Видалити # робочих просторів?} other {Видалити # робочого простору?}}"
 
@@ -22022,6 +22022,9 @@ msgstr "Працював {0} хв {1} с"
 
 msgid "Worked for {seconds}s"
 msgstr "Працював {seconds} с"
+
+msgid "Workers deleted too:"
+msgstr "Також буде видалено воркерів:"
 
 msgid "Workflow run completed…"
 msgstr "Запуск workflow завершено…"

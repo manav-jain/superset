@@ -46,6 +46,13 @@ export type DestroyWorkspacePreview =
 			/** Local workspace: only the record goes; files and branches stay.
 			 * Absent from hosts that predate local workspaces. */
 			sharesProjectCheckout?: boolean;
+			/** Live workers the delete takes along, their state already counted in
+			 * the flags above. Absent from hosts that leave workers alone. */
+			workers?: {
+				id: string;
+				hasChanges: boolean;
+				hasUnpushedCommits: boolean;
+			}[];
 	  }
 	| {
 			canDelete: false;

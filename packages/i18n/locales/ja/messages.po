@@ -310,7 +310,7 @@ msgstr "{0, plural, one {#件のワークスペースを作成中...} other {#�
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {#件のオートメーションを完全に削除しますか？} other {#件のオートメーションを完全に削除しますか？}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {#件のワークスペースを削除しますか?} other {#件のワークスペースを削除しますか?}}"
 
@@ -22028,6 +22028,9 @@ msgstr "作業時間 {0}分{1}秒"
 
 msgid "Worked for {seconds}s"
 msgstr "作業時間 {seconds}秒"
+
+msgid "Workers deleted too:"
+msgstr "次のワーカーも削除されます:"
 
 msgid "Workflow run completed…"
 msgstr "ワークフロー実行完了…"

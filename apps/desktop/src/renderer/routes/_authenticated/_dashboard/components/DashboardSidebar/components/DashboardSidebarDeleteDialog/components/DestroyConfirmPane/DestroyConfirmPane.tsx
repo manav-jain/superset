@@ -18,6 +18,13 @@ interface DestroyConfirmPaneProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	workspaceName: string;
+	/** Workers nested under this workspace, deleted with it. */
+	workers: {
+		id: string;
+		name: string;
+		hasChanges: boolean;
+		hasUnpushedCommits: boolean;
+	}[];
 	/** Session workspaces delete a managed folder; no branch to offer. */
 	isSession?: boolean;
 	/** Local workspaces live on the project's checkout: only the workspace
@@ -37,6 +44,7 @@ export function DestroyConfirmPane({
 	open,
 	onOpenChange,
 	workspaceName,
+	workers,
 	isSession = false,
 	sharesProjectCheckout = false,
 	deleteBranch,
@@ -80,6 +88,32 @@ export function DestroyConfirmPane({
 						)}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
+				{workers.length > 0 && (
+					<div className="min-w-0 px-4 pb-2 text-xs">
+						<Trans>Workers deleted too:</Trans>
+						<ul className="mt-1 max-h-36 space-y-1 overflow-y-auto rounded-md bg-muted/60 px-2.5 py-2">
+							{workers.map((worker) => (
+								<li
+									key={worker.id}
+									className="flex min-w-0 items-start justify-between gap-3"
+								>
+									<span className="min-w-0 truncate">{worker.name}</span>
+									{(worker.hasChanges || worker.hasUnpushedCommits) && (
+										<span className="shrink-0 text-right text-yellow-700 dark:text-yellow-400">
+											{worker.hasChanges && worker.hasUnpushedCommits ? (
+												<Trans>Uncommitted · Unpushed</Trans>
+											) : worker.hasChanges ? (
+												<Trans>Uncommitted</Trans>
+											) : (
+												<Trans>Unpushed</Trans>
+											)}
+										</span>
+									)}
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
 				<div className="px-4 pb-2">
 					<div
 						className={
@@ -109,7 +143,8 @@ export function DestroyConfirmPane({
 						</div>
 					</div>
 				)}
-				{!isSession && !sharesProjectCheckout && (
+				{/* Workers can have branches even when their master has none. */}
+				{((!isSession && !sharesProjectCheckout) || workers.length > 0) && (
 					<div className="px-4 pb-2">
 						<div className="flex items-center gap-2">
 							<Checkbox
@@ -123,7 +158,11 @@ export function DestroyConfirmPane({
 								htmlFor={checkboxId}
 								className="text-xs text-muted-foreground cursor-pointer select-none"
 							>
-								<Trans>Also delete local branch</Trans>
+								{workers.length > 0 ? (
+									<Trans>Also delete local branches</Trans>
+								) : (
+									<Trans>Also delete local branch</Trans>
+								)}
 							</Label>
 						</div>
 					</div>

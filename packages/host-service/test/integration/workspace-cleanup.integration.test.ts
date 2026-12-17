@@ -558,6 +558,115 @@ describe("workspaceCleanup.destroy integration", () => {
 		expect(remaining[0]?.archivedAt).not.toBeNull();
 	});
 
+	describe("a master with workers", () => {
+		/** The feature worktree becomes the master, with a worker and a worker's worker. */
+		async function addWorkers() {
+			const add = async (name: string, parentWorkspaceId: string) => {
+				const worktreePath = join(scenario.repo.repoPath, ".worktrees", name);
+				await scenario.repo.git.raw([
+					"worktree",
+					"add",
+					"-b",
+					name,
+					worktreePath,
+				]);
+				const { id } = seedWorkspace(scenario.host, {
+					projectId: scenario.projectId,
+					worktreePath,
+					branch: name,
+				});
+				scenario.host.db
+					.update(workspaces)
+					.set({ parentWorkspaceId })
+					.where(eq(workspaces.id, id))
+					.run();
+				return { id, worktreePath };
+			};
+			const worker = await add("worker", scenario.featureWorkspaceId);
+			const nested = await add("nested", worker.id);
+			return { worker, nested };
+		}
+		const liveIds = () =>
+			scenario.host.db
+				.select()
+				.from(workspaces)
+				.all()
+				.filter((row) => row.archivedAt == null)
+				.map((row) => row.id);
+
+		test("takes its workers, nested ones included, and nothing else", async () => {
+			const { worker, nested } = await addWorkers();
+			await scenario.host.trpc.workspace.delete.mutate({
+				id: scenario.featureWorkspaceId,
+			});
+			expect(liveIds()).toEqual([scenario.workspaceId]);
+			for (const path of [
+				scenario.worktreePath,
+				worker.worktreePath,
+				nested.worktreePath,
+			])
+				expect(existsSync(path)).toBe(false);
+		});
+
+		test("deleting a worker leaves its master", async () => {
+			const { worker } = await addWorkers();
+			await scenario.host.trpc.workspace.delete.mutate({ id: worker.id });
+			expect(liveIds().sort()).toEqual(
+				[scenario.workspaceId, scenario.featureWorkspaceId].sort(),
+			);
+		});
+
+		test("a worker's unsaved work blocks an unconfirmed delete before anything goes", async () => {
+			const { worker, nested } = await addWorkers();
+			writeFileSync(join(worker.worktreePath, "wip.txt"), "unsaved");
+			const before = liveIds();
+
+			// The CLI forces the workspace it names, never that one's workers.
+			await expect(
+				scenario.host.trpc.workspace.delete.mutate({
+					id: scenario.featureWorkspaceId,
+				}),
+			).rejects.toThrow(`Nothing was deleted`);
+			await expect(
+				scenario.host.trpc.workspaceCleanup.destroy.mutate({
+					workspaceId: scenario.featureWorkspaceId,
+				}),
+			).rejects.toMatchObject({ data: { code: "PRECONDITION_FAILED" } });
+			expect(liveIds()).toEqual(before);
+			expect(existsSync(nested.worktreePath)).toBe(true);
+
+			// The dialog shows which worker it is, and confirming deletes them all.
+			const preview = await scenario.host.trpc.workspaceCleanup.inspect.query({
+				workspaceId: scenario.featureWorkspaceId,
+			});
+			expect(preview).toMatchObject({ canDelete: true, hasChanges: true });
+			expect(
+				preview.canDelete &&
+					preview.workers
+						.filter((state) => state.hasChanges)
+						.map((state) => state.id),
+			).toEqual([worker.id]);
+			await scenario.host.trpc.workspaceCleanup.destroy.mutate({
+				workspaceId: scenario.featureWorkspaceId,
+				force: true,
+			});
+			expect(liveIds()).toEqual([scenario.workspaceId]);
+		});
+
+		test("repeating the delete of an archived master leaves live workers alone", async () => {
+			const { worker } = await addWorkers();
+			scenario.host.db
+				.update(workspaces)
+				.set({ archivedAt: 1, archiveReason: "deleted" })
+				.where(eq(workspaces.id, scenario.featureWorkspaceId))
+				.run();
+			await scenario.host.trpc.workspace.delete.mutate({
+				id: scenario.featureWorkspaceId,
+			});
+			expect(liveIds()).toContain(worker.id);
+		});
+	});
+
 	test("returns success when no local workspace row exists", async () => {
 		await scenario.dispose();
 		const fresh = await createBasicScenario();
