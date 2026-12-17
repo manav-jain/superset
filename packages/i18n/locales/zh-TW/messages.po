@@ -310,7 +310,7 @@ msgstr "{0, plural, one {正在建立#個工作區...} other {正在建立#個�
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {永久刪除 # 個自動化？} other {永久刪除 # 個自動化？}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {刪除#個工作區？} other {刪除#個工作區？}}"
 
@@ -22028,6 +22028,9 @@ msgstr "用時 {0} 分 {1} 秒"
 
 msgid "Worked for {seconds}s"
 msgstr "用時 {seconds} 秒"
+
+msgid "Workers deleted too:"
+msgstr "以下子工作區也會被刪除："
 
 msgid "Workflow run completed…"
 msgstr "工作流執行完成…"

@@ -310,7 +310,7 @@ msgstr "{0, plural, one {워크스페이스 #개 만드는 중...} other {워크
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {자동화 #개를 영구적으로 삭제할까요?} other {자동화 #개를 영구적으로 삭제할까요?}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {워크스페이스 #개를 삭제할까요?} other {워크스페이스 #개를 삭제할까요?}}"
 
@@ -22028,6 +22028,9 @@ msgstr "{0}분 {1}초 동안 작업함"
 
 msgid "Worked for {seconds}s"
 msgstr "{seconds}초 동안 작업함"
+
+msgid "Workers deleted too:"
+msgstr "함께 삭제되는 워커:"
 
 msgid "Workflow run completed…"
 msgstr "워크플로 실행 완료…"

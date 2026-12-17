@@ -310,7 +310,7 @@ msgstr "{0, plural, one {Đang tạo # workspace...} other {Đang tạo # worksp
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Xóa vĩnh viễn # tự động hóa?} other {Xóa vĩnh viễn # tự động hóa?}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {Xóa # workspace?} other {Xóa # workspace?}}"
 
@@ -22028,6 +22028,9 @@ msgstr "Đã chạy {0} phút {1} giây"
 
 msgid "Worked for {seconds}s"
 msgstr "Đã chạy {seconds} giây"
+
+msgid "Workers deleted too:"
+msgstr "Các worker cũng bị xóa:"
 
 msgid "Workflow run completed…"
 msgstr "Workflow chạy xong…"

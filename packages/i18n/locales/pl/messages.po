@@ -310,7 +310,7 @@ msgstr "{0, plural, one {Tworzenie # obszaru roboczego...} few {Tworzenie # obsz
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Trwale usunąć # automatyzację?} few {Trwale usunąć # automatyzacje?} many {Trwale usunąć # automatyzacji?} other {Trwale usunąć # automatyzacji?}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {Usunąć # obszar roboczy?} few {Usunąć # obszary robocze?} many {Usunąć # obszarów roboczych?} other {Usunąć # obszaru roboczego?}}"
 
@@ -22028,6 +22028,9 @@ msgstr "Pracował {0} min {1} s"
 
 msgid "Worked for {seconds}s"
 msgstr "Pracował {seconds} s"
+
+msgid "Workers deleted too:"
+msgstr "Usunięte zostaną też workery:"
 
 msgid "Workflow run completed…"
 msgstr "Przebieg workflow zakończony…"

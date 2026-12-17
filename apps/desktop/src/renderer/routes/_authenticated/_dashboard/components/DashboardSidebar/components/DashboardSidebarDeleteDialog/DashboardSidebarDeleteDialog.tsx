@@ -10,7 +10,7 @@ interface DashboardSidebarDeleteDialogProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	/** Fires after a successful destroy (any warnings reported via toast). */
-	onDeleted?: () => void;
+	onDeleted?: (workspaceIds: string[]) => void;
 }
 
 /**
@@ -32,6 +32,7 @@ export function DashboardSidebarDeleteDialog({
 		hostWorkspaces.find((workspace) => workspace.id === workspaceId)?.type ===
 		"session";
 	const {
+		workers,
 		deleteBranch,
 		setDeleteBranch,
 		hasChanges,
@@ -73,6 +74,7 @@ export function DashboardSidebarDeleteDialog({
 			open={open}
 			onOpenChange={handleOpenChange}
 			workspaceName={workspaceName}
+			workers={workers}
 			isSession={isSession}
 			sharesProjectCheckout={sharesProjectCheckout}
 			deleteBranch={deleteBranch}
