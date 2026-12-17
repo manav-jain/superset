@@ -139,6 +139,9 @@ export class TerminalAgentStore extends EventEmitter {
 		string,
 		Map<string, TerminalSubagent>
 	>();
+	// ponytail: in memory, so a host restart before the next prompt drops the
+	// title and the session keeps its old name; persist it if that ever bites.
+	private readonly pendingTitleByTerminal = new Map<string, string>();
 	private readonly persistence: TerminalAgentBindingPersistence | undefined;
 
 	constructor(persistence?: TerminalAgentBindingPersistence) {
@@ -506,6 +509,31 @@ export class TerminalAgentStore extends EventEmitter {
 		if (this.persistence?.getEnded?.(terminalId)) return undefined;
 		const binding = this.byTerminal.get(terminalId);
 		return binding && this.withRuntimeState(binding);
+	}
+
+	/**
+	 * The workspace was renamed: give its Claude session the same name on its
+	 * next prompt. Only when that session is the workspace's only one; with
+	 * several, one name cannot describe them all.
+	 */
+	queueSessionTitle(workspaceId: string, title: string): void {
+		const sessions = this.listByWorkspace(workspaceId, { agentId: "claude" });
+		// An earlier rename still waiting for its prompt is out of date now.
+		for (const { terminalId } of sessions)
+			this.pendingTitleByTerminal.delete(terminalId);
+		if (sessions.length === 1 && sessions[0])
+			this.pendingTitleByTerminal.set(sessions[0].terminalId, title);
+	}
+
+	/** Hands the queued title over once, so a later `/rename` sticks. */
+	takeSessionTitle(terminalId: string): string | undefined {
+		const title = this.pendingTitleByTerminal.get(terminalId);
+		if (title === undefined) return undefined;
+		this.pendingTitleByTerminal.delete(terminalId);
+		const workspaceId = this.get(terminalId)?.workspaceId;
+		if (!workspaceId) return undefined;
+		const sessions = this.listByWorkspace(workspaceId, { agentId: "claude" });
+		return sessions.length === 1 ? title : undefined;
 	}
 
 	listByWorkspace(

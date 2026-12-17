@@ -5,6 +5,7 @@ import { drizzle } from "drizzle-orm/bun-sqlite";
 import { migrate } from "drizzle-orm/bun-sqlite/migrator";
 import * as schema from "../../../db/schema";
 import type { WorkspaceChangedMessage } from "../../../events/types";
+import { TerminalAgentStore } from "../../../terminal-agents";
 import type { HostServiceContext } from "../../../types";
 import { workspaceRouter } from "./workspace";
 
@@ -22,8 +23,10 @@ function createCaller() {
 			.run();
 	}
 	const messages: Omit<WorkspaceChangedMessage, "type">[] = [];
+	const terminalAgentStore = new TerminalAgentStore();
 	const ctx = {
 		db,
+		terminalAgentStore,
 		isAuthenticated: true,
 		organizationId: "org",
 		userId: null,
@@ -32,7 +35,11 @@ function createCaller() {
 				messages.push(message),
 		},
 	} as unknown as HostServiceContext;
-	return { caller: workspaceRouter.createCaller(ctx), messages };
+	return {
+		caller: workspaceRouter.createCaller(ctx),
+		messages,
+		terminalAgentStore,
+	};
 }
 
 describe("workspace.update parentWorkspaceId", () => {
@@ -52,6 +59,26 @@ describe("workspace.update parentWorkspaceId", () => {
 
 		await caller.update({ id: WORKER, parentWorkspaceId: null });
 		expect(messages.at(-1)?.workspace?.parentWorkspaceId).toBeNull();
+	});
+});
+
+describe("workspace.update name", () => {
+	it("queues the new name for the workspace's Claude session, not an unchanged one", async () => {
+		const { caller, terminalAgentStore } = createCaller();
+		terminalAgentStore.recordEvent({
+			terminalId: "t1",
+			workspaceId: MASTER,
+			eventType: "Attached",
+			agentId: "claude",
+			occurredAt: 1,
+		});
+
+		await caller.update({ id: MASTER, name: "New name" });
+		expect(terminalAgentStore.takeSessionTitle("t1")).toBe("New name");
+
+		await caller.update({ id: MASTER, name: "New name" });
+		await caller.update({ id: MASTER, taskId: null });
+		expect(terminalAgentStore.takeSessionTitle("t1")).toBeUndefined();
 	});
 });
 

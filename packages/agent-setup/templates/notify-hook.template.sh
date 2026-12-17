@@ -270,7 +270,13 @@ esac
 
 if [ -n "$SUPERSET_TERMINAL_ID" ]; then
   dispatch_to_host "{\"json\":{\"terminalId\":\"$(json_escape "$SUPERSET_TERMINAL_ID")\",\"eventType\":\"$(json_escape "$EVENT_TYPE")\",\"agent\":{\"agentId\":\"$(json_escape "$AGENT_ID")\",\"sessionId\":\"$(json_escape "$SESSION_ID")\"}$PREVIEW_FIELD$ACCOUNT_FIELD$TRANSCRIPT_FIELD$LAUNCH_FIELD$ATTRIBUTION_FIELD}}"
-  [ "$HOOK_ACCEPTED" = "1" ] && exit 0
+  if [ "$HOOK_ACCEPTED" = "1" ]; then
+    # The workspace was renamed: the host answers Claude's next prompt with the
+    # new session title. Passed on as the JSON string it arrived as.
+    SESSION_TITLE=$(printf '%s' "$BODY" | grep -oE '"sessionTitle"[[:space:]]*:[[:space:]]*"(\\.|[^"\\])*"' | head -n 1 | sed -E 's/^[^:]*:[[:space:]]*//')
+    [ -n "$SESSION_TITLE" ] && printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","sessionTitle":%s}}\n' "$SESSION_TITLE"
+    exit 0
+  fi
   # Delivered somewhere (2xx) but no host owned the terminal: keep the
   # pre-existing "any 2xx wins" behavior and skip the v1 fallback.
   [ "$HOOK_DELIVERED_2XX" = "1" ] && exit 0
