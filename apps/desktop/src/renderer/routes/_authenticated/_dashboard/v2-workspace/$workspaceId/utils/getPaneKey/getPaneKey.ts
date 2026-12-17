@@ -4,6 +4,7 @@ import {
 	type PaneViewerData,
 	SUBAGENT_PANE_KIND,
 	type SubagentPaneData,
+	type TicketPaneData,
 } from "../../types";
 
 export const PULL_REQUEST_PANE_KEY = "pull-request";
@@ -16,6 +17,8 @@ export const getPaneKey: GetPaneKey<PaneViewerData> = ({ kind, data }) => {
 			const { terminalId, subagentId } = data as SubagentPaneData;
 			return `subagent:${terminalId}:${subagentId}`;
 		}
+		case "ticket":
+			return `ticket:${(data as TicketPaneData).identifier}`;
 		case "pull-request":
 			return PULL_REQUEST_PANE_KEY;
 		default:

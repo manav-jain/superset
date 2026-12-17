@@ -26,6 +26,7 @@ import { systemRouter } from "./system";
 import { tagFoldersRouter } from "./tag-folders";
 import { terminalRouter } from "./terminal";
 import { terminalAgentsRouter } from "./terminal-agents";
+import { ticketsRouter } from "./tickets";
 import { usageRouter } from "./usage";
 import { workspaceRouter } from "./workspace";
 import { workspaceCleanupRouter } from "./workspace-cleanup";
@@ -60,6 +61,7 @@ export const appRouter = router({
 	system: systemRouter,
 	terminal: terminalRouter,
 	terminalAgents: terminalAgentsRouter,
+	tickets: ticketsRouter,
 	usage: usageRouter,
 	workspace: workspaceRouter,
 	workspaces: workspacesRouter,

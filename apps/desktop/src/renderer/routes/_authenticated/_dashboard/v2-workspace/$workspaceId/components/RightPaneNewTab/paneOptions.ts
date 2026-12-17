@@ -9,6 +9,7 @@ import {
 	LuFolderTree,
 	LuGitPullRequest,
 	LuListChecks,
+	LuTicket,
 } from "react-icons/lu";
 import { TbDeviceDesktop, TbDeviceMobile, TbWorld } from "react-icons/tb";
 import type { HotkeyId } from "renderer/hotkeys";
@@ -59,6 +60,7 @@ const RIGHT_PANE_OPTIONS: RightPaneOption[] = [
 		label: msg({ message: "Pull requests" }),
 		Icon: LuGitPullRequest,
 	},
+	{ kind: "tickets", label: msg({ message: "Tickets" }), Icon: LuTicket },
 	{
 		kind: "checklist",
 		label: msg({ message: "Checklist", context: "workspace sidebar tab" }),
@@ -95,6 +97,7 @@ export function createRightPane(
 		case "files":
 		case "pages-list":
 		case "pull-requests":
+		case "tickets":
 		case "checklist":
 		case "desktop":
 		case "mobile":

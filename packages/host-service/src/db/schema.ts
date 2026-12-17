@@ -436,3 +436,35 @@ export const workspaceChecklists = sqliteTable("workspace_checklists", {
 	itemsJson: text("items_json").notNull().default("[]"),
 	updatedAt: integer("updated_at").notNull(),
 });
+
+/** How a ticket came to be linked: the workspace's branch or PRs, its agent session, or the user. */
+export type TicketLinkSource = "branch" | "session" | "manual";
+
+/** The last-known state of each linked tracker ticket, so a list never waits on the tracker. */
+export const tickets = sqliteTable(
+	"tickets",
+	{
+		identifier: text().primaryKey(),
+		workItemId: text("work_item_id").notNull(),
+		summaryJson: text("summary_json").notNull(),
+		fetchedAt: integer("fetched_at").notNull(),
+	},
+	(table) => [index("tickets_work_item_id_idx").on(table.workItemId)],
+);
+
+export const workspaceTickets = sqliteTable(
+	"workspace_tickets",
+	{
+		workspaceId: text("workspace_id")
+			.notNull()
+			.references(() => workspaces.id, { onDelete: "cascade" }),
+		identifier: text()
+			.notNull()
+			.references(() => tickets.identifier, { onDelete: "cascade" }),
+		source: text().$type<TicketLinkSource>().notNull(),
+		linkedAt: integer("linked_at").notNull(),
+		// Set when the user unlinks the ticket, so detection does not bring it back.
+		hiddenAt: integer("hidden_at"),
+	},
+	(table) => [primaryKey({ columns: [table.workspaceId, table.identifier] })],
+);

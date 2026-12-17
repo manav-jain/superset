@@ -56,7 +56,7 @@ import {
 	buildDashboardSidebarSessions,
 	buildDashboardSidebarThreads,
 	partitionSidebarWorkspacesByPinned,
-	type SidebarPullRequestEntry,
+	type SidebarPullRequest,
 } from "./buildDashboardSidebarProjects";
 import {
 	derivePullRequestQueryTargets,
@@ -74,8 +74,9 @@ import {
 // Module-level so remounting the sidebar doesn't reset the cool-down.
 const pullRequestRefreshGate = createPullRequestRefreshGate();
 
-type PullRequestWorkspaceRow = SidebarPullRequestEntry & {
+type PullRequestWorkspaceRow = {
 	workspaceId: string;
+	pullRequest: SidebarPullRequest;
 };
 
 function getPullRequestRowsFingerprint(
@@ -83,7 +84,7 @@ function getPullRequestRowsFingerprint(
 ): string {
 	return JSON.stringify(
 		rows
-			.map((row) => [row.workspaceId, row.pullRequest, row.links] as const)
+			.map((row) => [row.workspaceId, row.pullRequest] as const)
 			.sort(([leftWorkspaceId], [rightWorkspaceId]) =>
 				leftWorkspaceId.localeCompare(rightWorkspaceId),
 			),
@@ -92,10 +93,10 @@ function getPullRequestRowsFingerprint(
 
 function useStablePullRequestsByWorkspaceId(
 	rows: PullRequestWorkspaceRow[] | undefined,
-): Map<string, SidebarPullRequestEntry> {
+): Map<string, SidebarPullRequest> {
 	const previousRef = useRef<{
 		fingerprint: string;
-		map: Map<string, SidebarPullRequestEntry>;
+		map: Map<string, SidebarPullRequest>;
 	} | null>(null);
 
 	return useMemo(() => {
@@ -107,7 +108,7 @@ function useStablePullRequestsByWorkspaceId(
 		}
 
 		const map = new Map(
-			nextRows.map(({ workspaceId, ...entry }) => [workspaceId, entry]),
+			nextRows.map((row) => [row.workspaceId, row.pullRequest]),
 		);
 		previousRef.current = { fingerprint, map };
 		return map;
@@ -699,8 +700,6 @@ export function useDashboardSidebarData() {
 				rows.push({
 					workspaceId: row.workspaceId,
 					pullRequest: row.pullRequest,
-					// Absent from hosts that predate PR links.
-					links: row.links ?? [],
 				});
 			}
 		}

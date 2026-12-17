@@ -128,6 +128,7 @@ function createDbContext({
 	ctx: HostServiceContext;
 	db: HostDb;
 	workspaceChanged: WorkspaceChangedMessage[];
+	scannedTranscripts: Array<[string, string]>;
 } {
 	const sqlite = new Database(":memory:");
 	const bunDb = drizzle(sqlite, { schema });
@@ -182,6 +183,7 @@ function createDbContext({
 					return Promise.resolve();
 				},
 			},
+			tickets: { linkTicketsInTranscript: () => Promise.resolve() },
 		},
 	} as unknown as HostServiceContext;
 

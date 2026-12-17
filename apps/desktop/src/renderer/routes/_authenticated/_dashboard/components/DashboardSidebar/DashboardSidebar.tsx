@@ -65,6 +65,7 @@ import {
 import { useDashboardSidebarData } from "./hooks/useDashboardSidebarData";
 import { useDashboardSidebarShortcuts } from "./hooks/useDashboardSidebarShortcuts";
 import { useMigrateLegacySidebarFolders } from "./hooks/useMigrateLegacySidebarFolders";
+import { useShortcutHints } from "./hooks/useShortcutHints";
 import { useDashboardSidebarDnd } from "./hooks/useSidebarDnd";
 import { DashboardSidebarActionsProvider } from "./providers/DashboardSidebarActionsProvider";
 import { DashboardSidebarDndProvider } from "./providers/DashboardSidebarDndProvider";
@@ -318,6 +319,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	// Sorted but unfiltered, so ⌘1–⌘9 targets stay put while typing a query.
 	// The filtered view expands matches through derived objects, so a jump
 	// must not toggle the persisted collapse state while it is active.
+	useShortcutHints();
 	const workspaceShortcutLabels = useDashboardSidebarShortcuts(
 		sortedGroups,
 		sessionWorkspaces,

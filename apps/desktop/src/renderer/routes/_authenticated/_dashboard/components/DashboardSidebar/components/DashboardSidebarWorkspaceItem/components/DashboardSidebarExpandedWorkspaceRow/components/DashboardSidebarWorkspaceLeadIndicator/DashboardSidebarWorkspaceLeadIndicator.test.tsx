@@ -11,37 +11,20 @@ function renderLead(
 		<DashboardSidebarWorkspaceLeadIndicator
 			workspaceStatus={null}
 			isCreatePending={false}
-			pullRequestState={null}
 			{...props}
 		/>,
 	).container;
 }
 
-test("live agent state outranks the pull request", () => {
-	const working = renderLead({
-		workspaceStatus: "working",
-		pullRequestState: "open",
-	});
-	expect(working.querySelector(".text-emerald-500")).toBeNull();
+test("live agent state shows its own glyph, an idle row a quiet dot", () => {
+	const working = renderLead({ workspaceStatus: "working" });
 	expect(working.querySelector("[data-lead]")?.getAttribute("data-lead")).toBe(
 		"working",
 	);
 	cleanup();
 
-	const needsInput = renderLead({
-		workspaceStatus: "permission",
-		pullRequestState: "open",
-	});
+	const needsInput = renderLead({ workspaceStatus: "permission" });
 	expect(needsInput.querySelector(".bg-yellow-500")).not.toBeNull();
-	expect(needsInput.querySelector(".text-emerald-500")).toBeNull();
-});
-
-test("an idle row shows its pull request state, else a quiet dot", () => {
-	expect(
-		renderLead({ pullRequestState: "merged" }).querySelector(
-			".text-purple-500",
-		),
-	).not.toBeNull();
 	cleanup();
 
 	const idle = renderLead({});
@@ -51,11 +34,10 @@ test("an idle row shows its pull request state, else a quiet dot", () => {
 	);
 });
 
-test("a dead or unborn sandbox outranks the agent and the PR", () => {
+test("a dead or unborn sandbox outranks the agent", () => {
 	const failed = renderLead({
 		sandboxStatus: "failed",
 		workspaceStatus: "working",
-		pullRequestState: "open",
 	});
 	expect(failed.querySelector(".bg-red-500")).not.toBeNull();
 	expect(failed.querySelector("[data-lead]")?.getAttribute("data-lead")).toBe(
@@ -65,7 +47,6 @@ test("a dead or unborn sandbox outranks the agent and the PR", () => {
 
 	const provisioning = renderLead({
 		sandboxStatus: "provisioning",
-		pullRequestState: "open",
 	});
 	expect(
 		provisioning.querySelector("[data-lead]")?.getAttribute("data-lead"),

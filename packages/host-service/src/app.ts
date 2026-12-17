@@ -50,6 +50,7 @@ import {
 	readSandboxIdentity,
 	runSandboxSelfSeed,
 } from "./runtime/sandbox-self-seed";
+import { TicketRuntimeManager } from "./runtime/tickets";
 import {
 	isAgentTerminalAlive,
 	registerWorkspaceTerminalRoute,
@@ -336,6 +337,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		agentJobs,
 		filesystem,
 		pullRequests: pullRequestRuntime,
+		tickets: new TicketRuntimeManager(db),
 		pageWatch,
 		chat: () => chatV3.runtime(),
 		closeChats: (scopeId: string) => chatV3.closeScope(scopeId),

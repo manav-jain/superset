@@ -687,6 +687,9 @@ msgstr "{actor} đã giao tác vụ cho {to}"
 msgid "{actor} assigned themselves"
 msgstr "{actor} đã tự nhận tác vụ"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} đã thay đổi {field}"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} đã đổi mức ưu tiên từ {from} sang {to}"
 
@@ -695,6 +698,9 @@ msgstr "{actor} đã xóa trạng thái"
 
 msgid "{actor} created the task"
 msgstr "{actor} đã tạo tác vụ"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} đã tạo ticket"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} đã tạo không gian làm việc từ môi trường {environment}"
@@ -726,6 +732,9 @@ msgstr "{actor} đã mở {badge}"
 msgid "{actor} published {chip}"
 msgstr "{actor} đã xuất bản {chip}"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} đã xóa {value} khỏi {field}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} đã gỡ quyền truy cập của {target}"
 
@@ -753,6 +762,9 @@ msgstr "{actor} đã đổi tên tác vụ thành {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} đã đổi tên không gian làm việc thành <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} đã đặt {field} thành {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} đã đặt mức ưu tiên thành {to}"
@@ -934,9 +946,6 @@ msgstr "{count} star GitHub"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} máy chủ đang chạy dịch vụ máy chủ cũ hơn ứng dụng này"
-
-msgid "{count} linked pull requests"
-msgstr "{count} pull request đã liên kết"
 
 msgid "{count} selected"
 msgstr "Đã chọn {count}"
@@ -2148,6 +2157,9 @@ msgstr "Thêm test ở những chỗ còn thiếu"
 msgid "Add the /automation prompt back to your message?"
 msgstr "Thêm lại prompt /automation vào tin nhắn của bạn?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Thêm máy chủ MCP Plane vào Claude Code trên máy này, kèm URL, workspace và khóa API. Ticket sẽ hiển thị ở đây."
+
 msgid "Add them"
 msgstr "Thêm họ"
 
@@ -3115,6 +3127,9 @@ msgstr "Giao cho tôi"
 msgid "Assignee"
 msgstr "Người phụ trách"
 
+msgid "Assignees"
+msgstr "Người phụ trách"
+
 msgid "Assisted"
 msgstr "Có hỗ trợ"
 
@@ -3174,6 +3189,9 @@ msgstr "Tải tệp đính kèm lên thất bại: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Tệp đính kèm chưa được tải lên — hãy gửi dữ liệu trước"
+
+msgid "Attachments"
+msgstr "Tệp đính kèm"
 
 msgid "Attachments need an online host"
 msgstr "Đính kèm cần một host đang trực tuyến"
@@ -4496,9 +4514,6 @@ msgstr "Nhấp vào nút “↑ update” để xem xác nhận trước khi c�
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Nhấp để sao chép ID phiên (resume bằng `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Nhấp để mở pull request"
-
 msgid "Click two commits to define the range."
 msgstr "Nhấp vào hai commit để xác định khoảng."
 
@@ -5729,6 +5744,9 @@ msgstr "Không thể rời hàng đợi"
 
 msgid "Could not list directory"
 msgstr "Không thể liệt kê thư mục"
+
+msgid "Could not load"
+msgstr "Không thể tải"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Dropdown Menu"
 msgid "Dropdown, context, and application menus"
 msgstr "Menu thả xuống, menu ngữ cảnh và menu ứng dụng"
 
+msgid "Due date"
+msgstr "Ngày đến hạn"
+
 msgid "Due today"
 msgstr "Phải trả hôm nay"
 
@@ -9177,6 +9198,9 @@ msgstr "Từ một dự án hackathon đến không gian làm việc cho các ag
 
 msgid "From a template"
 msgstr "Từ mẫu"
+
+msgid "From an agent session in this workspace"
+msgstr "Từ một phiên agent trong workspace này"
 
 msgid "From GitHub"
 msgstr "Từ GitHub"
@@ -11126,6 +11150,9 @@ msgstr "Do bạn liên kết"
 msgid "Linking…"
 msgstr "Đang liên kết…"
 
+msgid "Links"
+msgstr "Liên kết"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Đang tìm các trình duyệt đã cài…"
 
 msgid "Looking for pages"
 msgstr "Đang tìm trang"
+
+msgid "Looking for tickets…"
+msgstr "Đang tìm ticket…"
 
 msgid "Looking up a workspace"
 msgstr "Đang tìm workspace"
@@ -12087,6 +12117,9 @@ msgstr "Đã cập nhật tên!"
 msgid "Name, email, or team"
 msgstr "Tên, email hoặc nhóm"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Được nêu trong nhánh hoặc pull request của workspace này"
+
 msgid "Nameless Foreman"
 msgstr "Quản đốc vô danh"
 
@@ -12671,6 +12704,9 @@ msgstr "Không có người phụ trách"
 
 msgid "No linked pull requests"
 msgstr "Không có pull request nào được liên kết"
+
+msgid "No linked tickets"
+msgstr "Không có ticket nào được liên kết"
 
 msgid "No listening agents"
 msgstr "Không có tác nhân lắng nghe"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Mở pull request"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Mở pull request #{0}"
 
@@ -14506,6 +14541,9 @@ msgstr "Số phiên song song trên mỗi nhà phát triển tăng gấp đôi s
 msgid "Parameters"
 msgstr "Tham số"
 
+msgid "Parent"
+msgstr "Mục cha"
+
 msgid "Parent directory"
 msgstr "Thư mục cha"
 
@@ -14904,11 +14942,6 @@ msgstr "Đăng trả lời"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "Đã tạo PR #{0}"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR đã đóng"
@@ -15822,6 +15850,9 @@ msgstr "Làm mới pull request"
 
 msgid "Refresh status"
 msgstr "Làm mới trạng thái"
+
+msgid "Refresh tickets"
+msgstr "Làm mới ticket"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Làm mới khi Claude Code chạy lần tiếp theo."
@@ -18387,6 +18418,9 @@ msgstr "Một số tệp vượt quá kích thước tối đa nên không đư�
 msgid "Some models were priced with a fallback rate"
 msgstr "Một số mô hình được tính giá theo mức dự phòng"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Không thể tải một phần hoạt động."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Một số repository không tải được: {0}"
@@ -20410,6 +20444,15 @@ msgstr "Ngưỡng"
 msgid "Ticket to production under one day, median"
 msgstr "Từ ticket đến production dưới một ngày, tính trung vị"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "URL ticket hoặc BACKEND-123"
+
+msgid "Tickets"
+msgstr "Ticket"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Ticket bạn nêu trong prompt và ticket mà agent tạo hoặc cập nhật từ workspace này hay các worker của nó sẽ xuất hiện ở đây. Liên kết ticket khác bằng URL hoặc id."
+
 msgid "Tier"
 msgstr "Hạng"
 
@@ -20646,6 +20689,9 @@ msgstr "Theo dõi công việc trong"
 
 msgid "Track your brand in AI search"
 msgstr "Theo dõi thương hiệu của bạn trong tìm kiếm AI"
+
+msgid "Tracker not connected"
+msgstr "Chưa kết nối tracker"
 
 msgid "Tracking"
 msgstr "Theo dõi"
@@ -21001,6 +21047,10 @@ msgstr "Hủy liên kết pull request #{0}"
 
 msgid "Unlink task"
 msgstr "Bỏ liên kết nhiệm vụ"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Hủy liên kết ticket {0}"
 
 msgid "Unmute"
 msgstr "Bật tiếng"

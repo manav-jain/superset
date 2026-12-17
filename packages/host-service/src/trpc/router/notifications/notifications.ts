@@ -191,6 +191,10 @@ export const notificationsRouter = router({
 					terminalSession.originWorkspaceId,
 					transcriptPath,
 				);
+				void ctx.runtime.tickets.linkTicketsInTranscript(
+					terminalSession.originWorkspaceId,
+					transcriptPath,
+				);
 			}
 		}
 

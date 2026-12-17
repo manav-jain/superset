@@ -687,6 +687,9 @@ msgstr "{actor} menugaskan tugas ke {to}"
 msgid "{actor} assigned themselves"
 msgstr "{actor} menugaskan dirinya sendiri"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} mengubah {field}"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} mengubah prioritas dari {from} menjadi {to}"
 
@@ -695,6 +698,9 @@ msgstr "{actor} menghapus status"
 
 msgid "{actor} created the task"
 msgstr "{actor} membuat tugas"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} membuat tiket"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} membuat workspace dari environment {environment}"
@@ -726,6 +732,9 @@ msgstr "{actor} membuka {badge}"
 msgid "{actor} published {chip}"
 msgstr "{actor} menerbitkan {chip}"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} menghapus {value} dari {field}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} menghapus akses untuk {target}"
 
@@ -753,6 +762,9 @@ msgstr "{actor} mengganti nama tugas menjadi {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} mengganti nama workspace menjadi <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} mengatur {field} ke {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} menetapkan prioritas ke {to}"
@@ -934,9 +946,6 @@ msgstr "{count} star GitHub"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} host menjalankan layanan host yang lebih lama dari aplikasi ini"
-
-msgid "{count} linked pull requests"
-msgstr "{count} pull request tertaut"
 
 msgid "{count} selected"
 msgstr "{count} dipilih"
@@ -2148,6 +2157,9 @@ msgstr "Tambahkan tes yang belum ada"
 msgid "Add the /automation prompt back to your message?"
 msgstr "Tambahkan lagi prompt /automation ke pesan Anda?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Tambahkan server MCP Plane ke Claude Code di mesin ini, dengan URL, workspace, dan kunci API-nya. Tiket lalu muncul di sini."
+
 msgid "Add them"
 msgstr "Tambahkan mereka"
 
@@ -3115,6 +3127,9 @@ msgstr "Ditugaskan kepada saya"
 msgid "Assignee"
 msgstr "Penerima tugas"
 
+msgid "Assignees"
+msgstr "Penerima tugas"
+
 msgid "Assisted"
 msgstr "Terbantu"
 
@@ -3174,6 +3189,9 @@ msgstr "Unggahan lampiran gagal: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Lampiran belum diunggah — kirim datanya terlebih dahulu"
+
+msgid "Attachments"
+msgstr "Lampiran"
 
 msgid "Attachments need an online host"
 msgstr "Lampiran memerlukan host yang online"
@@ -4496,9 +4514,6 @@ msgstr "Klik tombol “↑ update” untuk melihat konfirmasi sebelum pembaruan"
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Klik untuk menyalin ID sesi (lanjutkan dengan `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Klik untuk membuka pull request"
-
 msgid "Click two commits to define the range."
 msgstr "Klik dua commit untuk menentukan rentangnya."
 
@@ -5729,6 +5744,9 @@ msgstr "Tidak bisa keluar dari antrean"
 
 msgid "Could not list directory"
 msgstr "Tidak bisa menampilkan isi direktori"
+
+msgid "Could not load"
+msgstr "Tidak dapat memuat"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Menu Dropdown"
 msgid "Dropdown, context, and application menus"
 msgstr "Menu dropdown, konteks, dan aplikasi"
 
+msgid "Due date"
+msgstr "Tenggat"
+
 msgid "Due today"
 msgstr "Jatuh tempo hari ini"
 
@@ -9177,6 +9198,9 @@ msgstr "Dari proyek hackathon menjadi workspace untuk agen coding paralel."
 
 msgid "From a template"
 msgstr "Dari templat"
+
+msgid "From an agent session in this workspace"
+msgstr "Dari sesi agen di workspace ini"
 
 msgid "From GitHub"
 msgstr "Dari GitHub"
@@ -11126,6 +11150,9 @@ msgstr "Ditautkan oleh Anda"
 msgid "Linking…"
 msgstr "Menautkan…"
 
+msgid "Links"
+msgstr "Tautan"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Mencari browser yang terpasang…"
 
 msgid "Looking for pages"
 msgstr "Mencari halaman"
+
+msgid "Looking for tickets…"
+msgstr "Mencari tiket…"
 
 msgid "Looking up a workspace"
 msgstr "Mencari workspace"
@@ -12087,6 +12117,9 @@ msgstr "Nama diperbarui!"
 msgid "Name, email, or team"
 msgstr "Nama, email, atau tim"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Disebut di branch atau pull request workspace ini"
+
 msgid "Nameless Foreman"
 msgstr "Mandor Tanpa Nama"
 
@@ -12671,6 +12704,9 @@ msgstr "Tanpa pemimpin"
 
 msgid "No linked pull requests"
 msgstr "Tidak ada pull request tertaut"
+
+msgid "No linked tickets"
+msgstr "Tidak ada tiket tertaut"
 
 msgid "No listening agents"
 msgstr "Tidak ada agen pendengar"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Buka Pull Request"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Buka pull request #{0}"
 
@@ -14506,6 +14541,9 @@ msgstr "Sesi paralel per pengembang berlipat ganda setiap tujuh bulan, melewati 
 msgid "Parameters"
 msgstr "Parameter"
 
+msgid "Parent"
+msgstr "Induk"
+
 msgid "Parent directory"
 msgstr "Direktori induk"
 
@@ -14904,11 +14942,6 @@ msgstr "Kirim balasan"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} dibuat"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR Ditutup"
@@ -15822,6 +15850,9 @@ msgstr "Segarkan pull request"
 
 msgid "Refresh status"
 msgstr "Muat ulang status"
+
+msgid "Refresh tickets"
+msgstr "Segarkan tiket"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Diperbarui saat Claude Code berikutnya dijalankan."
@@ -18387,6 +18418,9 @@ msgstr "Sebagian file melebihi ukuran maksimum dan tidak ditambahkan."
 msgid "Some models were priced with a fallback rate"
 msgstr "Sebagian model dihitung dengan tarif cadangan"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Sebagian aktivitas tidak dapat dimuat."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Sebagian repositori tidak bisa dimuat: {0}"
@@ -20410,6 +20444,15 @@ msgstr "Ambang batas"
 msgid "Ticket to production under one day, median"
 msgstr "Tiket ke produksi di bawah satu hari, median"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "URL tiket atau BACKEND-123"
+
+msgid "Tickets"
+msgstr "Tiket"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Tiket yang Anda sebut dalam prompt, dan tiket yang dibuat atau diperbarui agen dari workspace ini atau worker-nya, muncul di sini. Tautkan yang lain dengan URL atau id."
+
 msgid "Tier"
 msgstr "Tingkat"
 
@@ -20646,6 +20689,9 @@ msgstr "Lacak tugas di"
 
 msgid "Track your brand in AI search"
 msgstr "Pantau merek Anda di pencarian AI"
+
+msgid "Tracker not connected"
+msgstr "Tracker tidak terhubung"
 
 msgid "Tracking"
 msgstr "Pelacakan"
@@ -21001,6 +21047,10 @@ msgstr "Lepas tautan pull request #{0}"
 
 msgid "Unlink task"
 msgstr "Lepaskan tautan tugas"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Lepas tautan tiket {0}"
 
 msgid "Unmute"
 msgstr "Bunyikan"

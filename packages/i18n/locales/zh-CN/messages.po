@@ -687,6 +687,9 @@ msgstr "{actor} 将任务分配给 {to}"
 msgid "{actor} assigned themselves"
 msgstr "{actor} 将任务分配给了自己"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} 更改了 {field}"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} 将优先级从 {from} 改为 {to}"
 
@@ -695,6 +698,9 @@ msgstr "{actor} 清除了状态"
 
 msgid "{actor} created the task"
 msgstr "{actor} 创建了任务"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} 创建了工单"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} 从环境 {environment} 创建了工作区"
@@ -726,6 +732,9 @@ msgstr "{actor} 创建了 {badge}"
 msgid "{actor} published {chip}"
 msgstr "{actor} 发布了 {chip}"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} 从 {field} 中移除了 {value}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} 移除了 {target} 的访问权限"
 
@@ -753,6 +762,9 @@ msgstr "{actor} 将任务重命名为 {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} 将工作区重命名为 <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} 将 {field} 设为 {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} 将优先级设为 {to}"
@@ -934,9 +946,6 @@ msgstr "{count}个GitHub星标"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} 台主机运行的主机服务比此应用旧"
-
-msgid "{count} linked pull requests"
-msgstr "{count} 个已关联的拉取请求"
 
 msgid "{count} selected"
 msgstr "已选择 {count} 个"
@@ -2148,6 +2157,9 @@ msgstr "给缺测试的地方补测试"
 msgid "Add the /automation prompt back to your message?"
 msgstr "要把 /automation 提示词加回你的消息吗？"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "请在此计算机的 Claude Code 中添加 Plane MCP 服务器，并填写其 URL、工作区和 API 密钥。工单随后会显示在此处。"
+
 msgid "Add them"
 msgstr "添加"
 
@@ -3115,6 +3127,9 @@ msgstr "分配给我"
 msgid "Assignee"
 msgstr "负责人"
 
+msgid "Assignees"
+msgstr "负责人"
+
 msgid "Assisted"
 msgstr "辅助"
 
@@ -3174,6 +3189,9 @@ msgstr "附件上传失败：{0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "附件尚未上传 — 请先发送数据"
+
+msgid "Attachments"
+msgstr "附件"
 
 msgid "Attachments need an online host"
 msgstr "附件需要主机在线"
@@ -4496,9 +4514,6 @@ msgstr "点击“↑ update”按钮查看更新前的确认提示"
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "点击复制会话ID（使用`claude --resume <id>`恢复）。"
 
-msgid "Click to open the pull request"
-msgstr "点击打开拉取请求"
-
 msgid "Click two commits to define the range."
 msgstr "点击两个提交以确定范围。"
 
@@ -5729,6 +5744,9 @@ msgstr "无法移出队列"
 
 msgid "Could not list directory"
 msgstr "无法列出目录"
+
+msgid "Could not load"
+msgstr "无法加载"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "下拉菜单"
 msgid "Dropdown, context, and application menus"
 msgstr "下拉菜单、右键菜单和应用菜单"
 
+msgid "Due date"
+msgstr "截止日期"
+
 msgid "Due today"
 msgstr "今日应付"
 
@@ -9177,6 +9198,9 @@ msgstr "从一个黑客松项目，到并行编程智能体的工作空间。"
 
 msgid "From a template"
 msgstr "从模板开始"
+
+msgid "From an agent session in this workspace"
+msgstr "来自此工作区的智能体会话"
 
 msgid "From GitHub"
 msgstr "来自 GitHub"
@@ -11126,6 +11150,9 @@ msgstr "由你关联"
 msgid "Linking…"
 msgstr "正在关联…"
 
+msgid "Links"
+msgstr "链接"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "正在查找已安装的浏览器…"
 
 msgid "Looking for pages"
 msgstr "正在查找页面"
+
+msgid "Looking for tickets…"
+msgstr "正在查找工单…"
 
 msgid "Looking up a workspace"
 msgstr "正在查找工作区"
@@ -12087,6 +12117,9 @@ msgstr "姓名已更新！"
 msgid "Name, email, or team"
 msgstr "姓名、邮箱或团队"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "在此工作区的分支或拉取请求中提及"
+
 msgid "Nameless Foreman"
 msgstr "无名工头"
 
@@ -12671,6 +12704,9 @@ msgstr "无负责人"
 
 msgid "No linked pull requests"
 msgstr "没有已关联的拉取请求"
+
+msgid "No linked tickets"
+msgstr "没有已关联的工单"
 
 msgid "No listening agents"
 msgstr "没有监听智能体"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "打开拉取请求"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "打开拉取请求#{0}"
 
@@ -14506,6 +14541,9 @@ msgstr "每位开发者的并行会话数每七个月翻倍，在 2026 年 8 月
 msgid "Parameters"
 msgstr "参数"
 
+msgid "Parent"
+msgstr "父级"
+
 msgid "Parent directory"
 msgstr "父目录"
 
@@ -14904,11 +14942,6 @@ msgstr "发表回复"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0}（{1}）"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "已创建PR #{0}"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}：{1}"
 
 msgid "PR Closed"
 msgstr "PR已关闭"
@@ -15822,6 +15850,9 @@ msgstr "刷新拉取请求"
 
 msgid "Refresh status"
 msgstr "刷新状态"
+
+msgid "Refresh tickets"
+msgstr "刷新工单"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "下次运行 Claude Code 时刷新。"
@@ -18387,6 +18418,9 @@ msgstr "部分文件超过大小上限，未添加。"
 msgid "Some models were priced with a fallback rate"
 msgstr "部分模型按兜底费率计价"
 
+msgid "Some of the activity could not be loaded."
+msgstr "部分活动无法加载。"
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "部分仓库无法加载：{0}"
@@ -20410,6 +20444,15 @@ msgstr "阈值"
 msgid "Ticket to production under one day, median"
 msgstr "从工单到上线中位不足一天"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "工单 URL 或 BACKEND-123"
+
+msgid "Tickets"
+msgstr "工单"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "你在提示词中提到的工单，以及智能体在此工作区或其 worker 中创建或更新的工单，都会显示在这里。其他工单可通过 URL 或 ID 关联。"
+
 msgid "Tier"
 msgstr "等级"
 
@@ -20646,6 +20689,9 @@ msgstr "任务管理位置"
 
 msgid "Track your brand in AI search"
 msgstr "追踪品牌在 AI 搜索中的表现"
+
+msgid "Tracker not connected"
+msgstr "未连接跟踪器"
 
 msgid "Tracking"
 msgstr "已跟踪"
@@ -21001,6 +21047,10 @@ msgstr "取消关联拉取请求 #{0}"
 
 msgid "Unlink task"
 msgstr "取消关联任务"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "取消关联工单 {0}"
 
 msgid "Unmute"
 msgstr "取消静音"

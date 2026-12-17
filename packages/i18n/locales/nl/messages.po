@@ -687,6 +687,9 @@ msgstr "{actor} heeft de taak aan {to} toegewezen"
 msgid "{actor} assigned themselves"
 msgstr "{actor} heeft zichzelf toegewezen"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} heeft {field} gewijzigd"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} heeft de prioriteit gewijzigd van {from} naar {to}"
 
@@ -695,6 +698,9 @@ msgstr "{actor} heeft de status gewist"
 
 msgid "{actor} created the task"
 msgstr "{actor} heeft de taak gemaakt"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} heeft het ticket aangemaakt"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} heeft de workspace gemaakt vanuit omgeving {environment}"
@@ -726,6 +732,9 @@ msgstr "{actor} heeft {badge} geopend"
 msgid "{actor} published {chip}"
 msgstr "{actor} heeft {chip} gepubliceerd"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} heeft {value} verwijderd uit {field}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} heeft de toegang voor {target} verwijderd"
 
@@ -753,6 +762,9 @@ msgstr "{actor} heeft de taak hernoemd naar {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} heeft de workspace hernoemd naar <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} heeft {field} ingesteld op {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} heeft de prioriteit op {to} gezet"
@@ -934,9 +946,6 @@ msgstr "{count} GitHub-sterren"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} hosts draaien een oudere hostservice dan deze app"
-
-msgid "{count} linked pull requests"
-msgstr "{count} gekoppelde pull requests"
 
 msgid "{count} selected"
 msgstr "{count} geselecteerd"
@@ -2148,6 +2157,9 @@ msgstr "Tests toevoegen waar ze ontbreken"
 msgid "Add the /automation prompt back to your message?"
 msgstr "De /automation-prompt weer aan je bericht toevoegen?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Voeg de Plane MCP-server toe aan Claude Code op deze machine, met de URL, workspace en API-sleutel. Tickets verschijnen dan hier."
+
 msgid "Add them"
 msgstr "Toevoegen"
 
@@ -3115,6 +3127,9 @@ msgstr "Aan mij toegewezen"
 msgid "Assignee"
 msgstr "Toegewezen persoon"
 
+msgid "Assignees"
+msgstr "Toegewezen personen"
+
 msgid "Assisted"
 msgstr "Ondersteund"
 
@@ -3174,6 +3189,9 @@ msgstr "Uploaden van bijlage mislukt: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Bijlage is niet geüpload — verstuur eerst de gegevens"
+
+msgid "Attachments"
+msgstr "Bijlagen"
 
 msgid "Attachments need an online host"
 msgstr "Bijlagen vereisen een online host"
@@ -4496,9 +4514,6 @@ msgstr "Klik op ‘↑ update’ om de bevestiging vóór de update te bekijken"
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Klik om de sessie-ID te kopiëren (hervatten met `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Klik om de pull request te openen"
-
 msgid "Click two commits to define the range."
 msgstr "Klik op twee commits om het bereik te bepalen."
 
@@ -5729,6 +5744,9 @@ msgstr "Kan de wachtrij niet verlaten"
 
 msgid "Could not list directory"
 msgstr "Kan map niet uitlezen"
+
+msgid "Could not load"
+msgstr "Kon niet laden"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Dropdownmenu"
 msgid "Dropdown, context, and application menus"
 msgstr "Dropdown-, context- en applicatiemenu's"
 
+msgid "Due date"
+msgstr "Einddatum"
+
 msgid "Due today"
 msgstr "Vandaag te betalen"
 
@@ -9177,6 +9198,9 @@ msgstr "Van hackathonproject tot de werkplek voor parallelle coding agents."
 
 msgid "From a template"
 msgstr "Vanuit een sjabloon"
+
+msgid "From an agent session in this workspace"
+msgstr "Uit een agentsessie in deze werkruimte"
 
 msgid "From GitHub"
 msgstr "Van GitHub"
@@ -11126,6 +11150,9 @@ msgstr "Door jou gekoppeld"
 msgid "Linking…"
 msgstr "Koppelen…"
 
+msgid "Links"
+msgstr "Links"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Zoeken naar geïnstalleerde browsers…"
 
 msgid "Looking for pages"
 msgstr "Pagina's zoeken"
+
+msgid "Looking for tickets…"
+msgstr "Tickets zoeken…"
 
 msgid "Looking up a workspace"
 msgstr "Werkruimte zoeken"
@@ -12087,6 +12117,9 @@ msgstr "Naam bijgewerkt!"
 msgid "Name, email, or team"
 msgstr "Naam, e-mail of team"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Genoemd in de branch of pull requests van deze werkruimte"
+
 msgid "Nameless Foreman"
 msgstr "Naamloze Voorman"
 
@@ -12671,6 +12704,9 @@ msgstr "Geen leider"
 
 msgid "No linked pull requests"
 msgstr "Geen gekoppelde pull requests"
+
+msgid "No linked tickets"
+msgstr "Geen gekoppelde tickets"
 
 msgid "No listening agents"
 msgstr "Geen luisterende agents"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Pull request openen"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Pull request #{0} openen"
 
@@ -14506,6 +14541,9 @@ msgstr "Parallelle sessies per ontwikkelaar verdubbelen elke zeven maanden en pa
 msgid "Parameters"
 msgstr "Parameters"
 
+msgid "Parent"
+msgstr "Bovenliggend"
+
 msgid "Parent directory"
 msgstr "Bovenliggende map"
 
@@ -14904,11 +14942,6 @@ msgstr "Antwoord plaatsen"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} aangemaakt"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR gesloten"
@@ -15822,6 +15850,9 @@ msgstr "Pull requests vernieuwen"
 
 msgid "Refresh status"
 msgstr "Status vernieuwen"
+
+msgid "Refresh tickets"
+msgstr "Tickets vernieuwen"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Wordt vernieuwd zodra Claude Code opnieuw draait."
@@ -18387,6 +18418,9 @@ msgstr "Sommige bestanden zijn groter dan de maximale grootte en zijn niet toege
 msgid "Some models were priced with a fallback rate"
 msgstr "Voor sommige modellen is een terugvaltarief gebruikt"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Een deel van de activiteit kon niet worden geladen."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Sommige repository's konden niet worden geladen: {0}"
@@ -20410,6 +20444,15 @@ msgstr "Drempel"
 msgid "Ticket to production under one day, median"
 msgstr "Ticket tot productie onder één dag, mediaan"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "Ticket-URL of BACKEND-123"
+
+msgid "Tickets"
+msgstr "Tickets"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Tickets die je in een prompt noemt en tickets die een agent vanuit deze werkruimte of de workers ervan aanmaakt of bijwerkt, komen hier. Koppel andere via URL of id."
+
 msgid "Tier"
 msgstr "Tier"
 
@@ -20646,6 +20689,9 @@ msgstr "Taken bijhouden in"
 
 msgid "Track your brand in AI search"
 msgstr "Volg je merk in AI-zoekmachines"
+
+msgid "Tracker not connected"
+msgstr "Tracker niet verbonden"
 
 msgid "Tracking"
 msgstr "Bijgehouden"
@@ -21001,6 +21047,10 @@ msgstr "Pull request #{0} ontkoppelen"
 
 msgid "Unlink task"
 msgstr "Taak ontkoppelen"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Ticket {0} ontkoppelen"
 
 msgid "Unmute"
 msgstr "Dempen opheffen"

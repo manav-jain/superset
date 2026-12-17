@@ -152,6 +152,15 @@ export interface PullRequestsListPaneData {
 	kind: "pull-requests";
 }
 
+export interface TicketsListPaneData {
+	kind: "tickets";
+}
+
+export interface TicketPaneData {
+	identifier: string;
+	url: string;
+}
+
 export interface ChecklistPaneData {
 	kind: "checklist";
 }
@@ -224,6 +233,8 @@ export type PaneViewerData =
 	| ReviewPaneData
 	| PagesListPaneData
 	| PullRequestsListPaneData
+	| TicketsListPaneData
+	| TicketPaneData
 	| ChecklistPaneData
 	| NewTabPaneData
 	| SubagentPaneData;

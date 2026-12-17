@@ -687,6 +687,9 @@ msgstr "{actor} hat die Aufgabe {to} zugewiesen"
 msgid "{actor} assigned themselves"
 msgstr "{actor} hat sich die Aufgabe zugewiesen"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} hat {field} geändert"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} hat die Priorität von {from} auf {to} geändert"
 
@@ -695,6 +698,9 @@ msgstr "{actor} hat den Status entfernt"
 
 msgid "{actor} created the task"
 msgstr "{actor} hat die Aufgabe erstellt"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} hat das Ticket erstellt"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} hat den Arbeitsbereich aus der Umgebung {environment} erstellt"
@@ -726,6 +732,9 @@ msgstr "{actor} hat {badge} eröffnet"
 msgid "{actor} published {chip}"
 msgstr "{actor} hat {chip} veröffentlicht"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} hat {value} aus {field} entfernt"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} hat den Zugriff für {target} entfernt"
 
@@ -753,6 +762,9 @@ msgstr "{actor} hat die Aufgabe in {title} umbenannt"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} hat den Workspace in <0>{0}</0> umbenannt"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} hat {field} auf {value} gesetzt"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} hat die Priorität auf {to} gesetzt"
@@ -934,9 +946,6 @@ msgstr "{count} GitHub-Stars"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} Hosts führen einen älteren Host-Dienst aus als diese App"
-
-msgid "{count} linked pull requests"
-msgstr "{count} verknüpfte Pull Requests"
 
 msgid "{count} selected"
 msgstr "{count} ausgewählt"
@@ -2148,6 +2157,9 @@ msgstr "Tests ergänzen, wo sie fehlen"
 msgid "Add the /automation prompt back to your message?"
 msgstr "Den /automation-Prompt wieder zu deiner Nachricht hinzufügen?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Füge den Plane-MCP-Server auf diesem Rechner zu Claude Code hinzu, mit URL, Workspace und API-Schlüssel. Tickets erscheinen dann hier."
+
 msgid "Add them"
 msgstr "Hinzufügen"
 
@@ -3115,6 +3127,9 @@ msgstr "Mir zugewiesen"
 msgid "Assignee"
 msgstr "Zuständig"
 
+msgid "Assignees"
+msgstr "Zuständige"
+
 msgid "Assisted"
 msgstr "Assistiert"
 
@@ -3174,6 +3189,9 @@ msgstr "Upload des Anhangs fehlgeschlagen: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Anhang wurde nicht hochgeladen — sende zuerst die Daten"
+
+msgid "Attachments"
+msgstr "Anhänge"
 
 msgid "Attachments need an online host"
 msgstr "Anhänge brauchen einen Host, der online ist"
@@ -4496,9 +4514,6 @@ msgstr "Klicke auf „↑ update“, um die Bestätigung vor dem Update anzuzeig
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Klicken, um die Session-ID zu kopieren (fortsetzen mit `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Klicken, um den Pull Request zu öffnen"
-
 msgid "Click two commits to define the range."
 msgstr "Klicke zwei Commits an, um den Bereich festzulegen."
 
@@ -5729,6 +5744,9 @@ msgstr "Warteschlange konnte nicht verlassen werden"
 
 msgid "Could not list directory"
 msgstr "Verzeichnis konnte nicht gelistet werden"
+
+msgid "Could not load"
+msgstr "Konnte nicht geladen werden"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Dropdown-Menü"
 msgid "Dropdown, context, and application menus"
 msgstr "Dropdown-, Kontext- und Anwendungsmenüs"
 
+msgid "Due date"
+msgstr "Fälligkeitsdatum"
+
 msgid "Due today"
 msgstr "Heute fällig"
 
@@ -9177,6 +9198,9 @@ msgstr "Vom Hackathon-Projekt zum Workspace für parallele Coding-Agents."
 
 msgid "From a template"
 msgstr "Aus einer Vorlage"
+
+msgid "From an agent session in this workspace"
+msgstr "Aus einer Agent-Sitzung in diesem Arbeitsbereich"
 
 msgid "From GitHub"
 msgstr "Von GitHub"
@@ -11126,6 +11150,9 @@ msgstr "Von dir verknüpft"
 msgid "Linking…"
 msgstr "Wird verknüpft…"
 
+msgid "Links"
+msgstr "Links"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Installierte Browser werden gesucht…"
 
 msgid "Looking for pages"
 msgstr "Seiten werden gesucht"
+
+msgid "Looking for tickets…"
+msgstr "Tickets werden gesucht…"
 
 msgid "Looking up a workspace"
 msgstr "Arbeitsbereich wird gesucht"
@@ -12087,6 +12117,9 @@ msgstr "Name aktualisiert!"
 msgid "Name, email, or team"
 msgstr "Name, E-Mail oder Team"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Im Branch oder in Pull Requests dieses Arbeitsbereichs genannt"
+
 msgid "Nameless Foreman"
 msgstr "Namenloser Vorarbeiter"
 
@@ -12671,6 +12704,9 @@ msgstr "Keine Leitung"
 
 msgid "No linked pull requests"
 msgstr "Keine verknüpften Pull Requests"
+
+msgid "No linked tickets"
+msgstr "Keine verknüpften Tickets"
 
 msgid "No listening agents"
 msgstr "Keine zuhörenden Agenten"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Pull Request öffnen"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Pull Request #{0} öffnen"
 
@@ -14506,6 +14541,9 @@ msgstr "Parallele Sitzungen pro Entwickler verdoppeln sich alle sieben Monate un
 msgid "Parameters"
 msgstr "Parameter"
 
+msgid "Parent"
+msgstr "Übergeordnet"
+
 msgid "Parent directory"
 msgstr "Übergeordnetes Verzeichnis"
 
@@ -14904,11 +14942,6 @@ msgstr "Antwort posten"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} erstellt"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR geschlossen"
@@ -15822,6 +15850,9 @@ msgstr "Pull Requests aktualisieren"
 
 msgid "Refresh status"
 msgstr "Status aktualisieren"
+
+msgid "Refresh tickets"
+msgstr "Tickets aktualisieren"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Wird beim nächsten Start von Claude Code aktualisiert."
@@ -18387,6 +18418,9 @@ msgstr "Einige Dateien überschreiten die maximale Größe und wurden nicht hinz
 msgid "Some models were priced with a fallback rate"
 msgstr "Einige Modelle wurden mit einem Ersatzpreis berechnet"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Ein Teil der Aktivität konnte nicht geladen werden."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Einige Repositories konnten nicht geladen werden: {0}"
@@ -20410,6 +20444,15 @@ msgstr "Schwellenwert"
 msgid "Ticket to production under one day, median"
 msgstr "Ticket bis Produktion unter einem Tag, Median"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "Ticket-URL oder BACKEND-123"
+
+msgid "Tickets"
+msgstr "Tickets"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Tickets, die du in einem Prompt nennst, und Tickets, die ein Agent aus diesem Arbeitsbereich oder seinen Workern anlegt oder aktualisiert, erscheinen hier. Weitere kannst du per URL oder ID verknüpfen."
+
 msgid "Tier"
 msgstr "Stufe"
 
@@ -20646,6 +20689,9 @@ msgstr "Aufgabenverwaltung"
 
 msgid "Track your brand in AI search"
 msgstr "Marke in der KI-Suche verfolgen"
+
+msgid "Tracker not connected"
+msgstr "Tracker nicht verbunden"
 
 msgid "Tracking"
 msgstr "Erfassung"
@@ -21001,6 +21047,10 @@ msgstr "Verknüpfung von Pull Request #{0} lösen"
 
 msgid "Unlink task"
 msgstr "Aufgabe trennen"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Verknüpfung von Ticket {0} lösen"
 
 msgid "Unmute"
 msgstr "Stummschaltung aufheben"

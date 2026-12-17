@@ -1,12 +1,12 @@
 import { Trans } from "@lingui/react/macro";
 import type { CreatePaneInput } from "@superset/panes";
 import { CloudSection } from "renderer/routes/_authenticated/_dashboard/components/CloudSection";
-import type { NewTabLists } from "../../../../hooks/useNewTabLists";
+import type { NewTabPages } from "../../../../hooks/useNewTabPages";
 import type { PaneViewerData } from "../../../../types";
 import { PagesListCard } from "../../../PagesListCard";
 
 interface NewTabPagesSectionProps {
-	pages: NewTabLists["pages"];
+	pages: NewTabPages;
 	onOpen: (pane: CreatePaneInput<PaneViewerData>) => void;
 }
 

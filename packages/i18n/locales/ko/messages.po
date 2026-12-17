@@ -687,6 +687,9 @@ msgstr "{actor} 님이 작업을 {to}에게 할당했습니다"
 msgid "{actor} assigned themselves"
 msgstr "{actor} 님이 자신에게 할당했습니다"
 
+msgid "{actor} changed {field}"
+msgstr "{actor}님이 {field} 변경"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} 님이 우선순위를 {from}에서 {to}(으)로 변경했습니다"
 
@@ -695,6 +698,9 @@ msgstr "{actor} 님이 상태를 지웠습니다"
 
 msgid "{actor} created the task"
 msgstr "{actor} 님이 작업을 만들었습니다"
+
+msgid "{actor} created the ticket"
+msgstr "{actor}님이 티켓을 생성함"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} 님이 환경 {environment}에서 워크스페이스를 만들었습니다"
@@ -726,6 +732,9 @@ msgstr "{actor} 님이 {badge}을(를) 열었습니다"
 msgid "{actor} published {chip}"
 msgstr "{actor} 님이 {chip}을(를) 게시했습니다"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor}님이 {field}에서 {value} 제거"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} 님이 {target}의 접근 권한을 제거했습니다"
 
@@ -753,6 +762,9 @@ msgstr "{actor} 님이 작업 이름을 {title}(으)로 변경했습니다"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} 님이 워크스페이스 이름을 <0>{0}</0>(으)로 변경했습니다"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor}님이 {field} 값을 {value}(으)로 설정"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} 님이 우선순위를 {to}(으)로 설정했습니다"
@@ -934,9 +946,6 @@ msgstr "GitHub 스타 {count}개"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count}개의 호스트가 이 앱보다 오래된 호스트 서비스를 실행 중입니다"
-
-msgid "{count} linked pull requests"
-msgstr "연결된 풀 리퀘스트 {count}개"
 
 msgid "{count} selected"
 msgstr "{count}개 선택됨"
@@ -2148,6 +2157,9 @@ msgstr "빠진 테스트 추가하기"
 msgid "Add the /automation prompt back to your message?"
 msgstr "/automation 프롬프트를 메시지에 다시 추가할까요?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "이 컴퓨터의 Claude Code에 URL, 워크스페이스, API 키와 함께 Plane MCP 서버를 추가하세요. 그러면 티켓이 여기에 표시됩니다."
+
 msgid "Add them"
 msgstr "추가"
 
@@ -3115,6 +3127,9 @@ msgstr "나에게 할당됨"
 msgid "Assignee"
 msgstr "담당자"
 
+msgid "Assignees"
+msgstr "담당자"
+
 msgid "Assisted"
 msgstr "보조"
 
@@ -3174,6 +3189,9 @@ msgstr "첨부 파일 업로드 실패: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "첨부 파일이 업로드되지 않았습니다 — 먼저 데이터를 전송하세요"
+
+msgid "Attachments"
+msgstr "첨부 파일"
 
 msgid "Attachments need an online host"
 msgstr "첨부하려면 호스트가 온라인이어야 합니다"
@@ -4496,9 +4514,6 @@ msgstr "“↑ update” 버튼을 클릭하면 업데이트 전 확인 창이 �
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "클릭하면 세션 ID를 복사합니다(`claude --resume <id>`로 이어서 진행)."
 
-msgid "Click to open the pull request"
-msgstr "클릭하여 풀 리퀘스트 열기"
-
 msgid "Click two commits to define the range."
 msgstr "커밋 두 개를 클릭해 범위를 지정하세요."
 
@@ -5729,6 +5744,9 @@ msgstr "대기열에서 나갈 수 없습니다"
 
 msgid "Could not list directory"
 msgstr "디렉터리를 나열할 수 없습니다"
+
+msgid "Could not load"
+msgstr "불러올 수 없음"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "드롭다운 메뉴"
 msgid "Dropdown, context, and application menus"
 msgstr "드롭다운, 컨텍스트, 애플리케이션 메뉴"
 
+msgid "Due date"
+msgstr "마감일"
+
 msgid "Due today"
 msgstr "오늘 결제 금액"
 
@@ -9177,6 +9198,9 @@ msgstr "해커톤 프로젝트에서 병렬 코딩 에이전트를 위한 워크
 
 msgid "From a template"
 msgstr "템플릿에서"
+
+msgid "From an agent session in this workspace"
+msgstr "이 워크스페이스의 에이전트 세션에서"
 
 msgid "From GitHub"
 msgstr "GitHub에서"
@@ -11126,6 +11150,9 @@ msgstr "직접 연결함"
 msgid "Linking…"
 msgstr "연결 중…"
 
+msgid "Links"
+msgstr "링크"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "설치된 브라우저를 찾는 중…"
 
 msgid "Looking for pages"
 msgstr "페이지 찾는 중"
+
+msgid "Looking for tickets…"
+msgstr "티켓 찾는 중…"
 
 msgid "Looking up a workspace"
 msgstr "워크스페이스 찾는 중"
@@ -12087,6 +12117,9 @@ msgstr "이름이 업데이트되었습니다!"
 msgid "Name, email, or team"
 msgstr "이름, 이메일 또는 팀"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "이 워크스페이스의 브랜치 또는 풀 리퀘스트에 언급됨"
+
 msgid "Nameless Foreman"
 msgstr "이름 없는 작업반장"
 
@@ -12671,6 +12704,9 @@ msgstr "리드 없음"
 
 msgid "No linked pull requests"
 msgstr "연결된 풀 리퀘스트가 없습니다"
+
+msgid "No linked tickets"
+msgstr "연결된 티켓이 없습니다"
 
 msgid "No listening agents"
 msgstr "댓글 수신 에이전트 없음"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "풀 리퀘스트 열기"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "풀 리퀘스트 #{0} 열기"
 
@@ -14506,6 +14541,9 @@ msgstr "개발자당 병렬 세션 수가 7개월마다 두 배로 늘어나며 
 msgid "Parameters"
 msgstr "매개변수"
 
+msgid "Parent"
+msgstr "상위 항목"
+
 msgid "Parent directory"
 msgstr "상위 디렉터리"
 
@@ -14904,11 +14942,6 @@ msgstr "답글 게시"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} 생성됨"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR 닫힘"
@@ -15822,6 +15850,9 @@ msgstr "풀 리퀘스트 새로 고침"
 
 msgid "Refresh status"
 msgstr "상태 새로 고침"
+
+msgid "Refresh tickets"
+msgstr "티켓 새로 고침"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "다음에 Claude Code를 실행하면 갱신됩니다."
@@ -18387,6 +18418,9 @@ msgstr "일부 파일이 최대 크기를 초과해 추가되지 않았습니다
 msgid "Some models were priced with a fallback rate"
 msgstr "일부 모델은 대체 단가로 계산했습니다"
 
+msgid "Some of the activity could not be loaded."
+msgstr "일부 활동을 불러오지 못했습니다."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "일부 리포지토리를 불러오지 못했습니다: {0}"
@@ -20410,6 +20444,15 @@ msgstr "기준값"
 msgid "Ticket to production under one day, median"
 msgstr "티켓부터 프로덕션까지 중앙값 하루 미만"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "티켓 URL 또는 BACKEND-123"
+
+msgid "Tickets"
+msgstr "티켓"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "프롬프트에서 언급한 티켓과 이 워크스페이스 또는 워커에서 에이전트가 만들거나 업데이트한 티켓이 여기에 표시됩니다. 다른 티켓은 URL 또는 ID로 연결하세요."
+
 msgid "Tier"
 msgstr "등급"
 
@@ -20646,6 +20689,9 @@ msgstr "작업 관리 위치"
 
 msgid "Track your brand in AI search"
 msgstr "AI 검색에서 브랜드 노출 추적"
+
+msgid "Tracker not connected"
+msgstr "트래커가 연결되지 않음"
 
 msgid "Tracking"
 msgstr "추적 기간"
@@ -21001,6 +21047,10 @@ msgstr "풀 리퀘스트 #{0} 연결 해제"
 
 msgid "Unlink task"
 msgstr "작업 연결 해제"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "티켓 {0} 연결 해제"
 
 msgid "Unmute"
 msgstr "음소거 해제"

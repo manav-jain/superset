@@ -681,6 +681,9 @@ msgstr "{actor} призначив(-ла) виконавця: {to}"
 msgid "{actor} assigned themselves"
 msgstr "{actor} призначив(-ла) завдання собі"
 
+msgid "{actor} changed {field}"
+msgstr "{actor}: змінено поле {field}"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} змінив(-ла) пріоритет з {from} на {to}"
 
@@ -689,6 +692,9 @@ msgstr "{actor} скинув(-ла) статус"
 
 msgid "{actor} created the task"
 msgstr "{actor} створив(-ла) завдання"
+
+msgid "{actor} created the ticket"
+msgstr "{actor}: тікет створено"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} створив(-ла) робочий простір із середовища {environment}"
@@ -720,6 +726,9 @@ msgstr "{actor} відкрив(-ла) {badge}"
 msgid "{actor} published {chip}"
 msgstr "{actor} опублікував(-ла) {chip}"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor}: {value} вилучено з {field}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} закрив(-ла) доступ для {target}"
 
@@ -747,6 +756,9 @@ msgstr "{actor} перейменував(-ла) завдання на {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} перейменував(-ла) робочий простір на <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor}: {field} — нове значення {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} встановив(-ла) пріоритет {to}"
@@ -928,9 +940,6 @@ msgstr "Зірок на GitHub: {count}"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "Хостів зі старішою службою хоста, ніж у цього застосунку: {count}"
-
-msgid "{count} linked pull requests"
-msgstr "Пов’язаних пул-реквестів: {count}"
 
 msgid "{count} selected"
 msgstr "Вибрано: {count}"
@@ -2142,6 +2151,9 @@ msgstr "Додай тести там, де їх немає"
 msgid "Add the /automation prompt back to your message?"
 msgstr "Повернути промпт /automation у ваше повідомлення?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Додайте MCP-сервер Plane до Claude Code на цьому комп’ютері, вказавши URL, робочий простір і ключ API. Тікети з’являться тут."
+
 msgid "Add them"
 msgstr "Додати їх"
 
@@ -3109,6 +3121,9 @@ msgstr "Призначені мені"
 msgid "Assignee"
 msgstr "Виконавець"
 
+msgid "Assignees"
+msgstr "Виконавці"
+
 msgid "Assisted"
 msgstr "З підказками"
 
@@ -3168,6 +3183,9 @@ msgstr "Не вдалося завантажити вкладення: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Вкладення не завантажено — спочатку надішліть дані"
+
+msgid "Attachments"
+msgstr "Вкладення"
 
 msgid "Attachments need an online host"
 msgstr "Для вкладень потрібен хост у мережі"
@@ -4490,9 +4508,6 @@ msgstr "Натисніть «↑ update», щоб побачити підтве�
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Натисніть, щоб скопіювати ID сеансу (відновлення: `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Натисніть, щоб відкрити пул-реквест"
-
 msgid "Click two commits to define the range."
 msgstr "Натисніть два коміти, щоб задати діапазон."
 
@@ -5723,6 +5738,9 @@ msgstr "Не вдалося вийти з черги"
 
 msgid "Could not list directory"
 msgstr "Не вдалося отримати вміст папки"
+
+msgid "Could not load"
+msgstr "Не вдалося завантажити"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7547,6 +7565,9 @@ msgstr "Спадне меню"
 msgid "Dropdown, context, and application menus"
 msgstr "Спадні та контекстні меню, меню застосунку"
 
+msgid "Due date"
+msgstr "Термін"
+
 msgid "Due today"
 msgstr "Сьогодні до сплати"
 
@@ -9171,6 +9192,9 @@ msgstr "Від проєкту з хакатону до робочого прос
 
 msgid "From a template"
 msgstr "Із шаблону"
+
+msgid "From an agent session in this workspace"
+msgstr "Із сесії агента в цьому робочому просторі"
 
 msgid "From GitHub"
 msgstr "З GitHub"
@@ -11120,6 +11144,9 @@ msgstr "Пов’язано вами"
 msgid "Linking…"
 msgstr "Зв’язування…"
 
+msgid "Links"
+msgstr "Посилання"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11395,6 +11422,9 @@ msgstr "Шукаємо встановлені браузери…"
 
 msgid "Looking for pages"
 msgstr "Шукаємо сторінки"
+
+msgid "Looking for tickets…"
+msgstr "Пошук тікетів…"
 
 msgid "Looking up a workspace"
 msgstr "Шукаємо робочий простір"
@@ -12081,6 +12111,9 @@ msgstr "Ім'я оновлено!"
 msgid "Name, email, or team"
 msgstr "Ім'я, ел. пошта або команда"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Згадано в гілці або пул-реквестах цього робочого простору"
+
 msgid "Nameless Foreman"
 msgstr "Безіменний бригадир"
 
@@ -12665,6 +12698,9 @@ msgstr "Без керівника"
 
 msgid "No linked pull requests"
 msgstr "Немає пов’язаних пул-реквестів"
+
+msgid "No linked tickets"
+msgstr "Немає пов’язаних тікетів"
 
 msgid "No listening agents"
 msgstr "Немає агентів, що слухають"
@@ -13890,7 +13926,6 @@ msgid "Open Pull Request"
 msgstr "Відкрити пул-реквест"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Відкрити пул-реквест #{0}"
 
@@ -14500,6 +14535,9 @@ msgstr "Кількість паралельних сеансів на розро
 msgid "Parameters"
 msgstr "Параметри"
 
+msgid "Parent"
+msgstr "Батьківський"
+
 msgid "Parent directory"
 msgstr "Батьківська папка"
 
@@ -14898,11 +14936,6 @@ msgstr "Надіслати відповідь"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14911,11 +14944,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} створено"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "ПР #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR закрито"
@@ -15816,6 +15844,9 @@ msgstr "Оновити пул-реквести"
 
 msgid "Refresh status"
 msgstr "Оновити статус"
+
+msgid "Refresh tickets"
+msgstr "Оновити тікети"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Оновиться під час наступного запуску Claude Code."
@@ -18381,6 +18412,9 @@ msgstr "Деякі файли перевищують максимальний р
 msgid "Some models were priced with a fallback rate"
 msgstr "Для деяких моделей застосовано резервну ставку"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Не вдалося завантажити частину активності."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Не вдалося завантажити деякі репозиторії: {0}"
@@ -20404,6 +20438,15 @@ msgstr "Поріг"
 msgid "Ticket to production under one day, median"
 msgstr "Від тікета до продакшену менше ніж за день (медіана)"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "URL тікета або BACKEND-123"
+
+msgid "Tickets"
+msgstr "Тікети"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Тут з’являються тікети, які ви згадуєте в промпті, і тікети, які агент створює або оновлює з цього робочого простору чи його воркерів. Інші можна пов’язати за URL або ідентифікатором."
+
 msgid "Tier"
 msgstr "Рівень"
 
@@ -20640,6 +20683,9 @@ msgstr "Відстежувати завдання в"
 
 msgid "Track your brand in AI search"
 msgstr "Відстежуйте свій бренд у ШІ-пошуку"
+
+msgid "Tracker not connected"
+msgstr "Трекер не підключено"
 
 msgid "Tracking"
 msgstr "Відстеження"
@@ -20995,6 +21041,10 @@ msgstr "Від’єднати пул-реквест #{0}"
 
 msgid "Unlink task"
 msgstr "Від'єднати завдання"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Від’єднати тікет {0}"
 
 msgid "Unmute"
 msgstr "Увімкнути звук"

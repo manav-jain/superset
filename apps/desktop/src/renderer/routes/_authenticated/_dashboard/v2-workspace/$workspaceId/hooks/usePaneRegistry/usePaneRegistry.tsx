@@ -24,6 +24,7 @@ import {
 	Monitor,
 	Plus,
 	Smartphone,
+	Ticket,
 } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import {
@@ -75,6 +76,7 @@ import {
 	SUBAGENT_PANE_KIND,
 	type SubagentPaneData,
 	type TerminalPaneData,
+	type TicketPaneData,
 } from "../../types";
 import { ignoreChatTerminal } from "../../utils/closedChatSessions";
 import {
@@ -126,6 +128,8 @@ import { TerminalPaneHeaderExtras } from "./components/TerminalPane/components/T
 import { TerminalPaneIcon } from "./components/TerminalPane/components/TerminalPaneIcon";
 import { TerminalSessionDropdown } from "./components/TerminalPane/components/TerminalSessionDropdown";
 import { terminalContextMenuLinkStore } from "./components/TerminalPane/contextMenuLinkStore";
+import { TicketPane } from "./components/TicketPane";
+import { TicketsListPane } from "./components/TicketsListPane";
 import { useSurfaceFork } from "./hooks/useSurfaceFork";
 import { useUndoableChatClose } from "./hooks/useUndoableChatClose";
 import { openInActions } from "./utils/openInActions";
@@ -827,6 +831,31 @@ export function usePaneRegistry({
 						workspaceId={workspaceId}
 						onOpenPullRequest={(ref) =>
 							openPullRequestPaneInStore(ctx.store, ref, "tab")
+						}
+					/>
+				),
+			},
+			tickets: {
+				getIcon: () => <Ticket className="size-3.5" />,
+				getTitle: () => t({ message: "Tickets" }),
+				renderPane: (ctx: RendererContext<PaneViewerData>) => (
+					<TicketsListPane
+						workspaceId={workspaceId}
+						onOpenTicket={(data) =>
+							ctx.store.getState().addTab({ panes: [{ kind: "ticket", data }] })
+						}
+					/>
+				),
+			},
+			ticket: {
+				keepAlive: true,
+				getIcon: () => <Ticket className="size-3.5" />,
+				getTitle: (pane) => (pane.data as TicketPaneData).identifier,
+				renderPane: (ctx: RendererContext<PaneViewerData>) => (
+					<TicketPane
+						data={ctx.pane.data as TicketPaneData}
+						onOpenTicket={(data) =>
+							ctx.store.getState().addTab({ panes: [{ kind: "ticket", data }] })
 						}
 					/>
 				),

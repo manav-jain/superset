@@ -1,10 +1,6 @@
-import type { MessageDescriptor } from "@lingui/core";
-import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { i18n } from "@superset/i18n";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
-import { useNavigate } from "@tanstack/react-router";
 import {
 	type ComponentPropsWithoutRef,
 	forwardRef,
@@ -18,19 +14,14 @@ import { LuArchive } from "react-icons/lu";
 import { WorkspaceNameMarquee } from "renderer/components/WorkspaceNameMarquee";
 import { useFocusVisible } from "renderer/hooks/useFocusVisible";
 import { HotkeyLabel } from "renderer/hotkeys";
-import { usePullRequestLinkPolicy } from "renderer/lib/clickPolicy";
-import { openPullRequestLink } from "renderer/lib/github/openPullRequestLink";
 import { useDashboardSidebarWorkspacePorts } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/providers/DashboardSidebarPortsProvider";
-import { navigateToV2Workspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { getStatusTooltip } from "renderer/screens/main/components/StatusIndicator";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
 import { useInlineWorkspacePortsEnabled } from "renderer/stores/inline-workspace-ports";
-import { usePullRequestPaneIntent } from "renderer/stores/pull-request-pane-intent";
 import type { ActivePaneStatus } from "shared/tabs-types";
 import type {
 	DashboardSidebarWorkspace,
 	DashboardSidebarWorkspaceIndentation,
-	DashboardSidebarWorkspacePullRequest,
 } from "../../../../types";
 import { DashboardSidebarWorkspaceQueuedBadge } from "../DashboardSidebarWorkspaceQueuedBadge";
 import { DashboardSidebarOpenCloudHostGlyph } from "./components/DashboardSidebarOpenCloudHostGlyph";
@@ -39,30 +30,7 @@ import { DashboardSidebarRowEventBoundary } from "./components/DashboardSidebarR
 import { DashboardSidebarWorkspaceChips } from "./components/DashboardSidebarWorkspaceChips";
 import { DashboardSidebarWorkspaceHostGlyph } from "./components/DashboardSidebarWorkspaceHostGlyph";
 import { DashboardSidebarWorkspaceLeadIndicator } from "./components/DashboardSidebarWorkspaceLeadIndicator";
-import { DashboardSidebarWorkspacePullRequestsBadge } from "./components/DashboardSidebarWorkspacePullRequestsBadge";
 import { getNameInitials } from "./utils/getNameInitials";
-
-const PR_STATE_LABEL: Record<
-	DashboardSidebarWorkspacePullRequest["state"],
-	MessageDescriptor
-> = {
-	open: msg({
-		message: "Open",
-		context: "status",
-	}),
-	merged: msg({
-		message: "Merged",
-	}),
-	closed: msg({
-		message: "Closed",
-	}),
-	draft: msg({
-		message: "Draft",
-	}),
-	queued: msg({
-		message: "Queued",
-	}),
-};
 
 interface DashboardSidebarExpandedWorkspaceRowProps
 	extends ComponentPropsWithoutRef<"div"> {
@@ -125,18 +93,10 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 		const repoContext = pinnedContext ?? workspace.repoContext;
 		const resolvedIndentation =
 			indentation ?? (isInSection ? "grouped" : "workspace");
-		const {
-			hostType,
-			hostIsOnline,
-			name,
-			branch,
-			pullRequest,
-			pendingTransaction,
-		} = workspace;
+		const { hostType, hostIsOnline, name, branch, pendingTransaction } =
+			workspace;
 		const isPending = pendingTransaction?.type === "insert";
 		const localRef = useRef<HTMLDivElement>(null);
-		const navigate = useNavigate();
-		const linkPolicy = usePullRequestLinkPolicy();
 		// Drives the name's hover-reveal for keyboard users: the row, not the
 		// name span, is what's actually tabbable.
 		const {
@@ -156,12 +116,10 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 
 		const creationStatusText = isPending ? t({ message: "Creating…" }) : null;
 		const isCloudWorkspace = hostType === "cloud";
+		const showsShortcut = Boolean(shortcutLabel) && !isPending && !isSelected;
 		const closeLabel = isCloudWorkspace
 			? t({ message: "Archive workspace" })
 			: t({ message: "Delete workspace" });
-		// The slot stays the PR's button whatever glyph precedence puts in it,
-		// so a working row's PR is one click away, as before.
-		const showsPullRequest = !isPending && pullRequest !== null;
 		const inlinePortsEnabled = useInlineWorkspacePortsEnabled();
 		const portGroup = useDashboardSidebarWorkspacePorts(workspace.id);
 		const ports =
@@ -178,7 +136,6 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 				workspaceStatus={workspaceStatus}
 				isCreatePending={isPending}
 				sandboxStatus={sandboxStatus}
-				pullRequestState={pullRequest?.state ?? null}
 			/>
 		);
 
@@ -237,65 +194,6 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 						<span className="mr-2 flex size-4 shrink-0 items-center justify-center text-foreground">
 							<HiCheck className="size-3.5" />
 						</span>
-					) : showsPullRequest && pullRequest ? (
-						<Tooltip delayDuration={500}>
-							<TooltipTrigger asChild>
-								<button
-									type="button"
-									onClick={(event) => {
-										event.stopPropagation();
-										// Lands in the workspace with its PR pane open, rather
-										// than on GitHub; the pane keeps the GitHub link.
-										openPullRequestLink(
-											pullRequest.url,
-											linkPolicy.getAction(event),
-											(ref, placement) => {
-												usePullRequestPaneIntent.getState().request({
-													workspaceId: workspace.id,
-													...ref,
-													placement,
-												});
-												void navigateToV2Workspace(workspace.id, navigate);
-											},
-										);
-									}}
-									onKeyDown={(event) => {
-										if (event.key === "Enter" || event.key === " ") {
-											event.stopPropagation();
-										}
-									}}
-									aria-label={t({
-										message: `Open pull request #${pullRequest.number}`,
-									})}
-									className="mr-2 flex size-4 shrink-0 cursor-pointer items-center justify-center rounded hover:bg-foreground/10"
-								>
-									{leadIndicator}
-								</button>
-							</TooltipTrigger>
-							<TooltipContent side="right" sideOffset={8}>
-								<p className="text-xs font-medium">
-									<Trans>
-										PR #{pullRequest.number} —{" "}
-										{i18n._(PR_STATE_LABEL[pullRequest.state])}
-									</Trans>
-								</p>
-								{(sandboxLabel ??
-									(workspaceStatus && getStatusTooltip(workspaceStatus))) && (
-									<p className="text-xs text-muted-foreground">
-										{sandboxLabel ??
-											(workspaceStatus
-												? getStatusTooltip(workspaceStatus)
-												: null)}
-									</p>
-								)}
-								<p className="text-xs text-muted-foreground">
-									<Trans>Click to open the pull request</Trans>
-								</p>
-								<p className="text-xs text-muted-foreground">
-									{linkPolicy.hint}
-								</p>
-							</TooltipContent>
-						</Tooltip>
 					) : sandboxLabel || (workspaceStatus && !isPending) ? (
 						<Tooltip delayDuration={500}>
 							<TooltipTrigger asChild>
@@ -384,14 +282,9 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 									{creationStatusText}
 								</span>
 							) : (
-								<div className="flex items-center gap-1.5">
-									<DashboardSidebarWorkspaceQueuedBadge
-										workspaceId={workspace.id}
-									/>
-									<DashboardSidebarWorkspacePullRequestsBadge
-										links={workspace.pullRequestLinks ?? []}
-									/>
-								</div>
+								<DashboardSidebarWorkspaceQueuedBadge
+									workspaceId={workspace.id}
+								/>
 							)}
 							<div className="grid items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1">
 								{/* Not plain focus-within: a clicked row keeps focus, and the open cloud row's glyph must stay in view while it connects. */}
@@ -401,6 +294,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 										!isPending &&
 											!isSelected &&
 											"group-hover:invisible group-[:focus-within:not(:focus:not(:focus-visible))]:invisible",
+										showsShortcut && "[[data-shortcut-hints]_&]:invisible",
 									)}
 								>
 									{isCloudWorkspace && isActive ? (
@@ -415,7 +309,12 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 									)}
 								</span>
 								{!isPending && !isSelected && (
-									<div className="hidden items-center justify-end gap-1.5 group-hover:flex group-[:focus-within:not(:focus:not(:focus-visible))]:flex">
+									<div
+										className={cn(
+											"hidden items-center justify-end gap-1.5 group-hover:flex group-[:focus-within:not(:focus:not(:focus-visible))]:flex",
+											showsShortcut && "[[data-shortcut-hints]_&]:flex",
+										)}
+									>
 										{shortcutLabel && (
 											<span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
 												{shortcutLabel}
@@ -438,7 +337,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 															event.stopPropagation();
 														}
 													}}
-													className="flex size-5 items-center justify-center rounded text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+													className="hidden size-5 items-center justify-center rounded text-muted-foreground hover:bg-foreground/10 hover:text-foreground group-hover:flex group-[:focus-within:not(:focus:not(:focus-visible))]:flex"
 													aria-label={closeLabel}
 												>
 													{isCloudWorkspace ? (

@@ -687,6 +687,9 @@ msgstr "{actor} přiřadil(a) úkol uživateli {to}"
 msgid "{actor} assigned themselves"
 msgstr "{actor} si úkol přiřadil(a)"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} změnil(a) {field}"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} změnil(a) prioritu z {from} na {to}"
 
@@ -695,6 +698,9 @@ msgstr "{actor} odebral(a) stav"
 
 msgid "{actor} created the task"
 msgstr "{actor} vytvořil(a) úkol"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} vytvořil(a) tiket"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} vytvořil(a) pracovní prostor z prostředí {environment}"
@@ -726,6 +732,9 @@ msgstr "{actor} otevřel(a) {badge}"
 msgid "{actor} published {chip}"
 msgstr "{actor} publikoval(a) {chip}"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} odebral(a) {value} z {field}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} odebral(a) přístup: {target}"
 
@@ -753,6 +762,9 @@ msgstr "{actor} přejmenoval(a) úkol na {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} přejmenoval(a) pracovní prostor na <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} nastavil(a) {field} na {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} nastavil(a) prioritu na {to}"
@@ -934,9 +946,6 @@ msgstr "{count} hvězd na GitHubu"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} hostitelů používá starší službu hostitele než tato aplikace"
-
-msgid "{count} linked pull requests"
-msgstr "Propojené pull requesty: {count}"
 
 msgid "{count} selected"
 msgstr "Vybráno: {count}"
@@ -2148,6 +2157,9 @@ msgstr "Doplnit testy tam, kde chybí"
 msgid "Add the /automation prompt back to your message?"
 msgstr "Přidat prompt /automation zpět do vaší zprávy?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Přidejte server Plane MCP do Claude Code na tomto počítači, včetně URL, pracovního prostoru a klíče API. Tikety se pak zobrazí zde."
+
 msgid "Add them"
 msgstr "Přidat je"
 
@@ -3115,6 +3127,9 @@ msgstr "Přiřazené mně"
 msgid "Assignee"
 msgstr "Řešitel"
 
+msgid "Assignees"
+msgstr "Řešitelé"
+
 msgid "Assisted"
 msgstr "Asistovaný"
 
@@ -3174,6 +3189,9 @@ msgstr "Nahrání přílohy selhalo: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Příloha nebyla nahrána — nejdřív odešlete data"
+
+msgid "Attachments"
+msgstr "Přílohy"
 
 msgid "Attachments need an online host"
 msgstr "Přílohy vyžadují hosta online"
@@ -4496,9 +4514,6 @@ msgstr "Kliknutím na „↑ update“ zobrazíte potvrzení před aktualizací"
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Kliknutím zkopírujete ID relace (pokračování přes `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Kliknutím otevřete pull request"
-
 msgid "Click two commits to define the range."
 msgstr "Kliknutím na dva commity určíte rozsah."
 
@@ -5729,6 +5744,9 @@ msgstr "Nepodařilo se opustit frontu"
 
 msgid "Could not list directory"
 msgstr "Nepodařilo se vypsat adresář"
+
+msgid "Could not load"
+msgstr "Nepodařilo se načíst"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Rozbalovací nabídka"
 msgid "Dropdown, context, and application menus"
 msgstr "Rozbalovací, kontextové a aplikační nabídky"
 
+msgid "Due date"
+msgstr "Termín"
+
 msgid "Due today"
 msgstr "K úhradě dnes"
 
@@ -9177,6 +9198,9 @@ msgstr "Od projektu z hackathonu k pracovnímu prostoru pro paralelní kódovac�
 
 msgid "From a template"
 msgstr "Ze šablony"
+
+msgid "From an agent session in this workspace"
+msgstr "Z relace agenta v tomto pracovním prostoru"
 
 msgid "From GitHub"
 msgstr "Z GitHubu"
@@ -11126,6 +11150,9 @@ msgstr "Propojeno vámi"
 msgid "Linking…"
 msgstr "Propojování…"
 
+msgid "Links"
+msgstr "Odkazy"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Hledám nainstalované prohlížeče…"
 
 msgid "Looking for pages"
 msgstr "Hledám stránky"
+
+msgid "Looking for tickets…"
+msgstr "Hledání tiketů…"
 
 msgid "Looking up a workspace"
 msgstr "Hledám pracovní prostor"
@@ -12087,6 +12117,9 @@ msgstr "Jméno aktualizováno!"
 msgid "Name, email, or team"
 msgstr "Jméno, e-mail nebo tým"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Uvedeno ve větvi nebo pull requestech tohoto pracovního prostoru"
+
 msgid "Nameless Foreman"
 msgstr "Bezejmenný mistr"
 
@@ -12671,6 +12704,9 @@ msgstr "Bez vedoucího"
 
 msgid "No linked pull requests"
 msgstr "Žádné propojené pull requesty"
+
+msgid "No linked tickets"
+msgstr "Žádné propojené tikety"
 
 msgid "No listening agents"
 msgstr "Žádní naslouchající agenti"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Otevřít pull request"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Otevřít pull request #{0}"
 
@@ -14506,6 +14541,9 @@ msgstr "Počet souběžných relací na vývojáře se každých sedm měsíců 
 msgid "Parameters"
 msgstr "Parametry"
 
+msgid "Parent"
+msgstr "Nadřazený"
+
 msgid "Parent directory"
 msgstr "Nadřazený adresář"
 
@@ -14904,11 +14942,6 @@ msgstr "Odeslat odpověď"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} vytvořen"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR uzavřen"
@@ -15822,6 +15850,9 @@ msgstr "Obnovit pull requesty"
 
 msgid "Refresh status"
 msgstr "Obnovit stav"
+
+msgid "Refresh tickets"
+msgstr "Obnovit tikety"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Obnoví se při příštím spuštění Claude Code."
@@ -18387,6 +18418,9 @@ msgstr "Některé soubory překračují maximální velikost a nebyly přidány.
 msgid "Some models were priced with a fallback rate"
 msgstr "U některých modelů byla použita náhradní sazba"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Část aktivity se nepodařilo načíst."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Některé repozitáře se nepodařilo načíst: {0}"
@@ -20410,6 +20444,15 @@ msgstr "Práh"
 msgid "Ticket to production under one day, median"
 msgstr "Od ticketu do produkce pod jeden den, medián"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "URL tiketu nebo BACKEND-123"
+
+msgid "Tickets"
+msgstr "Tikety"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Zde se objeví tikety, které zmíníte v promptu, a tikety, které agent založí nebo upraví z tohoto pracovního prostoru nebo jeho workerů. Další propojte pomocí URL nebo ID."
+
 msgid "Tier"
 msgstr "Tarif"
 
@@ -20646,6 +20689,9 @@ msgstr "Sledovat úkoly v"
 
 msgid "Track your brand in AI search"
 msgstr "Sledujte svou značku ve vyhledávání s AI"
+
+msgid "Tracker not connected"
+msgstr "Tracker není připojen"
 
 msgid "Tracking"
 msgstr "Sleduji"
@@ -21001,6 +21047,10 @@ msgstr "Odpojit pull request #{0}"
 
 msgid "Unlink task"
 msgstr "Odpojit úkol"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Odpojit tiket {0}"
 
 msgid "Unmute"
 msgstr "Zrušit ztlumení"

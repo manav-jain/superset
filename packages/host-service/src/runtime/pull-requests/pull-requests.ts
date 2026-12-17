@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { open } from "node:fs/promises";
 import type { Octokit } from "@octokit/rest";
 import { parseGitHubRemote } from "@superset/shared/github-remote";
 import { computeChecksStatus } from "@superset/shared/pull-request-checks";
@@ -16,6 +15,7 @@ import type { EventBus } from "../../events/event-bus";
 import type { GitWatcher } from "../../events/git-watcher";
 import type { ExecGh } from "../../trpc/router/workspace-creation/utils/exec-gh";
 import { type GitFactory, resolveDefaultBranchName } from "../git";
+import { TranscriptTail } from "../transcript-tail";
 import { ConditionalGh } from "./utils/conditional-gh";
 import {
 	GitHubAvailabilityGate,
@@ -769,45 +769,16 @@ export class PullRequestRuntimeManager {
 		return { pullRequestId };
 	}
 
-	private readonly transcriptScans = new Map<
-		string,
-		{ offset: number; pendingToolUseIds: Set<string>; running: Promise<void> }
-	>();
+	private readonly transcripts = new TranscriptTail();
 
-	/**
-	 * Links every PR that `gh pr create` printed in an agent transcript. Reads
-	 * only what was appended since the last scan; the first scan after a host
-	 * start reads the whole file, so earlier PRs of the session link too.
-	 */
+	/** Links every PR that `gh pr create` printed in an agent transcript, earlier ones of the session too. */
 	linkPullRequestsCreatedInTranscript(
 		workspaceId: string,
 		transcriptPath: string,
 	): Promise<void> {
-		const scan = this.transcriptScans.get(transcriptPath) ?? {
-			offset: 0,
-			pendingToolUseIds: new Set<string>(),
-			running: Promise.resolve(),
-		};
-		this.transcriptScans.set(transcriptPath, scan);
-		scan.running = scan.running
-			.then(async () => {
-				const file = await open(transcriptPath, "r");
-				let chunk: Buffer;
-				try {
-					const { size } = await file.stat();
-					if (size < scan.offset) scan.offset = 0;
-					chunk = Buffer.alloc(size - scan.offset);
-					await file.read(chunk, 0, chunk.length, scan.offset);
-				} finally {
-					await file.close();
-				}
-				const end = chunk.lastIndexOf(10);
-				if (end === -1) return;
-				scan.offset += end + 1;
-				const urls = findCreatedPullRequestUrls(
-					chunk.subarray(0, end).toString("utf8").split("\n"),
-					scan.pendingToolUseIds,
-				);
+		return this.transcripts
+			.scan(transcriptPath, async (lines, pendingToolUseIds) => {
+				const urls = findCreatedPullRequestUrls(lines, pendingToolUseIds);
 				for (const url of new Set(urls)) {
 					await this.linkPullRequest({
 						workspaceId,
@@ -827,7 +798,6 @@ export class PullRequestRuntimeManager {
 					{ transcriptPath, error },
 				);
 			});
-		return scan.running;
 	}
 
 	/**

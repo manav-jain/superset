@@ -1,1 +1,0 @@
-export { DashboardSidebarWorkspacePullRequestsBadge } from "./DashboardSidebarWorkspacePullRequestsBadge";

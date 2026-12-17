@@ -3,6 +3,7 @@ export type RightPaneKind =
 	| "diff"
 	| "pages-list"
 	| "pull-requests"
+	| "tickets"
 	| "checklist"
 	| "browser"
 	| "desktop"

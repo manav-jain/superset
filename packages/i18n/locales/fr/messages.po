@@ -687,6 +687,9 @@ msgstr "{actor} a attribué la tâche à {to}"
 msgid "{actor} assigned themselves"
 msgstr "{actor} s’est attribué la tâche"
 
+msgid "{actor} changed {field}"
+msgstr "{actor} a modifié {field}"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} a changé la priorité de {from} à {to}"
 
@@ -695,6 +698,9 @@ msgstr "{actor} a retiré le statut"
 
 msgid "{actor} created the task"
 msgstr "{actor} a créé la tâche"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} a créé le ticket"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} a créé l’espace de travail à partir de l’environnement {environment}"
@@ -726,6 +732,9 @@ msgstr "{actor} a ouvert {badge}"
 msgid "{actor} published {chip}"
 msgstr "{actor} a publié {chip}"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor} a retiré {value} de {field}"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor} a retiré l’accès de {target}"
 
@@ -753,6 +762,9 @@ msgstr "{actor} a renommé la tâche en {title}"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} a renommé l’espace de travail en <0>{0}</0>"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor} a défini {field} sur {value}"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} a défini la priorité sur {to}"
@@ -934,9 +946,6 @@ msgstr "{count} étoiles GitHub"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} hôtes exécutent un service d'hôte plus ancien que cette application"
-
-msgid "{count} linked pull requests"
-msgstr "{count} pull requests liées"
 
 msgid "{count} selected"
 msgstr "{count} sélectionnée(s)"
@@ -2148,6 +2157,9 @@ msgstr "Ajouter des tests là où il en manque"
 msgid "Add the /automation prompt back to your message?"
 msgstr "Rajouter le prompt /automation à votre message ?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Ajoutez le serveur MCP Plane à Claude Code sur cette machine, avec son URL, son espace de travail et sa clé API. Les tickets s’afficheront alors ici."
+
 msgid "Add them"
 msgstr "Les ajouter"
 
@@ -3115,6 +3127,9 @@ msgstr "Assignées à moi"
 msgid "Assignee"
 msgstr "Assigné"
 
+msgid "Assignees"
+msgstr "Assignés"
+
 msgid "Assisted"
 msgstr "Assisté"
 
@@ -3174,6 +3189,9 @@ msgstr "Échec de l'envoi de la pièce jointe : {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "La pièce jointe n'a pas été téléversée — envoyez d'abord les données"
+
+msgid "Attachments"
+msgstr "Pièces jointes"
 
 msgid "Attachments need an online host"
 msgstr "Les pièces jointes nécessitent un hôte en ligne"
@@ -4496,9 +4514,6 @@ msgstr "Cliquez sur le bouton « ↑ update » pour afficher la confirmation ava
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Cliquez pour copier l'ID de session (reprenez avec `claude --resume <id>`)."
 
-msgid "Click to open the pull request"
-msgstr "Cliquez pour ouvrir la pull request"
-
 msgid "Click two commits to define the range."
 msgstr "Cliquez sur deux commits pour définir la plage."
 
@@ -5729,6 +5744,9 @@ msgstr "Impossible de quitter la file"
 
 msgid "Could not list directory"
 msgstr "Impossible de lister le répertoire"
+
+msgid "Could not load"
+msgstr "Chargement impossible"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Menu déroulant"
 msgid "Dropdown, context, and application menus"
 msgstr "Menus déroulants, contextuels et applicatifs"
 
+msgid "Due date"
+msgstr "Échéance"
+
 msgid "Due today"
 msgstr "À payer aujourd'hui"
 
@@ -9177,6 +9198,9 @@ msgstr "D'un projet de hackathon à l'espace de travail pour agents de code en p
 
 msgid "From a template"
 msgstr "À partir d'un modèle"
+
+msgid "From an agent session in this workspace"
+msgstr "Depuis une session d’agent dans cet espace de travail"
 
 msgid "From GitHub"
 msgstr "Depuis GitHub"
@@ -11126,6 +11150,9 @@ msgstr "Liée par vous"
 msgid "Linking…"
 msgstr "Liaison…"
 
+msgid "Links"
+msgstr "Liens"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Recherche des navigateurs installés…"
 
 msgid "Looking for pages"
 msgstr "Recherche de pages"
+
+msgid "Looking for tickets…"
+msgstr "Recherche de tickets…"
 
 msgid "Looking up a workspace"
 msgstr "Recherche d'un espace de travail"
@@ -12087,6 +12117,9 @@ msgstr "Nom mis à jour !"
 msgid "Name, email, or team"
 msgstr "Nom, e-mail ou équipe"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Mentionné dans la branche ou les pull requests de cet espace de travail"
+
 msgid "Nameless Foreman"
 msgstr "Contremaître sans nom"
 
@@ -12671,6 +12704,9 @@ msgstr "Aucun responsable"
 
 msgid "No linked pull requests"
 msgstr "Aucune pull request liée"
+
+msgid "No linked tickets"
+msgstr "Aucun ticket lié"
 
 msgid "No listening agents"
 msgstr "Aucun agent à l’écoute"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Ouvrir la pull request"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "Ouvrir la pull request #{0}"
 
@@ -14506,6 +14541,9 @@ msgstr "Le nombre de sessions parallèles par développeur double tous les sept 
 msgid "Parameters"
 msgstr "Paramètres"
 
+msgid "Parent"
+msgstr "Parent"
+
 msgid "Parent directory"
 msgstr "Répertoire parent"
 
@@ -14904,11 +14942,6 @@ msgstr "Publier la réponse"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} créée"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0} : {1}"
 
 msgid "PR Closed"
 msgstr "PR fermée"
@@ -15822,6 +15850,9 @@ msgstr "Actualiser les pull requests"
 
 msgid "Refresh status"
 msgstr "Actualiser le statut"
+
+msgid "Refresh tickets"
+msgstr "Actualiser les tickets"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Actualisé au prochain lancement de Claude Code."
@@ -18387,6 +18418,9 @@ msgstr "Certains fichiers dépassent la taille maximale et n'ont pas été ajout
 msgid "Some models were priced with a fallback rate"
 msgstr "Certains modèles ont été valorisés à un tarif de repli"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Une partie de l’activité n’a pas pu être chargée."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Certains dépôts n'ont pas pu être chargés : {0}"
@@ -20410,6 +20444,15 @@ msgstr "Seuil"
 msgid "Ticket to production under one day, median"
 msgstr "Du ticket à la production en moins d'un jour, en médiane"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "URL du ticket ou BACKEND-123"
+
+msgid "Tickets"
+msgstr "Tickets"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Les tickets que vous citez dans un prompt et ceux qu’un agent crée ou met à jour depuis cet espace de travail ou ses workers apparaissent ici. Liez-en d’autres par URL ou identifiant."
+
 msgid "Tier"
 msgstr "Offre"
 
@@ -20646,6 +20689,9 @@ msgstr "Suivre les tâches dans"
 
 msgid "Track your brand in AI search"
 msgstr "Suivez votre marque dans la recherche IA"
+
+msgid "Tracker not connected"
+msgstr "Tracker non connecté"
 
 msgid "Tracking"
 msgstr "Suivi"
@@ -21001,6 +21047,10 @@ msgstr "Délier la pull request #{0}"
 
 msgid "Unlink task"
 msgstr "Dissocier la tâche"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "Délier le ticket {0}"
 
 msgid "Unmute"
 msgstr "Réactiver le micro"

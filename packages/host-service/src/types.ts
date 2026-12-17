@@ -10,6 +10,7 @@ import type { AgentJobRunner } from "./runtime/agent-jobs";
 import type { WorkspaceFilesystemManager } from "./runtime/filesystem";
 import type { GitCredentialProvider, GitFactory } from "./runtime/git";
 import type { PullRequestRuntimeManager } from "./runtime/pull-requests";
+import type { TicketRuntimeManager } from "./runtime/tickets";
 import type { TerminalAgentStore } from "./terminal-agents";
 import type { ExecGh } from "./trpc/router/workspace-creation/utils/exec-gh";
 
@@ -18,6 +19,7 @@ export type ApiClient = TRPCClient<AppRouter>;
 export interface HostServiceRuntime {
 	filesystem: WorkspaceFilesystemManager;
 	pullRequests: PullRequestRuntimeManager;
+	tickets: TicketRuntimeManager;
 	pageWatch: PageWatchManager;
 	chat?: () => ChatRuntime;
 	closeChats?: (scopeId: string) => Promise<void>;

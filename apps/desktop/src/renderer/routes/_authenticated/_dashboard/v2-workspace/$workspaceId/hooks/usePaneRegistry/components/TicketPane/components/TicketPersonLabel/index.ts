@@ -1,0 +1,1 @@
+export { TicketPersonLabel } from "./TicketPersonLabel";

@@ -1,9 +1,12 @@
-import { describe, expect, mock, test } from "bun:test";
+import { afterAll, describe, expect, mock, test } from "bun:test";
 
 const toggleAttribute = mock((_name: string, _force?: boolean) => {});
 (
 	document.documentElement as unknown as Record<string, unknown>
 ).toggleAttribute = toggleAttribute;
+afterAll(() => {
+	Reflect.deleteProperty(document.documentElement, "toggleAttribute");
+});
 
 const {
 	NATIVE_DRAG_SOURCE,

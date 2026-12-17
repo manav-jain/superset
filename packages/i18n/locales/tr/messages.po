@@ -687,6 +687,9 @@ msgstr "{actor} görevi {to} kişisine atadı"
 msgid "{actor} assigned themselves"
 msgstr "{actor} görevi kendine atadı"
 
+msgid "{actor} changed {field}"
+msgstr "{actor}, {field} alanını değiştirdi"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor} önceliği {from} değerinden {to} değerine değiştirdi"
 
@@ -695,6 +698,9 @@ msgstr "{actor} durumu temizledi"
 
 msgid "{actor} created the task"
 msgstr "{actor} görevi oluşturdu"
+
+msgid "{actor} created the ticket"
+msgstr "{actor} bileti oluşturdu"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor} çalışma alanını {environment} ortamından oluşturdu"
@@ -726,6 +732,9 @@ msgstr "{actor}, {badge} açtı"
 msgid "{actor} published {chip}"
 msgstr "{actor}, {chip} yayımladı"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor}, {field} alanından {value} değerini kaldırdı"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor}, {target} için erişimi kaldırdı"
 
@@ -753,6 +762,9 @@ msgstr "{actor} görevin adını {title} olarak değiştirdi"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor} çalışma alanının adını <0>{0}</0> olarak değiştirdi"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor}, {field} alanını {value} olarak ayarladı"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor} önceliği {to} olarak ayarladı"
@@ -934,9 +946,6 @@ msgstr "{count} GitHub yıldızı"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} ana makine bu uygulamadan daha eski bir ana makine hizmeti çalıştırıyor"
-
-msgid "{count} linked pull requests"
-msgstr "{count} bağlı pull request"
 
 msgid "{count} selected"
 msgstr "{count} seçildi"
@@ -2148,6 +2157,9 @@ msgstr "Eksik olan yerlere test ekle"
 msgid "Add the /automation prompt back to your message?"
 msgstr "/automation istemi mesajınıza geri eklensin mi?"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "Bu makinedeki Claude Code'a Plane MCP sunucusunu URL'si, çalışma alanı ve API anahtarıyla ekleyin. Biletler burada görünür."
+
 msgid "Add them"
 msgstr "Ekle"
 
@@ -3115,6 +3127,9 @@ msgstr "Bana atananlar"
 msgid "Assignee"
 msgstr "Atanan"
 
+msgid "Assignees"
+msgstr "Atananlar"
+
 msgid "Assisted"
 msgstr "Destekli"
 
@@ -3174,6 +3189,9 @@ msgstr "Ek yüklenemedi: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "Ek yüklenmedi — önce verileri gönderin"
+
+msgid "Attachments"
+msgstr "Ekler"
 
 msgid "Attachments need an online host"
 msgstr "Ekler için çevrimiçi bir host gerekir"
@@ -4496,9 +4514,6 @@ msgstr "Güncelleme öncesi onayı görmek için “↑ update” düğmesine t�
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "Oturum kimliğini kopyalamak için tıklayın (`claude --resume <id>` ile sürdürün)."
 
-msgid "Click to open the pull request"
-msgstr "Pull request'i açmak için tıklayın"
-
 msgid "Click two commits to define the range."
 msgstr "Aralığı tanımlamak için iki commit'e tıklayın."
 
@@ -5729,6 +5744,9 @@ msgstr "Kuyruktan çıkılamadı"
 
 msgid "Could not list directory"
 msgstr "Dizin listelenemedi"
+
+msgid "Could not load"
+msgstr "Yüklenemedi"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Açılır menü"
 msgid "Dropdown, context, and application menus"
 msgstr "Açılır, bağlam ve uygulama menüleri"
 
+msgid "Due date"
+msgstr "Bitiş tarihi"
+
 msgid "Due today"
 msgstr "Bugün ödenecek"
 
@@ -9177,6 +9198,9 @@ msgstr "Bir hackathon projesinden paralel kodlama ajanları için çalışma ala
 
 msgid "From a template"
 msgstr "Şablondan"
+
+msgid "From an agent session in this workspace"
+msgstr "Bu çalışma alanındaki bir ajan oturumundan"
 
 msgid "From GitHub"
 msgstr "GitHub'dan"
@@ -11126,6 +11150,9 @@ msgstr "Sizin bağladığınız"
 msgid "Linking…"
 msgstr "Bağlanıyor…"
 
+msgid "Links"
+msgstr "Bağlantılar"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "Kurulu tarayıcılar aranıyor…"
 
 msgid "Looking for pages"
 msgstr "Sayfalar aranıyor"
+
+msgid "Looking for tickets…"
+msgstr "Biletler aranıyor…"
 
 msgid "Looking up a workspace"
 msgstr "Çalışma alanı aranıyor"
@@ -12087,6 +12117,9 @@ msgstr "Ad güncellendi!"
 msgid "Name, email, or team"
 msgstr "Ad, e-posta veya ekip"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "Bu çalışma alanının dalında veya pull request'lerinde geçiyor"
+
 msgid "Nameless Foreman"
 msgstr "İsimsiz Ustabaşı"
 
@@ -12671,6 +12704,9 @@ msgstr "Lider yok"
 
 msgid "No linked pull requests"
 msgstr "Bağlı pull request yok"
+
+msgid "No linked tickets"
+msgstr "Bağlı bilet yok"
 
 msgid "No listening agents"
 msgstr "Dinleyen ajan yok"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "Pull request aç"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "#{0} pull request'ini aç"
 
@@ -14506,6 +14541,9 @@ msgstr "Geliştirici başına paralel oturumlar yedi ayda bir ikiye katlanarak A
 msgid "Parameters"
 msgstr "Parametreler"
 
+msgid "Parent"
+msgstr "Üst öğe"
+
 msgid "Parent directory"
 msgstr "Üst dizin"
 
@@ -14904,11 +14942,6 @@ msgstr "Yanıt gönder"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} oluşturuldu"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PR kapatıldı"
@@ -15822,6 +15850,9 @@ msgstr "Pull request'leri yenile"
 
 msgid "Refresh status"
 msgstr "Durumu yenile"
+
+msgid "Refresh tickets"
+msgstr "Biletleri yenile"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "Claude Code bir sonraki çalıştığında yenilenir."
@@ -18387,6 +18418,9 @@ msgstr "Bazı dosyalar en büyük boyutu aşıyor ve eklenmedi."
 msgid "Some models were priced with a fallback rate"
 msgstr "Bazı modeller yedek bir tarifeyle fiyatlandırıldı"
 
+msgid "Some of the activity could not be loaded."
+msgstr "Etkinliğin bir kısmı yüklenemedi."
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Bazı depolar yüklenemedi: {0}"
@@ -20410,6 +20444,15 @@ msgstr "Eşik"
 msgid "Ticket to production under one day, median"
 msgstr "Biletten üretime bir günün altında, medyan"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "Bilet URL'si veya BACKEND-123"
+
+msgid "Tickets"
+msgstr "Biletler"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "Bir istemde adını verdiğiniz biletler ile bir ajanın bu çalışma alanından veya worker'larından açtığı ya da güncellediği biletler burada görünür. Diğerlerini URL veya kimlikle bağlayın."
+
 msgid "Tier"
 msgstr "Katman"
 
@@ -20646,6 +20689,9 @@ msgstr "Görevleri şurada takip et"
 
 msgid "Track your brand in AI search"
 msgstr "Markanızı yapay zekâ aramasında takip edin"
+
+msgid "Tracker not connected"
+msgstr "İzleyici bağlı değil"
 
 msgid "Tracking"
 msgstr "İzleme"
@@ -21001,6 +21047,10 @@ msgstr "#{0} pull request bağlantısını kaldır"
 
 msgid "Unlink task"
 msgstr "Görevin bağlantısını kaldır"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "{0} biletinin bağlantısını kaldır"
 
 msgid "Unmute"
 msgstr "Sesi aç"

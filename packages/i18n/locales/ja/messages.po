@@ -687,6 +687,9 @@ msgstr "{actor}がタスクを {to} に割り当てました"
 msgid "{actor} assigned themselves"
 msgstr "{actor}が自分に割り当てました"
 
+msgid "{actor} changed {field}"
+msgstr "{actor}が{field}を変更しました"
+
 msgid "{actor} changed the priority from {from} to {to}"
 msgstr "{actor}が優先度を {from} から {to} に変更しました"
 
@@ -695,6 +698,9 @@ msgstr "{actor}がステータスをクリアしました"
 
 msgid "{actor} created the task"
 msgstr "{actor}がタスクを作成しました"
+
+msgid "{actor} created the ticket"
+msgstr "{actor}がチケットを作成しました"
 
 msgid "{actor} created the workspace from environment {environment}"
 msgstr "{actor}が環境 {environment} からワークスペースを作成しました"
@@ -726,6 +732,9 @@ msgstr "{actor}が{badge}を作成しました"
 msgid "{actor} published {chip}"
 msgstr "{actor}が{chip}を公開しました"
 
+msgid "{actor} removed {value} from {field}"
+msgstr "{actor}が{field}から{value}を削除しました"
+
 msgid "{actor} removed access for {target}"
 msgstr "{actor}が{target}のアクセスを削除しました"
 
@@ -753,6 +762,9 @@ msgstr "{actor}がタスク名を {title} に変更しました"
 #. placeholder {0}: entry.to
 msgid "{actor} renamed the workspace to <0>{0}</0>"
 msgstr "{actor}がワークスペース名を<0>{0}</0>に変更しました"
+
+msgid "{actor} set {field} to {value}"
+msgstr "{actor}が{field}を{value}に設定しました"
 
 msgid "{actor} set the priority to {to}"
 msgstr "{actor}が優先度を {to} に設定しました"
@@ -934,9 +946,6 @@ msgstr "GitHubスター{count}件"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count}台のホストがこのアプリより古いホストサービスを実行しています"
-
-msgid "{count} linked pull requests"
-msgstr "{count}件のリンク済みプルリクエスト"
 
 msgid "{count} selected"
 msgstr "{count}件を選択中"
@@ -2148,6 +2157,9 @@ msgstr "テストが不足している箇所に追加"
 msgid "Add the /automation prompt back to your message?"
 msgstr "/automation のプロンプトをメッセージに戻しますか？"
 
+msgid "Add the Plane MCP server to Claude Code on this machine, with its URL, workspace and API key. Tickets then show here."
+msgstr "このマシンのClaude CodeにPlane MCPサーバーを、URL、ワークスペース、APIキーとともに追加してください。チケットがここに表示されます。"
+
 msgid "Add them"
 msgstr "追加する"
 
@@ -3115,6 +3127,9 @@ msgstr "自分に割り当て"
 msgid "Assignee"
 msgstr "担当者"
 
+msgid "Assignees"
+msgstr "担当者"
+
 msgid "Assisted"
 msgstr "補助"
 
@@ -3174,6 +3189,9 @@ msgstr "添付ファイルのアップロードに失敗しました: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "添付ファイルがアップロードされていません — 先にデータを送信してください"
+
+msgid "Attachments"
+msgstr "添付ファイル"
 
 msgid "Attachments need an online host"
 msgstr "添付にはオンラインのホストが必要です"
@@ -4496,9 +4514,6 @@ msgstr "「↑ update」ボタンをクリックすると更新前の確認が�
 msgid "Click to copy the session ID (resume with `claude --resume <id>`)."
 msgstr "クリックでセッションIDをコピーします(`claude --resume <id>`で再開)。"
 
-msgid "Click to open the pull request"
-msgstr "クリックしてプルリクエストを開く"
-
 msgid "Click two commits to define the range."
 msgstr "2つのコミットをクリックして範囲を指定してください。"
 
@@ -5729,6 +5744,9 @@ msgstr "キューから抜けられませんでした"
 
 msgid "Could not list directory"
 msgstr "ディレクトリを一覧表示できませんでした"
+
+msgid "Could not load"
+msgstr "読み込めませんでした"
 
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
@@ -7553,6 +7571,9 @@ msgstr "Dropdown Menu"
 msgid "Dropdown, context, and application menus"
 msgstr "ドロップダウン、コンテキスト、アプリケーションメニュー"
 
+msgid "Due date"
+msgstr "期限"
+
 msgid "Due today"
 msgstr "本日のお支払い"
 
@@ -9177,6 +9198,9 @@ msgstr "ハッカソンのプロジェクトから、並列コーディングエ
 
 msgid "From a template"
 msgstr "テンプレートから"
+
+msgid "From an agent session in this workspace"
+msgstr "このワークスペースのエージェントセッションから"
 
 msgid "From GitHub"
 msgstr "GitHub から"
@@ -11126,6 +11150,9 @@ msgstr "あなたがリンク"
 msgid "Linking…"
 msgstr "リンク中…"
 
+msgid "Links"
+msgstr "リンク"
+
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
@@ -11401,6 +11428,9 @@ msgstr "インストール済みブラウザを検索中…"
 
 msgid "Looking for pages"
 msgstr "ページを検索中"
+
+msgid "Looking for tickets…"
+msgstr "チケットを検索中…"
 
 msgid "Looking up a workspace"
 msgstr "ワークスペースを検索中"
@@ -12087,6 +12117,9 @@ msgstr "名前を更新しました!"
 msgid "Name, email, or team"
 msgstr "名前、メール、またはチーム"
 
+msgid "Named in this workspace's branch or pull requests"
+msgstr "このワークスペースのブランチまたはプルリクエストに記載"
+
 msgid "Nameless Foreman"
 msgstr "名無しの職長"
 
@@ -12671,6 +12704,9 @@ msgstr "リードなし"
 
 msgid "No linked pull requests"
 msgstr "リンク済みのプルリクエストはありません"
+
+msgid "No linked tickets"
+msgstr "リンク済みのチケットはありません"
 
 msgid "No listening agents"
 msgstr "コメントを受け取るエージェントはいません"
@@ -13896,7 +13932,6 @@ msgid "Open Pull Request"
 msgstr "プルリクエストを開く"
 
 #. placeholder {0}: pr.number
-#. placeholder {0}: pullRequest.number
 msgid "Open pull request #{0}"
 msgstr "プルリクエスト#{0}を開く"
 
@@ -14506,6 +14541,9 @@ msgstr "開発者あたりの並列セッション数は7か月ごとに倍増�
 msgid "Parameters"
 msgstr "パラメータ"
 
+msgid "Parent"
+msgstr "親"
+
 msgid "Parent directory"
 msgstr "親ディレクトリ"
 
@@ -14904,11 +14942,6 @@ msgstr "返信を投稿"
 msgid "PR"
 msgstr "PR"
 
-#. placeholder {0}: pullRequest.number
-#. placeholder {1}: i18n._(PR_STATE_LABEL[pullRequest.state])
-msgid "PR #{0} — {1}"
-msgstr "PR #{0} — {1}"
-
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -14917,11 +14950,6 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} を作成しました"
-
-#. placeholder {0}: first.number
-#. placeholder {1}: first.title
-msgid "PR #{0}: {1}"
-msgstr "PR #{0}: {1}"
 
 msgid "PR Closed"
 msgstr "PRはクローズ済み"
@@ -15822,6 +15850,9 @@ msgstr "プルリクエストを更新"
 
 msgid "Refresh status"
 msgstr "ステータスを更新"
+
+msgid "Refresh tickets"
+msgstr "チケットを更新"
 
 msgid "Refreshes when Claude Code next runs."
 msgstr "次に Claude Code を実行すると更新されます。"
@@ -18387,6 +18418,9 @@ msgstr "一部のファイルは最大サイズを超えているため追加さ
 msgid "Some models were priced with a fallback rate"
 msgstr "一部のモデルはフォールバックのレートで計算しています"
 
+msgid "Some of the activity could not be loaded."
+msgstr "アクティビティの一部を読み込めませんでした。"
+
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "一部のリポジトリを読み込めませんでした: {0}"
@@ -20410,6 +20444,15 @@ msgstr "しきい値"
 msgid "Ticket to production under one day, median"
 msgstr "チケットから本番まで中央値1日未満"
 
+msgid "Ticket URL or BACKEND-123"
+msgstr "チケットのURLまたはBACKEND-123"
+
+msgid "Tickets"
+msgstr "チケット"
+
+msgid "Tickets you name in a prompt, and tickets an agent files or updates from this workspace or its workers, land here. Link others by URL or id."
+msgstr "プロンプトで指定したチケットと、このワークスペースやそのワーカーでエージェントが作成・更新したチケットがここに表示されます。ほかのチケットはURLまたはIDでリンクできます。"
+
 msgid "Tier"
 msgstr "ティア"
 
@@ -20646,6 +20689,9 @@ msgstr "タスクの管理先"
 
 msgid "Track your brand in AI search"
 msgstr "AI検索でのブランドの露出を追跡"
+
+msgid "Tracker not connected"
+msgstr "トラッカーが接続されていません"
 
 msgid "Tracking"
 msgstr "計測期間"
@@ -21001,6 +21047,10 @@ msgstr "プルリクエスト#{0}のリンクを解除"
 
 msgid "Unlink task"
 msgstr "タスクのリンクを解除"
+
+#. placeholder {0}: ticket.identifier
+msgid "Unlink ticket {0}"
+msgstr "チケット{0}のリンクを解除"
 
 msgid "Unmute"
 msgstr "ミュート解除"
