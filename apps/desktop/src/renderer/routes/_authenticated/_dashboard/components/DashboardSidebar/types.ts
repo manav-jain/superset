@@ -70,6 +70,10 @@ export interface DashboardSidebarWorkspace {
 	parentWorkspaceId?: string | null;
 	/** Linked PRs, newest first; a master row also carries its workers'. */
 	pullRequestLinks?: DashboardSidebarPullRequestLink[];
+	/** Set by applyWorkerCollapse on a master: every worker nested under it. */
+	workers?: { ids: string[]; isCollapsed: boolean };
+	/** Set by applyWorkerCollapse: a master above this row is collapsed. */
+	isHiddenUnderMaster?: boolean;
 	isPinned: boolean;
 	pendingTransaction: WorkspaceTransactionSnapshot | null;
 	/** Set in the Threads view, where rows from every repo share one list. */
