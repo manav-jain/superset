@@ -194,6 +194,8 @@ export const workspaceRouter = router({
 					message: "Workspace not found",
 				});
 			}
+			if (patch.name !== undefined && patch.name !== current.name)
+				ctx.terminalAgentStore.queueSessionTitle(input.id, patch.name);
 			// Linking a task to a workspace starts work on it — move it to
 			// In Progress. Best-effort cloud call; the update never blocks.
 			if (typeof input.taskId === "string") {

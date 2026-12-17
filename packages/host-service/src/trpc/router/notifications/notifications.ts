@@ -197,6 +197,16 @@ export const notificationsRouter = router({
 			occurredAt,
 		});
 
-		return { success: true, ignored: false as const };
+		// notify.sh sends "Start" for a submitted prompt only, the one event
+		// whose hook output can rename a running Claude session.
+		const sessionTitle =
+			input.eventType === "Start" && agent?.agentId === "claude"
+				? ctx.terminalAgentStore.takeSessionTitle(input.terminalId)
+				: undefined;
+		return {
+			success: true,
+			ignored: false as const,
+			...(sessionTitle ? { sessionTitle } : {}),
+		};
 	}),
 });
