@@ -310,7 +310,7 @@ msgstr "{0, plural, one {Creazione di # workspace...} other {Creazione di # work
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Eliminare definitivamente # automazione?} other {Eliminare definitivamente # automazioni?}}"
 
-#. placeholder {0}: workspaces.length
+#. placeholder {0}: workspaces.length + unselectedWorkers.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
 msgstr "{0, plural, one {Eliminare # workspace?} other {Eliminare # workspace?}}"
 
@@ -21891,6 +21891,9 @@ msgstr "Ha lavorato {0} min {1} s"
 
 msgid "Worked for {seconds}s"
 msgstr "Ha lavorato {seconds} s"
+
+msgid "Workers deleted too:"
+msgstr "Vengono eliminati anche i worker:"
 
 msgid "Workflow run completed…"
 msgstr "Esecuzione del workflow completata…"

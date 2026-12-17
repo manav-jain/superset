@@ -51,8 +51,8 @@ export function DeleteWorkspaceMount() {
 			workspaceName={target.workspaceName}
 			open={open}
 			onOpenChange={(next) => setOpen(workspaceId, next)}
-			onDeleted={() => {
-				removeWorkspaceFromSidebar(workspaceId);
+			onDeleted={(workspaceIds) => {
+				for (const id of workspaceIds) removeWorkspaceFromSidebar(id);
 				close(workspaceId);
 			}}
 		/>

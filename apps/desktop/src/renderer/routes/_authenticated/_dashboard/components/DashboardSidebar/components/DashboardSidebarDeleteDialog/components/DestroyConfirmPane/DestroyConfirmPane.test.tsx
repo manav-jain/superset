@@ -39,6 +39,7 @@ function MenuOpensConfirmPane({ onConfirm }: { onConfirm: () => void }) {
 				open={open}
 				onOpenChange={setOpen}
 				workspaceName="ws"
+				workers={[]}
 				deleteBranch={false}
 				onDeleteBranchChange={() => {}}
 				hasChanges={false}
@@ -106,6 +107,7 @@ test("opening from an agent input focuses the native action without intercepting
 		open: false,
 		onOpenChange,
 		workspaceName: "ws",
+		workers: [],
 		deleteBranch: false,
 		onDeleteBranchChange: () => {},
 		hasChanges: false,
@@ -155,4 +157,34 @@ test("opening from an agent input focuses the native action without intercepting
 		window.removeEventListener("keydown", agentKeyDown);
 		input.remove();
 	}
+});
+
+test("names the workers that go too, flags unsaved work, and offers their branches", () => {
+	const worker = { hasChanges: false, hasUnpushedCommits: false };
+	render(
+		<DestroyConfirmPane
+			open
+			onOpenChange={() => {}}
+			workspaceName="master"
+			workers={[
+				{ ...worker, id: "a", name: "clean worker" },
+				{ ...worker, id: "b", name: "busy worker", hasChanges: true },
+			]}
+			isSession
+			deleteBranch={false}
+			onDeleteBranchChange={() => {}}
+			hasChanges
+			hasUnpushedCommits={false}
+			canConfirm
+			blockingReason={null}
+			onConfirm={() => {}}
+			confirmLabel="Delete anyway"
+		/>,
+	);
+	const dialog = within(within(document.body).getByRole("alertdialog"));
+	expect(
+		dialog.getAllByRole("listitem").map((item) => item.textContent),
+	).toEqual(["clean worker", "busy workerUncommitted"]);
+	// The master is a session without a branch; its workers may have them.
+	expect(dialog.getByRole("checkbox")).toBeTruthy();
 });

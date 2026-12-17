@@ -16,7 +16,7 @@ import {
 import { cancelAndWaitWorkspaceTitleCommit } from "../../../workspaces/workspace-title-jobs";
 import { protectedProcedure, router } from "../../index";
 import { resolveWorktreePath } from "../git/utils/resolve-worktree";
-import { destroyWorkspace } from "../workspace-cleanup";
+import { destroyWorkspaceWithWorkers } from "../workspace-cleanup";
 
 function assertValidParent(db: HostDb, id: string, parentId: string) {
 	let cursor: string | null = parentId;
@@ -271,11 +271,17 @@ export const workspaceRouter = router({
 			// force covers the git semantics (no dirty-worktree prompt), but
 			// teardown still runs — a failure lands in `warnings` since there
 			// is nobody to prompt for a force-retry (#6174).
-			return destroyWorkspace(ctx, {
-				workspaceId: input.id,
-				deleteBranch: false,
-				force: true,
-				teardownMode: "best-effort",
-			});
+			// Force stops at the workspace that was named: nobody has seen its
+			// workers' unsaved work, so that blocks the delete instead.
+			return destroyWorkspaceWithWorkers(
+				ctx,
+				{
+					workspaceId: input.id,
+					deleteBranch: false,
+					force: true,
+					teardownMode: "best-effort",
+				},
+				{ forceWorkers: false },
+			);
 		}),
 });

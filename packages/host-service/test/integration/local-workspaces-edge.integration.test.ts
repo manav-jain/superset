@@ -435,6 +435,7 @@ describe("local workspaces: deletion edge cases", () => {
 			hasChanges: false,
 			hasUnpushedCommits: false,
 			sharesProjectCheckout: true,
+			workers: [],
 		});
 	});
 

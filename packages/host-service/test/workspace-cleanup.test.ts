@@ -282,6 +282,7 @@ describe("workspaceCleanup.inspect", () => {
 			hasChanges: false,
 			hasUnpushedCommits: false,
 			sharesProjectCheckout: true,
+			workers: [],
 		});
 	});
 
@@ -295,6 +296,7 @@ describe("workspaceCleanup.inspect", () => {
 			hasChanges: false,
 			hasUnpushedCommits: false,
 			sharesProjectCheckout: false,
+			workers: [],
 		});
 	});
 
@@ -333,6 +335,7 @@ describe("workspaceCleanup.inspect", () => {
 			hasChanges: false,
 			hasUnpushedCommits: false,
 			sharesProjectCheckout: false,
+			workers: [],
 		});
 	});
 
@@ -349,6 +352,7 @@ describe("workspaceCleanup.inspect", () => {
 			hasChanges: false,
 			hasUnpushedCommits: false,
 			sharesProjectCheckout: false,
+			workers: [],
 		});
 	});
 });
