@@ -901,3 +901,58 @@ describe("session account attribution", () => {
 		expect(store.listByWorkspace("ws-account")[0]?.account).toEqual(account);
 	});
 });
+
+describe("session title after a workspace rename", () => {
+	let store: TerminalAgentStore;
+	beforeEach(() => {
+		store = new TerminalAgentStore();
+	});
+	const start = (terminalId: string, agentId: "claude" | "codex" = "claude") =>
+		store.recordEvent({
+			terminalId,
+			workspaceId: WORKSPACE,
+			eventType: "Start",
+			agentId,
+			occurredAt: 1,
+		});
+
+	it("goes to the only Claude session, once, with the latest name", () => {
+		start("t1");
+		start("t2", "codex");
+		store.queueSessionTitle(WORKSPACE, "First");
+		store.queueSessionTitle(WORKSPACE, "Second");
+		expect(store.takeSessionTitle("t2")).toBeUndefined();
+		expect(store.takeSessionTitle("t1")).toBe("Second");
+		expect(store.takeSessionTitle("t1")).toBeUndefined();
+	});
+
+	it("goes to nobody when the workspace has two Claude sessions", () => {
+		start("t1");
+		store.queueSessionTitle(WORKSPACE, "Queued while alone");
+		start("t2");
+		store.queueSessionTitle(WORKSPACE, "Renamed with two");
+		store.markTerminalExited("t2");
+		expect(store.takeSessionTitle("t1")).toBeUndefined();
+	});
+
+	it("is dropped when a second session opened before the prompt", () => {
+		start("t1");
+		store.queueSessionTitle(WORKSPACE, "Queued while alone");
+		start("t2");
+		expect(store.takeSessionTitle("t1")).toBeUndefined();
+	});
+
+	it("counts a Claude chat pane as a session", () => {
+		start("t1");
+		store.recordChatEvent({
+			terminalId: "chat",
+			workspaceId: WORKSPACE,
+			eventType: "Attached",
+			agentId: "claude",
+			chatSessionId: "chat-1",
+			occurredAt: 1,
+		});
+		store.queueSessionTitle(WORKSPACE, "Name");
+		expect(store.takeSessionTitle("t1")).toBeUndefined();
+	});
+});
