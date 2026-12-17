@@ -61,6 +61,10 @@ export interface DashboardSidebarWorkspace {
 	 * workspace and its workers). Null when the parent is not in the list.
 	 */
 	parentWorkspaceId?: string | null;
+	/** Set by applyWorkerCollapse on a master: every worker nested under it. */
+	workers?: { ids: string[]; isCollapsed: boolean };
+	/** Set by applyWorkerCollapse: a master above this row is collapsed. */
+	isHiddenUnderMaster?: boolean;
 	isPinned: boolean;
 	pendingTransaction: WorkspaceTransactionSnapshot | null;
 	/** Set in the Threads view, where rows from every repo share one list. */
