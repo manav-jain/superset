@@ -35,6 +35,7 @@ import {
 import { isInCloudSidebar } from "renderer/routes/_authenticated/_dashboard/utils/buildCloudSidebar";
 import { useDashboardSidebarState } from "renderer/routes/_authenticated/hooks/useDashboardSidebarState";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { useCollapsedMastersStore } from "renderer/stores/collapsed-masters";
 import { useReleaseNotesCardStore } from "renderer/stores/release-notes-card";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
 import { useV2NotificationStore } from "renderer/stores/v2-notifications";
@@ -78,6 +79,7 @@ import type {
 	DashboardSidebarProject,
 	DashboardSidebarWorkspace,
 } from "./types";
+import { applyWorkerCollapse } from "./utils/applyWorkerCollapse";
 import {
 	filterDashboardSidebarChildren,
 	filterDashboardSidebarProjects,
@@ -89,6 +91,8 @@ import {
 } from "./utils/filterDashboardSidebarProjectsByHost";
 import { getProjectChildrenWorkspaces } from "./utils/projectChildren";
 import { sortDashboardSidebarProjects } from "./utils/sortDashboardSidebarProjects";
+
+const NO_IDS: string[] = [];
 
 interface DashboardSidebarProps {
 	isCollapsed?: boolean;
@@ -280,20 +284,54 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 					),
 		[sessionWorkspaces, hostFilter],
 	);
+	const storedCollapsedMasterIds = useCollapsedMastersStore(
+		(s) => s.collapsedIds,
+	);
+	// A search shows every match, as it does inside a collapsed folder.
+	const collapsedMasterIds =
+		projectFilterQuery.trim() === "" ? storedCollapsedMasterIds : NO_IDS;
 	const displayedGroups = useMemo(
 		() =>
-			filterDashboardSidebarProjects(hostFilteredGroups, projectFilterQuery),
-		[hostFilteredGroups, projectFilterQuery],
+			filterDashboardSidebarProjects(
+				hostFilteredGroups,
+				projectFilterQuery,
+			).map((project) => {
+				const children = applyWorkerCollapse(
+					project.children,
+					collapsedMasterIds,
+					activeV2WorkspaceId,
+				);
+				return children === project.children
+					? project
+					: { ...project, children };
+			}),
+		[
+			hostFilteredGroups,
+			projectFilterQuery,
+			collapsedMasterIds,
+			activeV2WorkspaceId,
+		],
 	);
 	const displayedSessionChildren = useMemo(
 		() =>
-			isThreadsView
-				? filterDashboardSidebarChildren(
-						filterDashboardSidebarChildrenByHost(sessionChildren, hostFilter),
-						projectFilterQuery,
-					)
-				: sessionChildren,
-		[isThreadsView, sessionChildren, hostFilter, projectFilterQuery],
+			applyWorkerCollapse(
+				isThreadsView
+					? filterDashboardSidebarChildren(
+							filterDashboardSidebarChildrenByHost(sessionChildren, hostFilter),
+							projectFilterQuery,
+						)
+					: sessionChildren,
+				collapsedMasterIds,
+				activeV2WorkspaceId,
+			),
+		[
+			isThreadsView,
+			sessionChildren,
+			hostFilter,
+			projectFilterQuery,
+			collapsedMasterIds,
+			activeV2WorkspaceId,
+		],
 	);
 	const displayedProjectIds = useMemo(
 		() => displayedGroups.map((project) => project.id),
@@ -331,6 +369,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		const addWorkspace = (workspace: DashboardSidebarWorkspace) => {
 			if (
 				workspace.type === "worktree" &&
+				!workspace.isHiddenUnderMaster &&
 				workspace.pendingTransaction?.type !== "insert"
 			) {
 				ids.add(workspace.id);

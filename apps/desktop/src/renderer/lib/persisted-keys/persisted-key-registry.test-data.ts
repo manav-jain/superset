@@ -110,6 +110,7 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		"src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelMessageRow/components/EmojiPicker/hooks/useSkinTone/useSkinTone.ts",
 		["channels-emoji-skin-tone"],
 	],
+	["src/renderer/stores/collapsed-masters.ts", ["sidebar-collapsed-masters"]],
 	[
 		"src/renderer/stores/sidebar-sections-collapse.ts",
 		["sidebar-workspaces-collapse"],

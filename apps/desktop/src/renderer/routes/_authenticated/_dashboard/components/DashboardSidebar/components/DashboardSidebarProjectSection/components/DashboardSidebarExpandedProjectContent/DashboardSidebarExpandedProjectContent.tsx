@@ -117,6 +117,7 @@ export function DashboardSidebarExpandedProjectContent({
 				if (!parsed || parsed.type !== "workspace") return [];
 				const workspace = workspacesById.get(parsed.realId);
 				if (!workspace || !isBulkSelectable(workspace)) return [];
+				if (workspace.isHiddenUnderMaster) return [];
 				const group = groupInfo.get(parsed.realId);
 				if (group && collapsedSectionIds.has(group.sectionId)) return [];
 				return [parsed.realId];
@@ -179,8 +180,9 @@ export function DashboardSidebarExpandedProjectContent({
 									if (!workspace) return null;
 									const group = groupInfo.get(parsed.realId);
 									const isInSection = !!group;
-									const isInCollapsedSection =
-										isInSection && collapsedSectionIds.has(group.sectionId);
+									const isHidden =
+										workspace.isHiddenUnderMaster ||
+										(isInSection && collapsedSectionIds.has(group.sectionId));
 									const inDraggedSection =
 										isInSection && group.sectionId === activeSectionId;
 									const canBulkSelect = isBulkSelectable(workspace);
@@ -213,9 +215,9 @@ export function DashboardSidebarExpandedProjectContent({
 											onSelectionClick={
 												canBulkSelect ? handleSelectionClick : undefined
 											}
-											collapsed={isInCollapsedSection}
+											collapsed={isHidden}
 											isDragPlaceholder={inDraggedSection}
-											disabled={isInCollapsedSection}
+											disabled={isHidden}
 										/>
 									);
 								})}

@@ -1,0 +1,1 @@
+export { applyWorkerCollapse } from "./applyWorkerCollapse";

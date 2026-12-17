@@ -36,6 +36,7 @@ import { DashboardSidebarWorkspaceQueuedBadge } from "../DashboardSidebarWorkspa
 import { DashboardSidebarOpenCloudHostGlyph } from "./components/DashboardSidebarOpenCloudHostGlyph";
 import { DashboardSidebarPortsChip } from "./components/DashboardSidebarPortsChip";
 import { DashboardSidebarRowEventBoundary } from "./components/DashboardSidebarRowEventBoundary";
+import { DashboardSidebarWorkersToggle } from "./components/DashboardSidebarWorkersToggle";
 import { DashboardSidebarWorkspaceChips } from "./components/DashboardSidebarWorkspaceChips";
 import { DashboardSidebarWorkspaceHostGlyph } from "./components/DashboardSidebarWorkspaceHostGlyph";
 import { DashboardSidebarWorkspaceLeadIndicator } from "./components/DashboardSidebarWorkspaceLeadIndicator";
@@ -461,6 +462,15 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 							{ports.length > 0 && (
 								<DashboardSidebarRowEventBoundary>
 									<DashboardSidebarPortsChip ports={ports} />
+								</DashboardSidebarRowEventBoundary>
+							)}
+							{/* Last, so the delete button appearing on hover never shifts it. */}
+							{workspace.workers && (
+								<DashboardSidebarRowEventBoundary>
+									<DashboardSidebarWorkersToggle
+										masterId={workspace.id}
+										workers={workspace.workers}
+									/>
 								</DashboardSidebarRowEventBoundary>
 							)}
 						</div>
