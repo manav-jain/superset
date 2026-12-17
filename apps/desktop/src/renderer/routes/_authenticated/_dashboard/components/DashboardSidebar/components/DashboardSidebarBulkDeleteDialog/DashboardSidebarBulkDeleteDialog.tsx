@@ -40,6 +40,7 @@ export function DashboardSidebarBulkDeleteDialog({
 		failures,
 		forceTeardownFailures,
 		inspectionSummary,
+		unselectedWorkers,
 		run,
 		setDeleteBranch,
 	} = useBulkWorkspaceDelete({ requestId, workspaces, onDeleted });
@@ -70,7 +71,7 @@ export function DashboardSidebarBulkDeleteDialog({
 				<AlertDialogHeader className="px-4 pt-4 pb-2">
 					<AlertDialogTitle className="font-medium">
 						<Plural
-							value={workspaces.length}
+							value={workspaces.length + unselectedWorkers.length}
 							one="Delete # workspace?"
 							other="Delete # workspaces?"
 						/>
@@ -133,6 +134,16 @@ export function DashboardSidebarBulkDeleteDialog({
 							</li>
 						))}
 					</ul>
+					{unselectedWorkers.length > 0 && (
+						<div className="pt-2 text-xs">
+							<Trans>Workers deleted too:</Trans>{" "}
+							<span className="text-muted-foreground">
+								{unselectedWorkers
+									.map((worker) => worker.name || worker.branch)
+									.join(", ")}
+							</span>
+						</div>
+					)}
 				</div>
 
 				{!onlySharedCheckout && (

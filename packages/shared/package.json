@@ -373,6 +373,10 @@
 			"types": "./src/workspace-tags.ts",
 			"default": "./src/workspace-tags.ts"
 		},
+		"./workspace-workers": {
+			"types": "./src/workspace-workers.ts",
+			"default": "./src/workspace-workers.ts"
+		},
 		"./workspace-attachments": {
 			"types": "./src/workspace-attachments.ts",
 			"default": "./src/workspace-attachments.ts"

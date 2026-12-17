@@ -879,6 +879,9 @@ cloud workspaces if your account has them, else this machine. The old name
 - **Worktree workspace on a host:** its folder is removed, with any uncommitted
   changes. Its branch stays, so a restore brings back only committed work. A
   workspace that shares the project's own checkout keeps that folder.
+- **Workers:** workspaces nested under an archived one on a host are archived
+  with it. If a worker has uncommitted changes, or is a session with unpushed
+  commits, nothing is archived and the error names that worker.
 
 `deleted` lists the archived IDs; the field keeps its old name so existing
 scripts still work. Each ID is reported on its own: unknown IDs land in

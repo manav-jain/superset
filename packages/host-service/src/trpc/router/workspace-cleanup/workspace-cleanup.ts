@@ -1,5 +1,6 @@
 import { rm } from "node:fs/promises";
 import { sanitizePromptForPty } from "@superset/shared/agent-prompt-launch";
+import { collectWorkers } from "@superset/shared/workspace-workers";
 import { TRPCError } from "@trpc/server";
 import { eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -102,6 +103,13 @@ type InspectResult =
 			/** The files are the project's checkout: deleting drops only the
 			 * workspace record and its sessions. */
 			sharesProjectCheckout: boolean;
+			/** Live workspaces nested under this one: they go with it, and the
+			 * two flags above cover them too. */
+			workers: {
+				id: string;
+				hasChanges: boolean;
+				hasUnpushedCommits: boolean;
+			}[];
 	  }
 	| {
 			canDelete: false;
@@ -110,6 +118,62 @@ type InspectResult =
 			hasUnpushedCommits: false;
 			sharesProjectCheckout: false;
 	  };
+
+/** The live workers that go when this workspace does. None for one that is
+ * already archived: its remaining workers are no longer shown under it. */
+function listWorkers(ctx: HostServiceContext, workspaceId: string) {
+	const live = ctx.db
+		.select()
+		.from(workspaces)
+		.where(isNull(workspaces.archivedAt))
+		.all();
+	return live.some((row) => row.id === workspaceId)
+		? collectWorkers(live, workspaceId)
+		: [];
+}
+
+/** What deleting this one workspace would lose. */
+async function inspectWorkspace(
+	ctx: HostServiceContext,
+	workspaceId: string,
+	signal?: AbortSignal,
+) {
+	const { local, sharesProjectCheckout } = await isLocalCheckoutWorkspace(
+		ctx,
+		workspaceId,
+	);
+	// Nothing on disk goes away with a local workspace, so there is
+	// no uncommitted or unpushed work to warn about losing.
+	if (!local || sharesProjectCheckout) {
+		return {
+			hasChanges: false,
+			hasUnpushedCommits: false,
+			sharesProjectCheckout,
+		};
+	}
+	try {
+		const gitEnv = await cleanupGitOps.resolveGitEnv(ctx, local.worktreePath);
+		const state = await cleanupGitOps.readWorktreeState(
+			{
+				worktreePath: local.worktreePath,
+				gitEnv,
+				ignoreInitialCommit: local.type === "session",
+			},
+			signal,
+		);
+		return {
+			hasChanges: state.hasChanges,
+			hasUnpushedCommits: state.hasUnpushedCommits,
+			sharesProjectCheckout: false,
+		};
+	} catch {
+		return {
+			hasChanges: false,
+			hasUnpushedCommits: false,
+			sharesProjectCheckout: false,
+		};
+	}
+}
 
 export const workspaceCleanupRouter = router({
 	/**
@@ -128,51 +192,27 @@ export const workspaceCleanupRouter = router({
 	inspect: protectedProcedure
 		.input(z.object({ workspaceId: z.string() }))
 		.query(async ({ ctx, input, signal }): Promise<InspectResult> => {
-			const { local, sharesProjectCheckout } = await isLocalCheckoutWorkspace(
-				ctx,
-				input.workspaceId,
+			const own = await inspectWorkspace(ctx, input.workspaceId, signal);
+			const workers = await Promise.all(
+				listWorkers(ctx, input.workspaceId).map(async ({ id }) => {
+					const state = await inspectWorkspace(ctx, id, signal);
+					return {
+						id,
+						hasChanges: state.hasChanges,
+						hasUnpushedCommits: state.hasUnpushedCommits,
+					};
+				}),
 			);
-			// Nothing on disk goes away with a local workspace, so there is
-			// no uncommitted or unpushed work to warn about losing.
-			if (!local || sharesProjectCheckout) {
-				return {
-					canDelete: true,
-					reason: null,
-					hasChanges: false,
-					hasUnpushedCommits: false,
-					sharesProjectCheckout,
-				};
-			}
-
-			try {
-				const gitEnv = await cleanupGitOps.resolveGitEnv(
-					ctx,
-					local.worktreePath,
-				);
-				const state = await cleanupGitOps.readWorktreeState(
-					{
-						worktreePath: local.worktreePath,
-						gitEnv,
-						ignoreInitialCommit: local.type === "session",
-					},
-					signal,
-				);
-				return {
-					canDelete: true,
-					reason: null,
-					hasChanges: state.hasChanges,
-					hasUnpushedCommits: state.hasUnpushedCommits,
-					sharesProjectCheckout: false,
-				};
-			} catch {
-				return {
-					canDelete: true,
-					reason: null,
-					hasChanges: false,
-					hasUnpushedCommits: false,
-					sharesProjectCheckout: false,
-				};
-			}
+			return {
+				canDelete: true,
+				reason: null,
+				hasChanges: [own, ...workers].some((state) => state.hasChanges),
+				hasUnpushedCommits: [own, ...workers].some(
+					(state) => state.hasUnpushedCommits,
+				),
+				sharesProjectCheckout: own.sharesProjectCheckout,
+				workers,
+			};
 		}),
 
 	/**
@@ -235,14 +275,92 @@ export const workspaceCleanupRouter = router({
 			}),
 		)
 		.mutation(async ({ ctx, input }) =>
-			destroyWorkspace(ctx, {
-				workspaceId: input.workspaceId,
-				deleteBranch: input.deleteBranch,
-				force: input.force,
-				teardownMode: input.skipTeardown ? "skip" : "blocking",
-			}),
+			destroyWorkspaceWithWorkers(
+				ctx,
+				{
+					workspaceId: input.workspaceId,
+					deleteBranch: input.deleteBranch,
+					force: input.force,
+					teardownMode: input.skipTeardown ? "skip" : "blocking",
+				},
+				// The dialog lists the workers and flags their unsaved work.
+				{ forceWorkers: input.force },
+			),
 		),
 });
+
+/**
+ * Destroy a workspace and every live worker nested under it, workers first, so
+ * a worker that fails leaves its master in place to retry from.
+ *
+ * Without `forceWorkers` nothing at all is deleted while a worker holds work
+ * the delete would lose. The caller consented to losing the master's, not work
+ * it was never shown.
+ *
+ * A worker's failed teardown script is a warning: the interactive retry skips
+ * teardown, and that consent is about the master's script.
+ *
+ * The startup reconciler must keep calling `destroyWorkspace`: finishing an old
+ * delete is no reason to take live workers along.
+ */
+export async function destroyWorkspaceWithWorkers(
+	ctx: HostServiceContext,
+	input: DestroyWorkspaceInput,
+	{ forceWorkers }: { forceWorkers: boolean },
+) {
+	const workers = listWorkers(ctx, input.workspaceId);
+	const label = (worker: (typeof workers)[number]) =>
+		worker.name || worker.branch;
+
+	if (!forceWorkers) {
+		const states = await Promise.all(
+			workers.map((worker) => inspectWorkspace(ctx, worker.id)),
+		);
+		const atRisk = workers.filter((worker, index) => {
+			const state = states[index];
+			// Unpushed commits survive on the branch, unless that goes as well.
+			return (
+				state?.hasChanges ||
+				(state?.hasUnpushedCommits &&
+					(input.deleteBranch || worker.type === "session"))
+			);
+		});
+		if (atRisk.length > 0) {
+			throw new TRPCError({
+				code: "PRECONDITION_FAILED",
+				message: `Nothing was deleted: these workers have uncommitted changes or unpushed commits: ${atRisk
+					.map((worker) => `${label(worker)} (${worker.id})`)
+					.join(", ")}. Save their work or delete them first.`,
+			});
+		}
+	}
+
+	const warnings: string[] = [];
+	for (const worker of workers) {
+		try {
+			const result = await destroyWorkspace(ctx, {
+				...input,
+				workspaceId: worker.id,
+				force: forceWorkers,
+				teardownMode: input.teardownMode === "skip" ? "skip" : "best-effort",
+			});
+			warnings.push(
+				...result.warnings.map((warning) => `${label(worker)}: ${warning}`),
+			);
+		} catch (err) {
+			// Never a CONFLICT: the dialog answers that by retrying with force,
+			// which would discard work the worker saved a moment ago.
+			const message = err instanceof Error ? err.message : String(err);
+			throw new TRPCError({
+				code: "PRECONDITION_FAILED",
+				message: `Worker ${label(worker)} (${worker.id}) could not be deleted: ${message}`,
+			});
+		}
+	}
+
+	const result = await destroyWorkspace(ctx, input);
+	return { ...result, warnings: [...warnings, ...result.warnings] };
+}
 
 export async function destroyWorkspace(
 	ctx: HostServiceContext,

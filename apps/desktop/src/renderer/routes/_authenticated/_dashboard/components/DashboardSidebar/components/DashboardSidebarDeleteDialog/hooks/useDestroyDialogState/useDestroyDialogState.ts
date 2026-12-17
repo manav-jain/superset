@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
+import { collectWorkers } from "@superset/shared/workspace-workers";
 import { toast } from "@superset/ui/sonner";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
 	DestroyWorkspacePreview,
 	DestroyWorkspaceSuccess,
@@ -19,7 +20,7 @@ interface UseDestroyDialogStateOptions {
 	workspaceName: string;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	onDeleted?: () => void;
+	onDeleted?: (workspaceIds: string[]) => void;
 }
 
 type InspectState =
@@ -88,6 +89,26 @@ export function useDestroyDialogState({
 
 	const preview = inspectState.status === "ready" ? inspectState.preview : null;
 
+	// Named from the list already on screen, so they show before the host's
+	// check is back; its answer adds which of them have unsaved work.
+	const workers = useMemo(() => {
+		if (preview?.canDelete && !preview.workers) return [];
+		const states = new Map(
+			(preview?.canDelete ? preview.workers : undefined)?.map((state) => [
+				state.id,
+				state,
+			]),
+		);
+		return collectWorkers(hostWorkspaces, workspaceId)
+			.reverse()
+			.map((worker) => ({
+				id: worker.id,
+				name: worker.name || worker.branch,
+				hasChanges: states.get(worker.id)?.hasChanges ?? false,
+				hasUnpushedCommits: states.get(worker.id)?.hasUnpushedCommits ?? false,
+			}));
+	}, [preview, hostWorkspaces, workspaceId]);
+
 	const handleOpenChange = useCallback(
 		(next: boolean) => {
 			if (!next) setError(null);
@@ -116,10 +137,13 @@ export function useDestroyDialogState({
 			// The archive commit tombstones the row almost immediately, but
 			// until that broadcast lands (and if a failure un-archives it)
 			// navigation/shortcuts must skip it.
-			useDeletingWorkspacesStore.getState().markDeleting(workspaceId);
+			const deletedIds = [workspaceId, ...workers.map((worker) => worker.id)];
+			for (const id of deletedIds)
+				useDeletingWorkspacesStore.getState().markDeleting(id);
 			// Navigate up-front: no-ops if the deleted workspace isn't the
 			// active route, so a later user navigation won't be hijacked.
-			navigateAwayFromWorkspace(workspaceId);
+			for (const id of deletedIds)
+				navigateAwayFromWorkspace(id, new Set(deletedIds));
 			toast(`Deleting "${workspaceName}"...`);
 
 			const hostId = hostWorkspaces.find(
@@ -149,10 +173,11 @@ export function useDestroyDialogState({
 				// workspace:changed broadcast normally beats this, but drop the
 				// row explicitly so the UI never depends on the socket.
 				if (hostId) {
-					hostWorkspacesCache.removeWorkspace(hostId, workspaceId);
+					for (const id of deletedIds)
+						hostWorkspacesCache.removeWorkspace(hostId, id);
 				}
 				for (const warning of result.warnings) toast.warning(warning);
-				onDeleted?.();
+				onDeleted?.(deletedIds);
 			} catch (err) {
 				const e = err as DestroyWorkspaceError;
 				if (e.kind === "teardown-failed") {
@@ -172,7 +197,8 @@ export function useDestroyDialogState({
 					);
 				}
 			} finally {
-				useDeletingWorkspacesStore.getState().clearDeleting(workspaceId);
+				for (const id of deletedIds)
+					useDeletingWorkspacesStore.getState().clearDeleting(id);
 				inFlight.current = false;
 			}
 		},
@@ -181,6 +207,7 @@ export function useDestroyDialogState({
 			deleteBranch,
 			workspaceName,
 			workspaceId,
+			workers,
 			onOpenChange,
 			onDeleted,
 			navigateAwayFromWorkspace,
@@ -191,6 +218,7 @@ export function useDestroyDialogState({
 	);
 
 	return {
+		workers,
 		deleteBranch,
 		setDeleteBranch,
 		hasChanges: preview?.hasChanges ?? false,

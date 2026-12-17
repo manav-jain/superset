@@ -1,6 +1,7 @@
 import { msg, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { i18n } from "@superset/i18n";
+import { collectWorkers } from "@superset/shared/workspace-workers";
 import { toast } from "@superset/ui/sonner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -74,7 +75,8 @@ export function useBulkWorkspaceDelete({
 	onDeleted,
 }: UseBulkWorkspaceDeleteOptions) {
 	const { t } = useLingui();
-	const { cache: hostWorkspacesCache } = useHostWorkspaces();
+	const { workspaces: hostWorkspaces, cache: hostWorkspacesCache } =
+		useHostWorkspaces();
 	const { navigateAwayFromWorkspace } = useNavigateAwayFromWorkspace();
 	const { removeWorkspaceFromSidebar } = useDashboardSidebarState();
 	const { preferences, setDeleteLocalBranch } = useV2UserPreferences();
@@ -136,6 +138,21 @@ export function useBulkWorkspaceDelete({
 		() => buildBulkWorkspaceInspectionSummary(workspaces, inspections),
 		[inspections, workspaces],
 	);
+
+	// The host deletes a master's workers with it, selected or not.
+	const unselectedWorkers = useMemo(() => {
+		const selected = new Set(workspaces.map((workspace) => workspace.id));
+		const workers = workspaces.flatMap(({ id }) => {
+			const inspection = inspections.get(id);
+			// A host that reports no workers leaves them alone.
+			return inspection?.status === "ready" &&
+				inspection.preview.canDelete &&
+				!inspection.preview.workers
+				? []
+				: collectWorkers(hostWorkspaces, id);
+		});
+		return [...new Set(workers)].filter((worker) => !selected.has(worker.id));
+	}, [hostWorkspaces, inspections, workspaces]);
 
 	const close = useCallback(
 		() => useBulkDeleteWorkspacesIntent.getState().close(requestId),
@@ -371,6 +388,7 @@ export function useBulkWorkspaceDelete({
 		failures,
 		forceTeardownFailures,
 		inspectionSummary,
+		unselectedWorkers,
 		run,
 		setDeleteBranch: setDeleteLocalBranch,
 	};
