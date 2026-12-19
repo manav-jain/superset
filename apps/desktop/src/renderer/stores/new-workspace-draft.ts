@@ -3,7 +3,10 @@ import type {
 	PromptInputAttachment,
 } from "@superset/chat-ui/PromptInput";
 import { create } from "zustand";
-import { useV2WorkspaceCreateDefaultsStore } from "./v2-workspace-create-defaults";
+import {
+	useV2WorkspaceCreateDefaultsStore,
+	type WorkspaceCheckout,
+} from "./v2-workspace-create-defaults";
 
 export type LinkedIssue = {
 	slug: string;
@@ -27,7 +30,7 @@ export type LinkedPR = {
 export type BaseBranchSource = "local" | "remote-tracking";
 
 /** Worktree: its own checkout and branch. Local: the project's checkout as is. */
-export type WorkspaceCheckout = "worktree" | "local";
+export type { WorkspaceCheckout };
 
 export interface NewWorkspaceDraft {
 	selectedProjectId: string | null;
