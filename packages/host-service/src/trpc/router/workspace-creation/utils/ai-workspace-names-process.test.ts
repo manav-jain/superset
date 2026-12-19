@@ -73,3 +73,36 @@ test.skipIf(process.platform === "win32")(
 	},
 	30000,
 );
+
+test.skipIf(process.platform === "win32")(
+	"agent titles become kebab-case slugs",
+	async () => {
+		const root = mkdtempSync(join(tmpdir(), "naming-slug-"));
+		const shell = join(root, "shell");
+		const previousShell = process.env.SHELL;
+		const query = {
+			from: () => query,
+			where: () => query,
+			orderBy: () => query,
+			get: () => undefined,
+		};
+		const db = { select: () => query } as unknown as HostDb;
+		try {
+			writeFileSync(
+				shell,
+				`#!/bin/sh\nprintf '%s' '{"title": "Ultrahuman: BACKEND-1191 fix", "branchName": "backend-1191"}'\n`,
+				{ mode: 0o700 },
+			);
+			process.env.SHELL = shell;
+			const names = await generateWorkspaceNamesFromPrompt("Fix BACKEND-1191", {
+				db,
+				agent: "claude",
+			});
+			expect(names?.title).toBe("ultrahuman-backend-1191-fix");
+		} finally {
+			if (previousShell === undefined) delete process.env.SHELL;
+			else process.env.SHELL = previousShell;
+			rmSync(root, { recursive: true, force: true });
+		}
+	},
+);
