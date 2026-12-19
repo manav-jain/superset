@@ -371,6 +371,13 @@ export function NewWorkspaceScreen({
 	);
 	const needsSetup = !isCloudHost && selectedProject?.needsSetup === true;
 
+	const projectCheckout = useV2WorkspaceCreateDefaultsStore((state) =>
+		projectId ? (state.checkoutByProjectId[projectId] ?? state.checkout) : null,
+	);
+	useEffect(() => {
+		if (projectCheckout) updateDraft({ checkout: projectCheckout });
+	}, [projectCheckout, updateDraft]);
+
 	// ── Cloud environment ────────────────────────────────────────────
 	const environmentsQuery = cloudTrpc.environment.list.useQuery(
 		{ organizationId: activeOrganizationId ?? "" },
@@ -1019,7 +1026,7 @@ export function NewWorkspaceScreen({
 					<CheckoutPickerPill
 						checkout={draft.checkout}
 						onSelectCheckout={(checkout) => {
-							setCheckoutDefault(checkout);
+							if (projectId) setCheckoutDefault(projectId, checkout);
 							updateDraft({ checkout });
 						}}
 					/>
