@@ -27,11 +27,11 @@ import { DashboardSidebarWorkspaceQueuedBadge } from "../DashboardSidebarWorkspa
 import { DashboardSidebarOpenCloudHostGlyph } from "./components/DashboardSidebarOpenCloudHostGlyph";
 import { DashboardSidebarPortsChip } from "./components/DashboardSidebarPortsChip";
 import { DashboardSidebarRowEventBoundary } from "./components/DashboardSidebarRowEventBoundary";
+import { DashboardSidebarTicketPill } from "./components/DashboardSidebarTicketPill";
 import { DashboardSidebarWorkersToggle } from "./components/DashboardSidebarWorkersToggle";
 import { DashboardSidebarWorkspaceChips } from "./components/DashboardSidebarWorkspaceChips";
 import { DashboardSidebarWorkspaceHostGlyph } from "./components/DashboardSidebarWorkspaceHostGlyph";
 import { DashboardSidebarWorkspaceLeadIndicator } from "./components/DashboardSidebarWorkspaceLeadIndicator";
-import { getNameInitials } from "./utils/getNameInitials";
 
 interface DashboardSidebarExpandedWorkspaceRowProps
 	extends ComponentPropsWithoutRef<"div"> {
@@ -132,6 +132,14 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 				: sandboxStatus === "provisioning"
 					? t({ message: "Creating the sandbox" })
 					: null;
+		const statusLabel =
+			sandboxLabel ??
+			(workspaceStatus && !isPending
+				? getStatusTooltip(workspaceStatus)
+				: null);
+		const repoName = repoContext
+			? (repoContext.projectName ?? t({ message: "Session" }))
+			: null;
 		const leadIndicator = (
 			<DashboardSidebarWorkspaceLeadIndicator
 				workspaceStatus={workspaceStatus}
@@ -192,50 +200,49 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 					)}
 				>
 					{isSelected ? (
-						<span className="mr-2 flex size-4 shrink-0 items-center justify-center text-foreground">
+						<span className="mr-1 flex size-4 shrink-0 items-center justify-center text-foreground">
 							<HiCheck className="size-3.5" />
 						</span>
-					) : sandboxLabel || (workspaceStatus && !isPending) ? (
+					) : workspace.workers ? (
+						<span className="mr-1 flex size-4 shrink-0">
+							<DashboardSidebarRowEventBoundary>
+								<DashboardSidebarWorkersToggle
+									masterId={workspace.id}
+									workers={workspace.workers}
+									part="chevron"
+								/>
+							</DashboardSidebarRowEventBoundary>
+						</span>
+					) : (
+						<span className="mr-1 size-4 shrink-0" />
+					)}
+
+					{statusLabel || repoName ? (
 						<Tooltip delayDuration={500}>
 							<TooltipTrigger asChild>
-								<span className="mr-2 flex size-4 shrink-0 items-center justify-center">
+								<span className="mr-1.5 flex size-4 shrink-0 items-center justify-center">
 									{leadIndicator}
 								</span>
 							</TooltipTrigger>
 							<TooltipContent side="right" sideOffset={8}>
-								<p className="text-xs font-medium">
-									{sandboxLabel ??
-										(workspaceStatus
-											? getStatusTooltip(workspaceStatus)
-											: null)}
-								</p>
+								{statusLabel && (
+									<p className="text-xs font-medium">{statusLabel}</p>
+								)}
+								{repoName && (
+									<p className="text-xs text-muted-foreground">{repoName}</p>
+								)}
 							</TooltipContent>
 						</Tooltip>
 					) : (
-						<span className="mr-2 flex size-4 shrink-0 items-center justify-center">
+						<span className="mr-1.5 flex size-4 shrink-0 items-center justify-center">
 							{leadIndicator}
 						</span>
 					)}
 
-					{repoContext && (
-						<Tooltip delayDuration={500}>
-							<TooltipTrigger asChild>
-								<span className="mr-1.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-foreground/10 bg-muted text-[8px] font-semibold leading-none text-muted-foreground">
-									{getNameInitials(
-										repoContext.projectName ??
-											t({
-												message: "Session",
-											}),
-									)}
-								</span>
-							</TooltipTrigger>
-							<TooltipContent side="right" sideOffset={8}>
-								{repoContext.projectName ??
-									t({
-										message: "Session",
-									})}
-							</TooltipContent>
-						</Tooltip>
+					{!isPending && (
+						<DashboardSidebarRowEventBoundary>
+							<DashboardSidebarTicketPill workspaceId={workspace.id} />
+						</DashboardSidebarRowEventBoundary>
 					)}
 
 					<div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5">
@@ -286,6 +293,15 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 								<DashboardSidebarWorkspaceQueuedBadge
 									workspaceId={workspace.id}
 								/>
+							)}
+							{workspace.workers?.isCollapsed && (
+								<DashboardSidebarRowEventBoundary>
+									<DashboardSidebarWorkersToggle
+										masterId={workspace.id}
+										workers={workspace.workers}
+										part="summary"
+									/>
+								</DashboardSidebarRowEventBoundary>
 							)}
 							<div className="grid items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1">
 								{/* Not plain focus-within: a clicked row keeps focus, and the open cloud row's glyph must stay in view while it connects. */}
@@ -361,15 +377,6 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 							{ports.length > 0 && (
 								<DashboardSidebarRowEventBoundary>
 									<DashboardSidebarPortsChip ports={ports} />
-								</DashboardSidebarRowEventBoundary>
-							)}
-							{/* Last, so the delete button appearing on hover never shifts it. */}
-							{workspace.workers && (
-								<DashboardSidebarRowEventBoundary>
-									<DashboardSidebarWorkersToggle
-										masterId={workspace.id}
-										workers={workspace.workers}
-									/>
 								</DashboardSidebarRowEventBoundary>
 							)}
 						</div>

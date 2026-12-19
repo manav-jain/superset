@@ -24,29 +24,39 @@ function Toggle() {
 	const isCollapsed = useCollapsedMastersStore((state) =>
 		state.collapsedIds.includes("master"),
 	);
+	const workers = { ids: ["worker-1", "worker-2", "worker-3"], isCollapsed };
 	return (
-		<DashboardSidebarWorkersToggle
-			masterId="master"
-			workers={{ ids: ["worker-1", "worker-2", "worker-3"], isCollapsed }}
-		/>
+		<>
+			<DashboardSidebarWorkersToggle
+				masterId="master"
+				workers={workers}
+				part="chevron"
+			/>
+			<DashboardSidebarWorkersToggle
+				masterId="master"
+				workers={workers}
+				part="summary"
+			/>
+		</>
 	);
 }
 
 test("collapsing shows the worker count and their most urgent status", () => {
-	const { getByRole } = render(<Toggle />);
-	const button = getByRole("button");
-	expect(button.getAttribute("aria-expanded")).toBe("true");
-	expect(button.textContent).toBe("");
+	const { getAllByRole } = render(<Toggle />);
+	const [chevron] = getAllByRole("button");
+	expect(getAllByRole("button")).toHaveLength(1);
+	expect(chevron.getAttribute("aria-expanded")).toBe("true");
 
-	fireEvent.click(button);
+	fireEvent.click(chevron);
 	expect(useCollapsedMastersStore.getState().collapsedIds).toEqual(["master"]);
-	expect(button.getAttribute("aria-expanded")).toBe("false");
-	expect(button.textContent).toBe("3");
+	const [collapsedChevron, summary] = getAllByRole("button");
+	expect(collapsedChevron.getAttribute("aria-expanded")).toBe("false");
+	expect(summary.textContent).toBe("3");
 	// "Needs input" outranks "working"; the master's own status is not counted.
-	expect(button.querySelector(".bg-yellow-500")).not.toBeNull();
-	expect(button.querySelector(".bg-red-500")).toBeNull();
+	expect(summary.querySelector(".bg-yellow-500")).not.toBeNull();
+	expect(summary.querySelector(".bg-red-500")).toBeNull();
 
-	fireEvent.click(button);
+	fireEvent.click(summary);
 	expect(useCollapsedMastersStore.getState().collapsedIds).toEqual([]);
-	expect(button.getAttribute("aria-expanded")).toBe("true");
+	expect(getAllByRole("button")).toHaveLength(1);
 });

@@ -83,6 +83,7 @@ import { useRunWorkspaceCreationPresets } from "./hooks/useRunWorkspaceCreationP
 import { useShellInteractionPassthrough } from "./hooks/useShellInteractionPassthrough";
 import { useSyncChatSessionTabs } from "./hooks/useSyncChatSessionTabs";
 import { useTabCloseGuard } from "./hooks/useTabCloseGuard";
+import { useTicketPaneIntentOpener } from "./hooks/useTicketPaneIntentOpener";
 import { useV2PresetExecution } from "./hooks/useV2PresetExecution";
 import { useV2TerminalLauncher } from "./hooks/useV2TerminalLauncher";
 import { useV2WorkspacePaneLayout } from "./hooks/useV2WorkspacePaneLayout";
@@ -493,6 +494,11 @@ function V2WorkspaceContent() {
 		workspaceId,
 		isLayoutReady,
 		openPullRequestPane,
+	});
+	useTicketPaneIntentOpener({
+		workspaceId,
+		isLayoutReady,
+		viewer: viewerTarget,
 	});
 	const hostTarget = useWorkspaceHostTarget(workspaceId);
 	const isSandbox =

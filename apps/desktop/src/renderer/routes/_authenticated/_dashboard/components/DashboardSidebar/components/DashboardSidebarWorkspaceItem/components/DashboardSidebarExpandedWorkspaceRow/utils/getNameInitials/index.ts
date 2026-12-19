@@ -1,1 +1,0 @@
-export { getNameInitials } from "./getNameInitials";
