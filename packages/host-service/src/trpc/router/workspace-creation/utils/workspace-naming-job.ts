@@ -178,7 +178,7 @@ export function scheduleWorkspaceNaming(
 			project?.namingInstructions,
 			signal,
 			false,
-			{ agentReply, links },
+			{ agentReply, links, project: project?.name || undefined },
 		);
 		if (!isCurrent()) return;
 		const current = pendingNaming(ctx, workspaceId);
