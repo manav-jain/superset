@@ -1868,6 +1868,9 @@ msgstr "Chấp nhận lời mời"
 msgid "Accept terms"
 msgstr "Chấp nhận điều khoản"
 
+msgid "Accepted"
+msgstr "Đã chấp nhận"
+
 msgid "Access denied"
 msgstr "Truy cập bị từ chối"
 
@@ -3411,6 +3414,9 @@ msgstr "Quay lại Linear"
 
 msgid "Back to pages"
 msgstr "Quay lại danh sách trang"
+
+msgid "Back to pending"
+msgstr "Trả về chờ xử lý"
 
 msgid "Back to the leaderboard"
 msgstr "Quay lại bảng xếp hạng"
@@ -6739,6 +6745,12 @@ msgstr "Gỡ lỗi các lần chạy thất bại và chạy lại hàm"
 msgid "Debug with production stack traces"
 msgstr "Gỡ lỗi bằng stack trace từ production"
 
+msgid "Decline"
+msgstr "Từ chối"
+
+msgid "Declined in intake"
+msgstr "Đã từ chối trong intake"
+
 msgid "default"
 msgstr "mặc định"
 
@@ -7576,6 +7588,12 @@ msgstr "Ngày đến hạn"
 
 msgid "Due today"
 msgstr "Phải trả hôm nay"
+
+msgid "Duplicate"
+msgstr "Trùng lặp"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Trùng với, ví dụ BACKEND-12"
 
 msgid "Duration"
 msgstr "Thời lượng"
@@ -9025,6 +9043,9 @@ msgstr "Trong 30 phút"
 msgid "For a project, open the importer to link it."
 msgstr "Với dự án, hãy mở trình nhập để liên kết."
 
+msgid "For a week"
+msgstr "Trong một tuần"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Với báo lỗi và đề xuất tính năng, cách nhanh nhất là mở issue trên GitHub tại <0>{githubHandle}</0>. Cộng đồng của chúng tôi ở <1>Discord</1>, và chúng tôi đăng cập nhật trên <2>X ({xHandle})</2> và <3>LinkedIn</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "trong {0}"
 
 msgid "in a terminal on this host."
 msgstr "trong một terminal trên host này."
+
+msgid "In intake, waiting for triage"
+msgstr "Trong intake, đang chờ phân loại"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Chỉ trong vài tháng, <0>hàng chục nghìn kỹ sư</0> dùng Paradev làm IDE chính, tại các công ty như Wix, DoorDash và Netflix."
@@ -11593,6 +11617,9 @@ msgstr "đăng nhập thủ công"
 msgid "Manual sign-in"
 msgstr "Đăng nhập thủ công"
 
+msgid "Mark"
+msgstr "Đánh dấu"
+
 msgid "Mark all read"
 msgstr "Đánh dấu tất cả đã đọc"
 
@@ -11631,6 +11658,9 @@ msgstr "Đã sao chép Markdown"
 
 msgid "Markdown style"
 msgstr "Kiểu markdown"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Đã đánh dấu trùng lặp trong intake"
 
 msgid "Marked as viewed"
 msgstr "Đã đánh dấu là đã xem"
@@ -18390,6 +18420,13 @@ msgstr "Chụp nhanh không gian làm việc này ở trạng thái hiện tại
 
 msgid "Snooze"
 msgstr "Tạm hoãn"
+
+msgid "Snoozed"
+msgstr "Đã tạm hoãn"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Tạm hoãn đến {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "nên viền ở hai cạnh của hình vuông đã xoay luôn hướng ra ngoài."

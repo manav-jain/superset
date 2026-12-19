@@ -1868,6 +1868,9 @@ msgstr "Einladung annehmen"
 msgid "Accept terms"
 msgstr "Bedingungen akzeptieren"
 
+msgid "Accepted"
+msgstr "Angenommen"
+
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
@@ -3411,6 +3414,9 @@ msgstr "Zurück zu Linear"
 
 msgid "Back to pages"
 msgstr "Zurück zu Seiten"
+
+msgid "Back to pending"
+msgstr "Zurück auf ausstehend"
 
 msgid "Back to the leaderboard"
 msgstr "Zurück zum Leaderboard"
@@ -6739,6 +6745,12 @@ msgstr "Fehlgeschlagene Läufe debuggen und Funktionen erneut ausführen"
 msgid "Debug with production stack traces"
 msgstr "Mit Produktions-Stacktraces debuggen"
 
+msgid "Decline"
+msgstr "Ablehnen"
+
+msgid "Declined in intake"
+msgstr "Im Intake abgelehnt"
+
 msgid "default"
 msgstr "Standard"
 
@@ -7576,6 +7588,12 @@ msgstr "Fälligkeitsdatum"
 
 msgid "Due today"
 msgstr "Heute fällig"
+
+msgid "Duplicate"
+msgstr "Duplikat"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Duplikat von, z. B. BACKEND-12"
 
 msgid "Duration"
 msgstr "Dauer"
@@ -9025,6 +9043,9 @@ msgstr "Für 30 Minuten"
 msgid "For a project, open the importer to link it."
 msgstr "Öffne bei einem Projekt den Importer, um es zu verknüpfen."
 
+msgid "For a week"
+msgstr "Für eine Woche"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Für Fehlerberichte und Feature-Wünsche ist ein GitHub-Issue unter <0>{githubHandle}</0> der schnellste Weg. Unsere Community lebt auf <1>Discord</1>, und Updates posten wir auf <2>X ({xHandle})</2> und <3>LinkedIn</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "in {0}"
 
 msgid "in a terminal on this host."
 msgstr "in einem Terminal auf diesem Host aus."
+
+msgid "In intake, waiting for triage"
+msgstr "Im Intake, wartet auf Triage"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "In nur wenigen Monaten nutzen <0>Zehntausende Entwickler</0> Paradev als ihre primäre IDE, in Unternehmen wie Wix, DoorDash und Netflix."
@@ -11593,6 +11617,9 @@ msgstr "manuelle Anmeldung"
 msgid "Manual sign-in"
 msgstr "Manuelle Anmeldung"
 
+msgid "Mark"
+msgstr "Markieren"
+
 msgid "Mark all read"
 msgstr "Alle als gelesen markieren"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown kopiert"
 
 msgid "Markdown style"
 msgstr "Markdown-Stil"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Im Intake als Duplikat markiert"
 
 msgid "Marked as viewed"
 msgstr "Als angesehen markiert"
@@ -18390,6 +18420,13 @@ msgstr "Erstellt einen Snapshot dieses Arbeitsbereichs im aktuellen Zustand, mit
 
 msgid "Snooze"
 msgstr "Erinnern"
+
+msgid "Snoozed"
+msgstr "Zurückgestellt"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Zurückgestellt bis {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "sodass ein Rahmen an zwei Kanten des gedrehten Quadrats immer nach außen zeigt."
