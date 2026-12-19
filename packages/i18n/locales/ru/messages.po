@@ -1868,6 +1868,9 @@ msgstr "Принять приглашение"
 msgid "Accept terms"
 msgstr "Принять условия"
 
+msgid "Accepted"
+msgstr "Принято"
+
 msgid "Access denied"
 msgstr "Доступ запрещён"
 
@@ -3411,6 +3414,9 @@ msgstr "К Linear"
 
 msgid "Back to pages"
 msgstr "К страницам"
+
+msgid "Back to pending"
+msgstr "Вернуть в ожидание"
 
 msgid "Back to the leaderboard"
 msgstr "Вернуться к рейтингу"
@@ -6739,6 +6745,12 @@ msgstr "Отладка сбойных запусков и повторный з�
 msgid "Debug with production stack traces"
 msgstr "Отладка по стек-трейсам из продакшена"
 
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "Declined in intake"
+msgstr "Отклонено во входящих"
+
 msgid "default"
 msgstr "по умолчанию"
 
@@ -7576,6 +7588,12 @@ msgstr "Срок"
 
 msgid "Due today"
 msgstr "К оплате сегодня"
+
+msgid "Duplicate"
+msgstr "Дубликат"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Дубликат задачи, напр. BACKEND-12"
 
 msgid "Duration"
 msgstr "Длительность"
@@ -9025,6 +9043,9 @@ msgstr "На 30 минут"
 msgid "For a project, open the importer to link it."
 msgstr "Для проекта откройте импортёр, чтобы связать его."
 
+msgid "For a week"
+msgstr "На неделю"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Для сообщений об ошибках и запросов функций быстрее всего создать issue на <0>{githubHandle}</0>. Наше сообщество живёт в <1>Discord</1>, а обновления мы публикуем в <2>X ({xHandle})</2> и <3>LinkedIn</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "в {0}"
 
 msgid "in a terminal on this host."
 msgstr "в терминале на этом хосте."
+
+msgid "In intake, waiting for triage"
+msgstr "Во входящих, ждёт сортировки"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Всего за несколько месяцев <0>десятки тысяч инженеров</0> используют Paradev как основную IDE — в таких компаниях, как Wix, DoorDash и Netflix."
@@ -11593,6 +11617,9 @@ msgstr "ручной вход"
 msgid "Manual sign-in"
 msgstr "Ручной вход"
 
+msgid "Mark"
+msgstr "Отметить"
+
 msgid "Mark all read"
 msgstr "Отметить всё как прочитанное"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown скопирован"
 
 msgid "Markdown style"
 msgstr "Стиль Markdown"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Отмечено как дубликат во входящих"
 
 msgid "Marked as viewed"
 msgstr "Отмечено как просмотренное"
@@ -18390,6 +18420,13 @@ msgstr "Сохраняет снимок этого рабочего простр
 
 msgid "Snooze"
 msgstr "Отложить"
+
+msgid "Snoozed"
+msgstr "Отложено"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Отложено до {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "поэтому рамка на двух сторонах повёрнутого квадрата всегда смотрит наружу."

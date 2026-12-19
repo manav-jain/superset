@@ -1868,6 +1868,9 @@ msgstr "Accept invitation"
 msgid "Accept terms"
 msgstr "Accept terms"
 
+msgid "Accepted"
+msgstr "Accepted"
+
 msgid "Access denied"
 msgstr "Access denied"
 
@@ -3411,6 +3414,9 @@ msgstr "Back to Linear"
 
 msgid "Back to pages"
 msgstr "Back to pages"
+
+msgid "Back to pending"
+msgstr "Back to pending"
 
 msgid "Back to the leaderboard"
 msgstr "Back to the leaderboard"
@@ -6739,6 +6745,12 @@ msgstr "Debug failed runs and rerun functions"
 msgid "Debug with production stack traces"
 msgstr "Debug with production stack traces"
 
+msgid "Decline"
+msgstr "Decline"
+
+msgid "Declined in intake"
+msgstr "Declined in intake"
+
 msgid "default"
 msgstr "default"
 
@@ -7576,6 +7588,12 @@ msgstr "Due date"
 
 msgid "Due today"
 msgstr "Due today"
+
+msgid "Duplicate"
+msgstr "Duplicate"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Duplicate of, e.g. BACKEND-12"
 
 msgid "Duration"
 msgstr "Duration"
@@ -9025,6 +9043,9 @@ msgstr "For 30 minutes"
 msgid "For a project, open the importer to link it."
 msgstr "For a project, open the importer to link it."
 
+msgid "For a week"
+msgstr "For a week"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "in {0}"
 
 msgid "in a terminal on this host."
 msgstr "in a terminal on this host."
+
+msgid "In intake, waiting for triage"
+msgstr "In intake, waiting for triage"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
@@ -11593,6 +11617,9 @@ msgstr "manual sign-in"
 msgid "Manual sign-in"
 msgstr "Manual sign-in"
 
+msgid "Mark"
+msgstr "Mark"
+
 msgid "Mark all read"
 msgstr "Mark all read"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown copied"
 
 msgid "Markdown style"
 msgstr "Markdown style"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Marked as a duplicate in intake"
 
 msgid "Marked as viewed"
 msgstr "Marked as viewed"
@@ -18390,6 +18420,13 @@ msgstr "Snapshots this workspace as it is now, with everything installed in it. 
 
 msgid "Snooze"
 msgstr "Snooze"
+
+msgid "Snoozed"
+msgstr "Snoozed"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Snoozed until {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "so a border on two edges of the rotated square always faces outward."

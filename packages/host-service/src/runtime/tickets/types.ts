@@ -3,7 +3,8 @@ export type TicketStateGroup =
 	| "unstarted"
 	| "started"
 	| "completed"
-	| "cancelled";
+	| "cancelled"
+	| "triage";
 
 export type TicketPriority = "urgent" | "high" | "medium" | "low" | "none";
 
@@ -20,7 +21,19 @@ export interface TicketSummary {
 	state: { name: string; group: TicketStateGroup; color: string | null };
 	assignees: TicketPerson[];
 	updatedAt: string;
+	/** Set while the ticket is in its project's intake queue. */
+	intake?: { status: IntakeStatus; snoozedTill: string | null };
 }
+
+export const INTAKE_STATUSES = {
+	"-2": "pending",
+	"-1": "declined",
+	"0": "snoozed",
+	"1": "accepted",
+	"2": "duplicate",
+} as const;
+export type IntakeStatus =
+	(typeof INTAKE_STATUSES)[keyof typeof INTAKE_STATUSES];
 
 /** A null list is one the tracker would not give us, as opposed to an empty one. */
 export interface TicketDetail extends TicketSummary {

@@ -1868,6 +1868,9 @@ msgstr "Přijmout pozvánku"
 msgid "Accept terms"
 msgstr "Přijmout podmínky"
 
+msgid "Accepted"
+msgstr "Přijato"
+
 msgid "Access denied"
 msgstr "Přístup odepřen"
 
@@ -3411,6 +3414,9 @@ msgstr "Zpět na Linear"
 
 msgid "Back to pages"
 msgstr "Zpět na stránky"
+
+msgid "Back to pending"
+msgstr "Vrátit mezi čekající"
 
 msgid "Back to the leaderboard"
 msgstr "Zpět na žebříček"
@@ -6739,6 +6745,12 @@ msgstr "Ladění neúspěšných běhů a opětovné spuštění funkcí"
 msgid "Debug with production stack traces"
 msgstr "Ladění s produkčními stack trace"
 
+msgid "Decline"
+msgstr "Odmítnout"
+
+msgid "Declined in intake"
+msgstr "Odmítnuto v intake"
+
 msgid "default"
 msgstr "výchozí"
 
@@ -7576,6 +7588,12 @@ msgstr "Termín"
 
 msgid "Due today"
 msgstr "K úhradě dnes"
+
+msgid "Duplicate"
+msgstr "Duplikát"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Duplikát úkolu, např. BACKEND-12"
 
 msgid "Duration"
 msgstr "Trvání"
@@ -9025,6 +9043,9 @@ msgstr "Na 30 minut"
 msgid "For a project, open the importer to link it."
 msgstr "U projektu otevřete importér a propojte ho."
 
+msgid "For a week"
+msgstr "Na týden"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Pro hlášení chyb a náměty na funkce je nejrychlejší cestou GitHub issue na <0>{githubHandle}</0>. Naše komunita žije na <1>Discordu</1> a novinky zveřejňujeme na <2>X ({xHandle})</2> a <3>LinkedInu</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "v {0}"
 
 msgid "in a terminal on this host."
 msgstr "v terminálu na tomto hostu."
+
+msgid "In intake, waiting for triage"
+msgstr "V intake, čeká na třídění"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Za pouhých pár měsíců používají Paradev jako hlavní IDE <0>desítky tisíc inženýrů</0>, ve firmách jako Wix, DoorDash nebo Netflix."
@@ -11593,6 +11617,9 @@ msgstr "ruční přihlášení"
 msgid "Manual sign-in"
 msgstr "Ruční přihlášení"
 
+msgid "Mark"
+msgstr "Označit"
+
 msgid "Mark all read"
 msgstr "Označit vše jako přečtené"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown zkopírován"
 
 msgid "Markdown style"
 msgstr "Styl Markdownu"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Označeno jako duplikát v intake"
 
 msgid "Marked as viewed"
 msgstr "Označeno jako zobrazené"
@@ -18390,6 +18420,13 @@ msgstr "Vytvoří snímek tohoto pracovního prostoru v aktuálním stavu se vš
 
 msgid "Snooze"
 msgstr "Odložit"
+
+msgid "Snoozed"
+msgstr "Odloženo"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Odloženo do {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "takže okraj na dvou stranách otočeného čtverce vždy směřuje ven."

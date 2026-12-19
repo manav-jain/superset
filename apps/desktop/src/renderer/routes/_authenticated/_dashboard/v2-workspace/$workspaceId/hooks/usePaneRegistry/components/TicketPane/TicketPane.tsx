@@ -10,6 +10,7 @@ import type { TicketPaneData } from "../../../../types";
 import { TicketActivity } from "./components/TicketActivity";
 import { TicketHtml } from "./components/TicketHtml";
 import { TicketInfo } from "./components/TicketInfo";
+import { TicketIntakeBar } from "./components/TicketIntakeBar";
 
 const ACTION_CLASS_NAME =
 	"rounded p-1 text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground";
@@ -19,7 +20,7 @@ interface TicketPaneProps {
 	onOpenTicket: (ticket: TicketPaneData) => void;
 }
 
-/** One tracker ticket, read-only: what it says, where it stands and what happened on it. */
+/** One tracker ticket: what it says, where it stands and what happened on it. Intake tickets can be triaged here. */
 export function TicketPane({ data, onOpenTicket }: TicketPaneProps) {
 	const { t } = useLingui();
 	const { copyToClipboard, copied } = useCopyToClipboard();
@@ -73,9 +74,17 @@ export function TicketPane({ data, onOpenTicket }: TicketPaneProps) {
 			{ticket ? (
 				<PullRequestPageBody
 					header={
-						<h1 className="select-text break-words pb-4 text-xl font-semibold leading-tight tracking-tight">
-							{ticket.title}
-						</h1>
+						<>
+							<h1 className="select-text break-words pb-4 text-xl font-semibold leading-tight tracking-tight">
+								{ticket.title}
+							</h1>
+							{ticket.intake && (
+								<TicketIntakeBar
+									identifier={data.identifier}
+									intake={ticket.intake}
+								/>
+							)}
+						</>
 					}
 					info={() => (
 						<TicketInfo ticket={ticket} onOpenTicket={onOpenTicket} />

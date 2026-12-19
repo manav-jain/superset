@@ -1868,6 +1868,9 @@ msgstr "招待を承諾"
 msgid "Accept terms"
 msgstr "利用規約に同意する"
 
+msgid "Accepted"
+msgstr "承認済み"
+
 msgid "Access denied"
 msgstr "アクセスが拒否されました"
 
@@ -3411,6 +3414,9 @@ msgstr "Linearに戻る"
 
 msgid "Back to pages"
 msgstr "ページ"
+
+msgid "Back to pending"
+msgstr "保留中に戻す"
 
 msgid "Back to the leaderboard"
 msgstr "リーダーボードに戻る"
@@ -6739,6 +6745,12 @@ msgstr "失敗した実行のデバッグと関数の再実行"
 msgid "Debug with production stack traces"
 msgstr "本番のスタックトレースでデバッグ"
 
+msgid "Decline"
+msgstr "却下"
+
+msgid "Declined in intake"
+msgstr "インテークで却下済み"
+
 msgid "default"
 msgstr "デフォルト"
 
@@ -7576,6 +7588,12 @@ msgstr "期限"
 
 msgid "Due today"
 msgstr "本日のお支払い"
+
+msgid "Duplicate"
+msgstr "重複"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "重複先 (例: BACKEND-12)"
 
 msgid "Duration"
 msgstr "所要時間"
@@ -9025,6 +9043,9 @@ msgstr "30分"
 msgid "For a project, open the importer to link it."
 msgstr "プロジェクトの場合は、インポーターを開いてリンクしてください。"
 
+msgid "For a week"
+msgstr "1 週間"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "バグ報告や機能リクエストは、<0>{githubHandle}</0>にGitHub issueを立てるのが最短です。コミュニティは<1>Discord</1>にあり、アップデートは<2>X({xHandle})</2>と<3>LinkedIn</3>で発信しています。"
 
@@ -10114,6 +10135,9 @@ msgstr "{0} 内"
 
 msgid "in a terminal on this host."
 msgstr "このホストのターミナルで実行してください。"
+
+msgid "In intake, waiting for triage"
+msgstr "インテークでトリアージ待ち"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "わずか数か月で、Wix、DoorDash、Netflixといった企業を含め<0>数万人のエンジニア</0>がParadevを主要なIDEとして使っています。"
@@ -11593,6 +11617,9 @@ msgstr "手動サインイン"
 msgid "Manual sign-in"
 msgstr "手動サインイン"
 
+msgid "Mark"
+msgstr "設定"
+
 msgid "Mark all read"
 msgstr "すべて既読にする"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdownをコピーしました"
 
 msgid "Markdown style"
 msgstr "Markdownスタイル"
+
+msgid "Marked as a duplicate in intake"
+msgstr "インテークで重複としてマーク済み"
 
 msgid "Marked as viewed"
 msgstr "確認済み"
@@ -18390,6 +18420,13 @@ msgstr "このワークスペースを、インストール済みのものも含
 
 msgid "Snooze"
 msgstr "スヌーズ"
+
+msgid "Snoozed"
+msgstr "スヌーズ中"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "{0} までスヌーズ"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "回転した正方形の2辺の枠線が常に外側を向きます。"

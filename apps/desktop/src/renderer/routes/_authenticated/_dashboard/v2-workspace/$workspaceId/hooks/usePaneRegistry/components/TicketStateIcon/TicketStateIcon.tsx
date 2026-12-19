@@ -9,7 +9,13 @@ export function TicketStateIcon({
 }) {
 	return (
 		<StatusIcon
-			type={state.group === "cancelled" ? "canceled" : state.group}
+			type={
+				state.group === "cancelled"
+					? "canceled"
+					: state.group === "triage"
+						? "backlog"
+						: state.group
+			}
 			color={state.color || "currentColor"}
 		/>
 	);

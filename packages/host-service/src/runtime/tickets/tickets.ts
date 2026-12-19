@@ -17,18 +17,21 @@ import {
 	type PlaneConfig,
 	planeGet,
 	planeList,
+	planePatch,
 } from "./plane-client";
 import {
 	findTicketRefsInText,
 	findTicketRefsInTranscript,
 	type TicketRef,
 } from "./ticket-refs";
-import type {
-	TicketDetail,
-	TicketPerson,
-	TicketPriority,
-	TicketStateGroup,
-	TicketSummary,
+import {
+	INTAKE_STATUSES,
+	type IntakeStatus,
+	type TicketDetail,
+	type TicketPerson,
+	type TicketPriority,
+	type TicketStateGroup,
+	type TicketSummary,
 } from "./types";
 
 const MINUTE_MS = 60_000;
@@ -70,7 +73,27 @@ interface PlaneWorkItem {
 	start_date: string | null;
 	target_date: string | null;
 	completed_at: string | null;
+	intake?: TicketSummary["intake"];
 }
+
+/** An intake queue entry. Its item carries ids where a work item carries objects. */
+interface PlaneIntakeRecord {
+	issue: string;
+	status: number;
+	snoozed_till: string | null;
+	issue_detail: Omit<PlaneWorkItem, "project" | "assignees" | "labels"> & {
+		assignees: string[];
+	};
+}
+
+export type TriageDecision =
+	| { status: "accepted" | "declined" | "pending" }
+	| { status: "snoozed"; snoozedTill: string }
+	| { status: "duplicate"; duplicateOf: string };
+
+const INTAKE_STATUS_CODES = Object.fromEntries(
+	Object.entries(INTAKE_STATUSES).map(([code, status]) => [status, code]),
+) as Record<IntakeStatus, string>;
 
 function toPerson(user: PlaneUser): TicketPerson {
 	const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ");
@@ -297,6 +320,33 @@ export class TicketRuntimeManager {
 		};
 	}
 
+	/** Accept, decline, snooze or mark a ticket in the intake queue as a duplicate. */
+	async triageTicket(
+		identifier: string,
+		decision: TriageDecision,
+	): Promise<void> {
+		const config = await this.requireConfig();
+		const item = await this.fetchTicket(config, `work-items/${identifier}`);
+		if (!item.intake) throw new Error("This ticket is not in intake");
+		const body: Record<string, unknown> = {
+			status: Number(INTAKE_STATUS_CODES[decision.status]),
+		};
+		if (decision.status === "snoozed") body.snoozed_till = decision.snoozedTill;
+		if (decision.status === "duplicate") {
+			const target = await this.fetchTicket(
+				config,
+				`work-items/${decision.duplicateOf}`,
+			);
+			body.duplicate_to = target.id;
+		}
+		await planePatch(
+			config,
+			`projects/${item.project.id}/intake-issues/${item.id}`,
+			body,
+		);
+		await this.fetchTicket(config, `work-items/${identifier}`);
+	}
+
 	private async requireConfig(): Promise<PlaneConfig> {
 		const config = await this.loadConfig();
 		if (!config) throw new Error("The tracker is not set up on this machine");
@@ -499,7 +549,15 @@ export class TicketRuntimeManager {
 		config: PlaneConfig,
 		path: string,
 	): Promise<PlaneWorkItem> {
-		const item = await planeGet<PlaneWorkItem>(config, path, SUMMARY_EXPAND);
+		const item = await planeGet<PlaneWorkItem>(
+			config,
+			path,
+			SUMMARY_EXPAND,
+		).catch((error) => {
+			if (error instanceof PlaneApiError && error.status === 404)
+				return this.fetchIntakeItem(config, path, error);
+			throw error;
+		});
 		const summary = this.toSummary(config, item);
 		const row = {
 			workItemId: item.id,
@@ -512,6 +570,61 @@ export class TicketRuntimeManager {
 			.onConflictDoUpdate({ target: tickets.identifier, set: row })
 			.run();
 		return item;
+	}
+
+	/** The work-item API answers 404 for an item still in intake; the intake API has it. */
+	private async fetchIntakeItem(
+		config: PlaneConfig,
+		path: string,
+		notFound: PlaneApiError,
+	): Promise<PlaneWorkItem> {
+		const { projects, members } = await this.getDirectory(config);
+		let [, projectId, workItemId] =
+			path.match(/^projects\/([^/]+)\/work-items\/([^/]+)$/) ?? [];
+		const [, key, number] = path.match(/^work-items\/([A-Z0-9]+)-(\d+)$/) ?? [];
+		if (key) {
+			projectId = [...projects].find(
+				([, identifier]) => identifier === key,
+			)?.[0];
+			if (!projectId) throw notFound;
+			workItemId = this.db
+				.select({ workItemId: tickets.workItemId })
+				.from(tickets)
+				.where(eq(tickets.identifier, `${key}-${Number(number)}`))
+				.get()?.workItemId;
+			// ponytail: scans the whole queue (up to 500) once per ticket; the id is kept after that.
+			workItemId ??= (
+				await planeList<PlaneIntakeRecord>(
+					config,
+					`projects/${projectId}/intake-issues`,
+				)
+			).find(
+				(record) => record.issue_detail.sequence_id === Number(number),
+			)?.issue;
+		}
+		if (!projectId || !workItemId) throw notFound;
+		const record = await planeGet<PlaneIntakeRecord>(
+			config,
+			`projects/${projectId}/intake-issues/${workItemId}`,
+		);
+		const detail = record.issue_detail;
+		return {
+			...detail,
+			project: { id: projectId, identifier: projects.get(projectId) ?? "" },
+			assignees: detail.assignees.map((id) => {
+				const person = members.get(id);
+				return { id, display_name: person?.name, avatar: person?.avatarUrl };
+			}),
+			// ponytail: intake gives label ids only; no names until the item is accepted.
+			labels: [],
+			intake: {
+				status:
+					INTAKE_STATUSES[
+						String(record.status) as keyof typeof INTAKE_STATUSES
+					] ?? "pending",
+				snoozedTill: record.snoozed_till,
+			},
+		};
 	}
 
 	private toSummary(config: PlaneConfig, item: PlaneWorkItem): TicketSummary {
@@ -528,6 +641,7 @@ export class TicketRuntimeManager {
 			},
 			assignees: item.assignees.map(toPerson),
 			updatedAt: item.updated_at,
+			...(item.intake && { intake: item.intake }),
 		};
 	}
 
