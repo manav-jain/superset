@@ -16,11 +16,12 @@ const POLL_MS = 10_000;
 const SYNCING_POLL_MS = 1_500;
 
 const STATE_ORDER: Record<WorkspaceTicket["state"]["group"], number> = {
-	started: 0,
-	unstarted: 1,
-	backlog: 2,
-	completed: 3,
-	cancelled: 4,
+	triage: 0,
+	started: 1,
+	unstarted: 2,
+	backlog: 3,
+	completed: 4,
+	cancelled: 5,
 };
 
 interface TicketsListPaneProps {

@@ -1868,6 +1868,9 @@ msgstr "Uitnodiging accepteren"
 msgid "Accept terms"
 msgstr "Voorwaarden accepteren"
 
+msgid "Accepted"
+msgstr "Geaccepteerd"
+
 msgid "Access denied"
 msgstr "Toegang geweigerd"
 
@@ -3411,6 +3414,9 @@ msgstr "Terug naar Linear"
 
 msgid "Back to pages"
 msgstr "Terug naar pagina's"
+
+msgid "Back to pending"
+msgstr "Terug naar in afwachting"
 
 msgid "Back to the leaderboard"
 msgstr "Terug naar de ranglijst"
@@ -6739,6 +6745,12 @@ msgstr "Mislukte runs debuggen en functies opnieuw uitvoeren"
 msgid "Debug with production stack traces"
 msgstr "Debug met stack traces uit productie"
 
+msgid "Decline"
+msgstr "Afwijzen"
+
+msgid "Declined in intake"
+msgstr "Afgewezen in intake"
+
 msgid "default"
 msgstr "standaard"
 
@@ -7576,6 +7588,12 @@ msgstr "Einddatum"
 
 msgid "Due today"
 msgstr "Vandaag te betalen"
+
+msgid "Duplicate"
+msgstr "Duplicaat"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Duplicaat van, bijv. BACKEND-12"
 
 msgid "Duration"
 msgstr "Duur"
@@ -9025,6 +9043,9 @@ msgstr "30 minuten"
 msgid "For a project, open the importer to link it."
 msgstr "Open voor een project de importer om het te koppelen."
 
+msgid "For a week"
+msgstr "Een week"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Voor bugmeldingen en featureverzoeken is een GitHub-issue op <0>{githubHandle}</0> de snelste route. Onze community zit op <1>Discord</1> en we plaatsen updates op <2>X ({xHandle})</2> en <3>LinkedIn</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "in {0}"
 
 msgid "in a terminal on this host."
 msgstr "uit in een terminal op deze host."
+
+msgid "In intake, waiting for triage"
+msgstr "In intake, wacht op triage"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "In een paar maanden tijd draaien <0>tienduizenden engineers</0> Paradev als hun belangrijkste IDE, bij bedrijven als Wix, DoorDash en Netflix."
@@ -11593,6 +11617,9 @@ msgstr "handmatig inloggen"
 msgid "Manual sign-in"
 msgstr "Handmatig inloggen"
 
+msgid "Mark"
+msgstr "Markeren"
+
 msgid "Mark all read"
 msgstr "Alles als gelezen markeren"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown gekopieerd"
 
 msgid "Markdown style"
 msgstr "Markdown-stijl"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Gemarkeerd als duplicaat in intake"
 
 msgid "Marked as viewed"
 msgstr "Gemarkeerd als bekeken"
@@ -18390,6 +18420,13 @@ msgstr "Maakt een snapshot van deze workspace zoals die nu is, met alles wat eri
 
 msgid "Snooze"
 msgstr "Snoozen"
+
+msgid "Snoozed"
+msgstr "Gesnoozed"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Gesnoozed tot {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "zodat een rand op twee zijden van het geroteerde vierkant altijd naar buiten wijst."

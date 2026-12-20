@@ -52,15 +52,19 @@ export async function loadPlaneConfig(
 	}
 }
 
-/** GET under `/api/v1/workspaces/<slug>/`. This client never writes to the tracker. */
+function planeUrl(config: PlaneConfig, path: string): URL {
+	return new URL(
+		`${config.baseUrl}/api/v1/workspaces/${encodeURIComponent(config.workspaceSlug)}/${path}/`,
+	);
+}
+
+/** GET under `/api/v1/workspaces/<slug>/`. */
 export async function planeGet<T>(
 	config: PlaneConfig,
 	path: string,
 	params: Record<string, string> = {},
 ): Promise<T> {
-	const url = new URL(
-		`${config.baseUrl}/api/v1/workspaces/${encodeURIComponent(config.workspaceSlug)}/${path}/`,
-	);
+	const url = planeUrl(config, path);
 	for (const [key, value] of Object.entries(params)) {
 		url.searchParams.set(key, value);
 	}
@@ -71,6 +75,22 @@ export async function planeGet<T>(
 	});
 	if (!response.ok) throw new PlaneApiError(response.status, path);
 	return (await response.json()) as T;
+}
+
+/** The only write this client makes: intake triage decisions. */
+export async function planePatch(
+	config: PlaneConfig,
+	path: string,
+	body: Record<string, unknown>,
+): Promise<void> {
+	const response = await fetch(planeUrl(config, path), {
+		method: "PATCH",
+		headers: { "X-Api-Key": config.apiKey, "Content-Type": "application/json" },
+		body: JSON.stringify(body),
+		redirect: "error",
+		signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+	});
+	if (!response.ok) throw new PlaneApiError(response.status, path);
 }
 
 const MAX_PAGES = 5;

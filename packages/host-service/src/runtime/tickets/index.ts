@@ -1,5 +1,6 @@
-export { TicketRuntimeManager } from "./tickets";
+export { TicketRuntimeManager, type TriageDecision } from "./tickets";
 export type {
+	IntakeStatus,
 	TicketDetail,
 	TicketPerson,
 	TicketPriority,

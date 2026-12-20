@@ -1862,6 +1862,9 @@ msgstr "Прийняти запрошення"
 msgid "Accept terms"
 msgstr "Прийняти умови"
 
+msgid "Accepted"
+msgstr "Прийнято"
+
 msgid "Access denied"
 msgstr "Доступ заборонено"
 
@@ -3405,6 +3408,9 @@ msgstr "Назад до Linear"
 
 msgid "Back to pages"
 msgstr "Назад до сторінок"
+
+msgid "Back to pending"
+msgstr "Повернути в очікування"
 
 msgid "Back to the leaderboard"
 msgstr "Назад до таблиці лідерів"
@@ -6733,6 +6739,12 @@ msgstr "Налагодження невдалих запусків і повто
 msgid "Debug with production stack traces"
 msgstr "Налагодження за стек-трейсами з продакшену"
 
+msgid "Decline"
+msgstr "Відхилити"
+
+msgid "Declined in intake"
+msgstr "Відхилено у вхідних"
+
 msgid "default"
 msgstr "за замовчуванням"
 
@@ -7570,6 +7582,12 @@ msgstr "Термін"
 
 msgid "Due today"
 msgstr "Сьогодні до сплати"
+
+msgid "Duplicate"
+msgstr "Дублікат"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Дублікат задачі, напр. BACKEND-12"
 
 msgid "Duration"
 msgstr "Тривалість"
@@ -9019,6 +9037,9 @@ msgstr "На 30 хвилин"
 msgid "For a project, open the importer to link it."
 msgstr "Щоб пов'язати проєкт, відкрийте засіб імпорту."
 
+msgid "For a week"
+msgstr "На тиждень"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Щоб повідомити про помилку чи запропонувати функцію, найшвидше створити issue на <0>{githubHandle}</0>. Наша спільнота живе в <1>Discord</1>, а новини ми публікуємо в <2>X ({xHandle})</2> і <3>LinkedIn</3>."
 
@@ -10108,6 +10129,9 @@ msgstr "у {0}"
 
 msgid "in a terminal on this host."
 msgstr "у терміналі на цьому хості."
+
+msgid "In intake, waiting for triage"
+msgstr "У вхідних, чекає на сортування"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Лише за кілька місяців <0>десятки тисяч інженерів</0> у таких компаніях, як Wix, DoorDash і Netflix, почали використовувати Paradev як основну IDE."
@@ -11587,6 +11611,9 @@ msgstr "ручний вхід"
 msgid "Manual sign-in"
 msgstr "Ручний вхід"
 
+msgid "Mark"
+msgstr "Позначити"
+
 msgid "Mark all read"
 msgstr "Позначити всі як прочитані"
 
@@ -11625,6 +11652,9 @@ msgstr "Markdown скопійовано"
 
 msgid "Markdown style"
 msgstr "Стиль Markdown"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Позначено як дублікат у вхідних"
 
 msgid "Marked as viewed"
 msgstr "Позначено як переглянуте"
@@ -18384,6 +18414,13 @@ msgstr "Створює знімок цього робочого простору
 
 msgid "Snooze"
 msgstr "Відкласти"
+
+msgid "Snoozed"
+msgstr "Відкладено"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Відкладено до {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "тому рамка на двох сторонах повернутого квадрата завжди спрямована назовні."

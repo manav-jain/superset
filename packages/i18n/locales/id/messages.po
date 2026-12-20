@@ -1868,6 +1868,9 @@ msgstr "Terima undangan"
 msgid "Accept terms"
 msgstr "Terima ketentuan"
 
+msgid "Accepted"
+msgstr "Diterima"
+
 msgid "Access denied"
 msgstr "Akses ditolak"
 
@@ -3411,6 +3414,9 @@ msgstr "Kembali ke Linear"
 
 msgid "Back to pages"
 msgstr "Kembali ke halaman"
+
+msgid "Back to pending"
+msgstr "Kembalikan ke tertunda"
 
 msgid "Back to the leaderboard"
 msgstr "Kembali ke papan peringkat"
@@ -6739,6 +6745,12 @@ msgstr "Debug run yang gagal dan jalankan ulang fungsi"
 msgid "Debug with production stack traces"
 msgstr "Debug dengan stack trace produksi"
 
+msgid "Decline"
+msgstr "Tolak"
+
+msgid "Declined in intake"
+msgstr "Ditolak di intake"
+
 msgid "default"
 msgstr "bawaan"
 
@@ -7576,6 +7588,12 @@ msgstr "Tenggat"
 
 msgid "Due today"
 msgstr "Jatuh tempo hari ini"
+
+msgid "Duplicate"
+msgstr "Duplikat"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Duplikat dari, mis. BACKEND-12"
 
 msgid "Duration"
 msgstr "Durasi"
@@ -9025,6 +9043,9 @@ msgstr "Selama 30 menit"
 msgid "For a project, open the importer to link it."
 msgstr "Untuk proyek, buka importer untuk menautkannya."
 
+msgid "For a week"
+msgstr "Selama seminggu"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Untuk laporan bug dan permintaan fitur, jalur tercepat adalah issue GitHub di <0>{githubHandle}</0>. Komunitas kami ada di <1>Discord</1>, dan kami memposting pembaruan di <2>X ({xHandle})</2> dan <3>LinkedIn</3>."
 
@@ -10114,6 +10135,9 @@ msgstr "di {0}"
 
 msgid "in a terminal on this host."
 msgstr "di terminal pada host ini."
+
+msgid "In intake, waiting for triage"
+msgstr "Di intake, menunggu triase"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Hanya dalam beberapa bulan, <0>puluhan ribu engineer</0> memakai Paradev sebagai IDE utama mereka, di perusahaan seperti Wix, DoorDash, dan Netflix."
@@ -11593,6 +11617,9 @@ msgstr "login manual"
 msgid "Manual sign-in"
 msgstr "Login manual"
 
+msgid "Mark"
+msgstr "Tandai"
+
 msgid "Mark all read"
 msgstr "Tandai semua dibaca"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown disalin"
 
 msgid "Markdown style"
 msgstr "Gaya markdown"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Ditandai sebagai duplikat di intake"
 
 msgid "Marked as viewed"
 msgstr "Ditandai sudah dilihat"
@@ -18390,6 +18420,13 @@ msgstr "Membuat snapshot workspace ini seperti sekarang, beserta semua yang terp
 
 msgid "Snooze"
 msgstr "Tunda"
+
+msgid "Snoozed"
+msgstr "Ditunda"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "Ditunda hingga {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "jadi garis pada dua sisi persegi yang diputar selalu menghadap ke luar."

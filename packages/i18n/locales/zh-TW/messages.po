@@ -1868,6 +1868,9 @@ msgstr "接受邀請"
 msgid "Accept terms"
 msgstr "接受條款"
 
+msgid "Accepted"
+msgstr "已接受"
+
 msgid "Access denied"
 msgstr "存取遭拒"
 
@@ -3411,6 +3414,9 @@ msgstr "返回Linear"
 
 msgid "Back to pages"
 msgstr "返回頁面"
+
+msgid "Back to pending"
+msgstr "退回待處理"
 
 msgid "Back to the leaderboard"
 msgstr "返回排行榜"
@@ -6739,6 +6745,12 @@ msgstr "除錯失敗的執行並重新執行函式"
 msgid "Debug with production stack traces"
 msgstr "用正式環境堆疊追蹤除錯"
 
+msgid "Decline"
+msgstr "拒絕"
+
+msgid "Declined in intake"
+msgstr "已在收件匣中拒絕"
+
 msgid "default"
 msgstr "預設"
 
@@ -7576,6 +7588,12 @@ msgstr "截止日期"
 
 msgid "Due today"
 msgstr "今日應付"
+
+msgid "Duplicate"
+msgstr "重複"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "重複於，例如 BACKEND-12"
 
 msgid "Duration"
 msgstr "耗時"
@@ -9025,6 +9043,9 @@ msgstr "30 分鐘"
 msgid "For a project, open the importer to link it."
 msgstr "對於專案，請開啟匯入工具進行連結。"
 
+msgid "For a week"
+msgstr "一週"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "報告bug和提需求，最快的方式是在<0>{githubHandle}</0>提一個GitHub議題。我們的社群在<1>Discord</1>，更新會發布在<2>X（{xHandle}）</2>和<3>LinkedIn</3>。"
 
@@ -10114,6 +10135,9 @@ msgstr "於 {0}"
 
 msgid "in a terminal on this host."
 msgstr "（在此主機的終端中）。"
+
+msgid "In intake, waiting for triage"
+msgstr "在收件匣中，等待分類"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "短短幾個月，<0>數萬名工程師</0>把Paradev當作主力IDE，他們來自Wix、DoorDash、Netflix這樣的公司。"
@@ -11593,6 +11617,9 @@ msgstr "手動登入"
 msgid "Manual sign-in"
 msgstr "手動登入"
 
+msgid "Mark"
+msgstr "標記"
+
 msgid "Mark all read"
 msgstr "全部標示為已讀"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown已複製"
 
 msgid "Markdown style"
 msgstr "Markdown樣式"
+
+msgid "Marked as a duplicate in intake"
+msgstr "已在收件匣中標記為重複"
 
 msgid "Marked as viewed"
 msgstr "已標記為已檢視"
@@ -18390,6 +18420,13 @@ msgstr "為此工作區的目前狀態（包括其中安裝的所有內容）建
 
 msgid "Snooze"
 msgstr "稍後提醒"
+
+msgid "Snoozed"
+msgstr "已暫緩"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "暫緩至 {0}"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "因此旋轉後方塊兩條邊上的邊框始終朝外。"

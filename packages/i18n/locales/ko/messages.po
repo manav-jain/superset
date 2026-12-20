@@ -1868,6 +1868,9 @@ msgstr "초대 수락"
 msgid "Accept terms"
 msgstr "약관 동의"
 
+msgid "Accepted"
+msgstr "수락됨"
+
 msgid "Access denied"
 msgstr "접근이 거부되었습니다"
 
@@ -3411,6 +3414,9 @@ msgstr "Linear로 돌아가기"
 
 msgid "Back to pages"
 msgstr "페이지로 돌아가기"
+
+msgid "Back to pending"
+msgstr "대기 중으로 되돌리기"
 
 msgid "Back to the leaderboard"
 msgstr "리더보드로 돌아가기"
@@ -6739,6 +6745,12 @@ msgstr "실패한 실행 디버그 및 함수 재실행"
 msgid "Debug with production stack traces"
 msgstr "프로덕션 스택 트레이스로 디버깅"
 
+msgid "Decline"
+msgstr "거절"
+
+msgid "Declined in intake"
+msgstr "인테이크에서 거절됨"
+
 msgid "default"
 msgstr "기본"
 
@@ -7576,6 +7588,12 @@ msgstr "마감일"
 
 msgid "Due today"
 msgstr "오늘 결제 금액"
+
+msgid "Duplicate"
+msgstr "중복"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "중복 대상 (예: BACKEND-12)"
 
 msgid "Duration"
 msgstr "소요 시간"
@@ -9025,6 +9043,9 @@ msgstr "30분 동안"
 msgid "For a project, open the importer to link it."
 msgstr "프로젝트는 가져오기 도구를 열어 연결하세요."
 
+msgid "For a week"
+msgstr "일주일 동안"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "버그 신고와 기능 요청은 <0>{githubHandle}</0>에 GitHub 이슈를 남기는 것이 가장 빠릅니다. 커뮤니티는 <1>Discord</1>에 있고, 소식은 <2>X ({xHandle})</2>와 <3>LinkedIn</3>에 올립니다."
 
@@ -10114,6 +10135,9 @@ msgstr "{0}에서"
 
 msgid "in a terminal on this host."
 msgstr "(이 호스트의 터미널에서)"
+
+msgid "In intake, waiting for triage"
+msgstr "인테이크에서 분류 대기 중"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "몇 달 만에 <0>수만 명의 엔지니어</0>가 Wix, DoorDash, Netflix 같은 회사에서 Paradev를 주력 IDE로 사용하고 있습니다."
@@ -11593,6 +11617,9 @@ msgstr "수동 로그인"
 msgid "Manual sign-in"
 msgstr "수동 로그인"
 
+msgid "Mark"
+msgstr "표시"
+
 msgid "Mark all read"
 msgstr "모두 읽음으로 표시"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown 복사됨"
 
 msgid "Markdown style"
 msgstr "마크다운 스타일"
+
+msgid "Marked as a duplicate in intake"
+msgstr "인테이크에서 중복으로 표시됨"
 
 msgid "Marked as viewed"
 msgstr "확인함으로 표시됨"
@@ -18390,6 +18420,13 @@ msgstr "이 워크스페이스를 설치된 모든 것과 함께 현재 상태�
 
 msgid "Snooze"
 msgstr "다시 알림"
+
+msgid "Snoozed"
+msgstr "다시 알림 예약됨"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "{0}까지 다시 알림 예약"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "회전된 정사각형의 두 변에 있는 테두리가 항상 바깥을 향합니다."

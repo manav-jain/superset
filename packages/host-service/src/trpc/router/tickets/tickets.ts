@@ -15,7 +15,7 @@ async function asBadRequest<T>(run: () => Promise<T>): Promise<T> {
 	}
 }
 
-/** Tracker (Plane) tickets linked to workspaces. Nothing here changes the tracker. */
+/** Tracker (Plane) tickets linked to workspaces. Only `triage` changes the tracker. */
 export const ticketsRouter = router({
 	listByWorkspaces: protectedProcedure
 		.input(z.object({ workspaceIds: z.array(z.string()) }))
@@ -39,6 +39,28 @@ export const ticketsRouter = router({
 		.mutation(({ ctx, input }) => {
 			ctx.runtime.tickets.unlinkTicket(input.workspaceId, input.identifier);
 		}),
+	triage: protectedProcedure
+		.input(
+			z.object({
+				identifier: identifierSchema,
+				decision: z.discriminatedUnion("status", [
+					z.object({ status: z.enum(["accepted", "declined", "pending"]) }),
+					z.object({
+						status: z.literal("snoozed"),
+						snoozedTill: z.iso.datetime(),
+					}),
+					z.object({
+						status: z.literal("duplicate"),
+						duplicateOf: identifierSchema,
+					}),
+				]),
+			}),
+		)
+		.mutation(({ ctx, input }) =>
+			asBadRequest(() =>
+				ctx.runtime.tickets.triageTicket(input.identifier, input.decision),
+			),
+		),
 	refresh: protectedProcedure
 		.input(z.object({ identifiers: z.array(identifierSchema) }))
 		.mutation(({ ctx, input }) =>

@@ -1868,6 +1868,9 @@ msgstr "Daveti kabul et"
 msgid "Accept terms"
 msgstr "Koşulları kabul et"
 
+msgid "Accepted"
+msgstr "Kabul edildi"
+
 msgid "Access denied"
 msgstr "Erişim reddedildi"
 
@@ -3411,6 +3414,9 @@ msgstr "Linear'a dön"
 
 msgid "Back to pages"
 msgstr "Sayfalara dön"
+
+msgid "Back to pending"
+msgstr "Beklemeye geri al"
 
 msgid "Back to the leaderboard"
 msgstr "Lider tablosuna dön"
@@ -6739,6 +6745,12 @@ msgstr "Başarısız çalıştırmalarda hata ayıklayın ve fonksiyonları yeni
 msgid "Debug with production stack traces"
 msgstr "Üretim yığın izleriyle hata ayıklayın"
 
+msgid "Decline"
+msgstr "Reddet"
+
+msgid "Declined in intake"
+msgstr "Gelen kutusunda reddedildi"
+
 msgid "default"
 msgstr "varsayılan"
 
@@ -7576,6 +7588,12 @@ msgstr "Bitiş tarihi"
 
 msgid "Due today"
 msgstr "Bugün ödenecek"
+
+msgid "Duplicate"
+msgstr "Yinelenen"
+
+msgid "Duplicate of, e.g. BACKEND-12"
+msgstr "Şunun kopyası, ör. BACKEND-12"
 
 msgid "Duration"
 msgstr "Süre"
@@ -9025,6 +9043,9 @@ msgstr "30 dakikalığına"
 msgid "For a project, open the importer to link it."
 msgstr "Bir proje için bağlamak üzere içe aktarıcıyı açın."
 
+msgid "For a week"
+msgstr "Bir hafta"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Hata bildirimleri ve özellik istekleri için en hızlı yol <0>{githubHandle}</0> adresinde bir GitHub issue açmaktır. Topluluğumuz <1>Discord</1> üzerinde; güncellemeleri <2>X ({xHandle})</2> ve <3>LinkedIn</3> üzerinden paylaşıyoruz."
 
@@ -10114,6 +10135,9 @@ msgstr "{0} içinde"
 
 msgid "in a terminal on this host."
 msgstr "komutunu çalıştırın."
+
+msgid "In intake, waiting for triage"
+msgstr "Gelen kutusunda, ön değerlendirme bekliyor"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Yalnızca birkaç ayda <0>on binlerce mühendis</0> Paradev'i birincil IDE'si olarak kullanmaya başladı; Wix, DoorDash ve Netflix gibi şirketlerde."
@@ -11593,6 +11617,9 @@ msgstr "manuel oturum açma"
 msgid "Manual sign-in"
 msgstr "Manuel oturum açma"
 
+msgid "Mark"
+msgstr "İşaretle"
+
 msgid "Mark all read"
 msgstr "Tümünü okundu işaretle"
 
@@ -11631,6 +11658,9 @@ msgstr "Markdown kopyalandı"
 
 msgid "Markdown style"
 msgstr "Markdown stili"
+
+msgid "Marked as a duplicate in intake"
+msgstr "Gelen kutusunda yinelenen olarak işaretlendi"
 
 msgid "Marked as viewed"
 msgstr "Görüldü olarak işaretlendi"
@@ -18390,6 +18420,13 @@ msgstr "Bu çalışma alanının, içine kurulan her şeyle birlikte şu anki ha
 
 msgid "Snooze"
 msgstr "Ertele"
+
+msgid "Snoozed"
+msgstr "Ertelendi"
+
+#. placeholder {0}: formatDateTime(new Date(intake.snoozedTill))
+msgid "Snoozed until {0}"
+msgstr "{0} tarihine kadar ertelendi"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "böylece döndürülmüş karenin iki kenarındaki çerçeve her zaman dışa bakar."

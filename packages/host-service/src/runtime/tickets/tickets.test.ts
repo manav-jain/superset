@@ -33,9 +33,22 @@ function setup({ branch = "main" }: { branch?: string } = {}) {
 		target_date: null,
 		completed_at: null,
 	});
+	const intake = {
+		issue: "item-150",
+		status: -2,
+		snoozed_till: null,
+		issue_detail: {
+			...item(150),
+			project: PROJECT.id,
+			assignees: ["u1"],
+			labels: ["l1"],
+			state: { name: "Triage", group: "triage", color: null },
+		},
+	};
+	const patches: unknown[] = [];
 	const server = Bun.serve({
 		port: 0,
-		fetch(request) {
+		async fetch(request) {
 			const path = new URL(request.url).pathname.replace(
 				"/api/v1/workspaces/acme/",
 				"",
@@ -59,6 +72,16 @@ function setup({ branch = "main" }: { branch?: string } = {}) {
 					],
 				});
 			if (path.endsWith("/links/")) return Response.json({ results: [] });
+			if (path === "projects/p1/intake-issues/")
+				return Response.json({ results: [intake] });
+			if (path === "projects/p1/intake-issues/item-150/") {
+				if (request.method === "PATCH") {
+					const body = await request.json();
+					patches.push(body);
+					intake.status = body.status;
+				}
+				return Response.json(intake);
+			}
 			return new Response("{}", { status: 404 });
 		},
 	});
@@ -87,7 +110,7 @@ function setup({ branch = "main" }: { branch?: string } = {}) {
 		await manager.background;
 		return list();
 	};
-	return { manager, list, synced, requests };
+	return { manager, list, synced, requests, patches };
 }
 
 describe("TicketRuntimeManager", () => {
@@ -111,6 +134,21 @@ describe("TicketRuntimeManager", () => {
 		expect(
 			requests.filter((request) => request.includes("BACKEND-404")),
 		).toHaveLength(1);
+	});
+
+	it("finds a ticket still in intake, and triages it", async () => {
+		const { manager, patches } = setup();
+		expect(await manager.getTicket("BACKEND-150")).toMatchObject({
+			identifier: "BACKEND-150",
+			state: { group: "triage" },
+			assignees: [{ name: "Ada" }],
+			intake: { status: "pending" },
+		});
+		await manager.triageTicket("BACKEND-150", { status: "accepted" });
+		expect(patches).toEqual([{ status: 1 }]);
+		expect(await manager.getTicket("BACKEND-150")).toMatchObject({
+			intake: { status: "accepted" },
+		});
 	});
 
 	it("shows a ticket when part of it cannot be loaded, and only ever reads", async () => {
