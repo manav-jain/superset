@@ -75,7 +75,7 @@ test.skipIf(process.platform === "win32")(
 );
 
 test.skipIf(process.platform === "win32")(
-	"agent titles become kebab-case slugs",
+	"agent titles become kebab-case slugs without the ticket id",
 	async () => {
 		const root = mkdtempSync(join(tmpdir(), "naming-slug-"));
 		const shell = join(root, "shell");
@@ -90,7 +90,7 @@ test.skipIf(process.platform === "win32")(
 		try {
 			writeFileSync(
 				shell,
-				`#!/bin/sh\nprintf '%s' '{"title": "Ultrahuman: BACKEND-1191 fix", "branchName": "backend-1191"}'\n`,
+				`#!/bin/sh\nprintf '%s' '{"title": "Ultrahuman: BACKEND-1191 fix", "branchName": "backend-1191-fix"}'\n`,
 				{ mode: 0o700 },
 			);
 			process.env.SHELL = shell;
@@ -98,7 +98,8 @@ test.skipIf(process.platform === "win32")(
 				db,
 				agent: "claude",
 			});
-			expect(names?.title).toBe("ultrahuman-backend-1191-fix");
+			expect(names?.title).toBe("ultrahuman-fix");
+			expect(names?.branchName).toBe("backend-1191-fix");
 		} finally {
 			if (previousShell === undefined) delete process.env.SHELL;
 			else process.env.SHELL = previousShell;
