@@ -74,6 +74,16 @@ export function trimTitle(raw: string): string {
 		.slice(0, WORKSPACE_TITLE_MAX);
 }
 
+/** Drops the ticket id the branch starts with. Two digits minimum, so "gpt-5" stays. */
+function stripTicketId(title: string, branchName: string): string {
+	const ticketId = branchName.match(/^[a-z][a-z0-9]*-\d{2,}(?=-|$)/)?.[0];
+	if (!ticketId) return title;
+	const stripped = `-${title}-`
+		.replace(`-${ticketId}-`, "-")
+		.replace(/^-+|-+$/g, "");
+	return stripped || title;
+}
+
 // The agent CLI returns free-form JSON, so the shape is validated and then
 // coerced locally. Empty fields still fall through to the caller, which
 // skips the respective rename step.
@@ -89,7 +99,10 @@ function buildWorkspaceNamesSchema(namingInstructions?: string | null) {
 			({ title, branchName, vague }): GeneratedWorkspaceNames => ({
 				title: custom
 					? trimTitle(title)
-					: sanitizeBranchCandidate(title, TITLE_SLUG_MAX) || trimTitle(title),
+					: stripTicketId(
+							sanitizeBranchCandidate(title, TITLE_SLUG_MAX),
+							sanitizeBranchCandidate(branchName),
+						) || trimTitle(title),
 				branchName: custom
 					? sanitizeCustomBranchCandidate(branchName)
 					: sanitizeBranchCandidate(branchName),
@@ -143,12 +156,12 @@ function buildInstructions(namingInstructions?: string | null): string {
 		"Return a structured object with two fields:",
 		custom
 			? `- title: a short human-readable label (<= ${WORKSPACE_TITLE_MAX} chars). Full words only; never cut mid-word. No trailing punctuation. Written in the language of the user's prompt: a Japanese prompt gets a Japanese title, an English prompt an English one.`
-			: `- title: a lowercase kebab-case slug (<= 30 chars, 2-4 words), only a-z 0-9 and dashes, in English. Lead with the project or area, and keep a ticket id whole. Examples: "plane-tracker-improvements", "ultrahuman-backend-1191".`,
+			: `- title: a lowercase kebab-case slug (<= 30 chars, 2-4 words), only a-z 0-9 and dashes, in English. Lead with the project or area. Never include a ticket id (like BACKEND-1191); the UI shows it separately. Examples: "plane-tracker-improvements", "ultrahuman-login-fix".`,
 		custom
 			? `- branchName: a kebab-case git branch name (<= ${CUSTOM_BRANCH_NAME_MAX} chars). Only a-z 0-9 and dashes, plus "/" when the naming instructions ask for a prefix. Always in English, regardless of the prompt language.`
-			: `- branchName: a kebab-case git branch name (<= ${BRANCH_NAME_MAX} chars, 2-4 words). Only a-z 0-9 and dashes. No prefixes. Always in English, regardless of the prompt language.`,
+			: `- branchName: a kebab-case git branch name (<= ${BRANCH_NAME_MAX} chars, 2-4 words). Only a-z 0-9 and dashes. No prefixes. When the prompt names a ticket id, start with it, e.g. "backend-1191-login-fix". Always in English, regardless of the prompt language.`,
 		"Both fields must describe the same underlying task; the branch is just a compact slug of the title.",
-		'- vague: true only when the prompt alone does not say what the work is about (a greeting, a bare "help", a question with no subject), so the names are a guess.',
+		'- vague: true only when the prompt alone does not say what the work is about (a greeting, a bare "help", a question with no subject, only a ticket id), so the names are a guess.',
 	];
 	if (custom) {
 		lines.push(

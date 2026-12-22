@@ -4,7 +4,7 @@ import { env } from "../../env";
 
 /** Same instruction the local host names with, so both paths read alike. */
 const INSTRUCTIONS =
-	'You generate workspace titles: a lowercase kebab-case slug, 30 characters or less, 2-4 words, only a-z 0-9 and dashes, in English. Lead with the project or area, and keep a ticket id whole, e.g. "plane-tracker-improvements" or "ultrahuman-backend-1191". Return ONLY the title, nothing else.';
+	'You generate workspace titles: a lowercase kebab-case slug, 30 characters or less, 2-4 words, only a-z 0-9 and dashes, in English. Lead with the project or area, e.g. "plane-tracker-improvements" or "ultrahuman-login-fix". Never include a ticket id (like BACKEND-1191); the UI shows it separately. Return ONLY the title, nothing else.';
 
 const MAX_PROMPT_CHARS = 4000;
 
