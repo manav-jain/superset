@@ -26,8 +26,9 @@ export function ExposeViaRelaySection() {
 				</Label>
 				<p className="text-xs text-muted-foreground">
 					<Trans>
-						When off, nothing else can reach the files and tools on this device.
-						You can still connect out to remote sandboxes from here.{" "}
+						When off, nothing can reach the files and tools on this device
+						through the relay. You can still connect out to remote sandboxes
+						from here.{" "}
 						<a
 							href={`${COMPANY.DOCS_URL}/remote-access`}
 							target="_blank"

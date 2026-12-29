@@ -2600,6 +2600,9 @@ msgstr "Cho phép"
 msgid "Allow access through the relay"
 msgstr "Cho phép truy cập qua relay"
 
+msgid "Allow direct access over Tailscale"
+msgstr "Cho phép truy cập trực tiếp qua Tailscale"
+
 msgid "Allow for session"
 msgstr "Cho phép trong phiên này"
 
@@ -5756,6 +5759,9 @@ msgstr "Không thể rời hàng đợi"
 
 msgid "Could not list directory"
 msgstr "Không thể liệt kê thư mục"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Không thể lắng nghe trên địa chỉ Tailscale. Có thể một bản khác của ứng dụng đang dùng địa chỉ này."
 
 msgid "Could not load"
 msgstr "Không thể tải"
@@ -15616,6 +15622,9 @@ msgstr "Giới hạn sử dụng"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Truy cập chiếc Mac này từ bất cứ đâu qua relay của Paradev, hoặc khởi tạo workspace trên cloud. Kết nối từ mọi thiết bị."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Có thể truy cập tại <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Đã đạt"
 
@@ -19291,6 +19300,9 @@ msgstr "bảng với"
 msgid "Tabs"
 msgstr "Tabs"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale chưa được kết nối trên thiết bị này."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tham chiếu theme Tailwind v4"
 
@@ -21982,8 +21994,8 @@ msgstr "Khi số GB-giờ đã mua xuống dưới"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "Khi còn ít hơn {topupThreshold} GB-giờ, nạp thêm {topupPrice} ({topupGbHours} GB-giờ)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Khi tắt, không gì khác có thể truy cập tệp và công cụ trên thiết bị này. Bạn vẫn có thể kết nối tới sandbox từ xa từ đây. <0>Tìm hiểu thêm<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Khi tắt, không gì có thể truy cập tệp và công cụ trên thiết bị này qua relay. Bạn vẫn có thể kết nối tới sandbox từ xa từ đây. <0>Tìm hiểu thêm<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Nơi mở khi nhấp vào huy hiệu cổng phát hiện được ở thanh bên."
@@ -22611,6 +22623,9 @@ msgstr "Tổ chức của bạn cài plugin này cho bạn. Bạn có thể tắ
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Tổ chức của bạn đã đạt giới hạn sử dụng cloud. Workspace này sẽ dừng sau vài phút nếu giới hạn không được tăng."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Các thiết bị khác của bạn kết nối thẳng tới thiết bị này, không qua relay. Cả hai phải dùng cùng tài khoản Tailscale và cùng tổ chức Paradev."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Tài khoản của riêng bạn. Các tích hợp của tổ chức giúp Paradev truy cập công cụ của tổ chức; kết nối tài khoản của bạn giúp công việc Paradev làm cho bạn hiển thị dưới tên bạn."

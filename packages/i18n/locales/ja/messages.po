@@ -2600,6 +2600,9 @@ msgstr "許可"
 msgid "Allow access through the relay"
 msgstr "リレー経由のアクセスを許可"
 
+msgid "Allow direct access over Tailscale"
+msgstr "Tailscale 経由の直接アクセスを許可"
+
 msgid "Allow for session"
 msgstr "セッション中は許可"
 
@@ -5756,6 +5759,9 @@ msgstr "キューから抜けられませんでした"
 
 msgid "Could not list directory"
 msgstr "ディレクトリを一覧表示できませんでした"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Tailscale のアドレスで待ち受けできませんでした。アプリの別のコピーが使用している可能性があります。"
 
 msgid "Could not load"
 msgstr "読み込めませんでした"
@@ -15616,6 +15622,9 @@ msgstr "使用量の上限"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Paradevリレー経由でどこからでもこのMacに接続でき、クラウドワークスペースも起動できます。どのクライアントからでも接続できます。"
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "<0>{address}</0> で接続可能"
+
 msgid "Reached"
 msgstr "到達"
 
@@ -19291,6 +19300,9 @@ msgstr "次の列の表:"
 msgid "Tabs"
 msgstr "Tabs"
 
+msgid "Tailscale is not connected on this device."
+msgstr "このデバイスで Tailscale が接続されていません。"
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tailwind v4のテーマリファレンス"
 
@@ -21982,8 +21994,8 @@ msgstr "購入した GB 時間がこれを下回ったとき"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "残りが {topupThreshold} GB 時間を下回ると、{topupPrice} をチャージします ({topupGbHours} GB 時間)。"
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "オフにすると、このデバイスのファイルやツールに外部からアクセスできなくなります。ここからリモートサンドボックスへの接続は引き続き可能です。<0>詳細<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "オフにすると、リレー経由でこのデバイスのファイルやツールにアクセスできなくなります。ここからリモートサンドボックスへの接続は引き続き可能です。<0>詳細<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "サイドバーの検出ポートバッジをクリックしたときの開き方。"
@@ -22611,6 +22623,9 @@ msgstr "このプラグインは組織によってインストールされてい
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "組織がクラウドの利用上限に達しました。上限を引き上げない限り、このワークスペースは数分後に停止します。"
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "他のデバイスがリレーを使わず、このデバイスに直接接続します。両方で同じ Tailscale ログインと同じ Paradev の組織を使う必要があります。"
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "あなた自身のアカウントです。組織の連携は Paradev がそのツールにアクセスするためのもので、あなたのアカウントを接続すると、Paradev があなたのために行った作業があなたの名前で表示されます。"

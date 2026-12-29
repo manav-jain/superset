@@ -47,6 +47,7 @@ function ensureValidShape(data: Partial<AppState>): AppState {
 			},
 		},
 		lastRunVersion: data.lastRunVersion,
+		tailnetAccessEnabled: data.tailnetAccessEnabled,
 	};
 }
 

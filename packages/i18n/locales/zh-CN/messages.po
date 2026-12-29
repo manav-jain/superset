@@ -2600,6 +2600,9 @@ msgstr "允许"
 msgid "Allow access through the relay"
 msgstr "允许通过中继访问"
 
+msgid "Allow direct access over Tailscale"
+msgstr "允许通过 Tailscale 直接访问"
+
 msgid "Allow for session"
 msgstr "本次会话内允许"
 
@@ -5756,6 +5759,9 @@ msgstr "无法移出队列"
 
 msgid "Could not list directory"
 msgstr "无法列出目录"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "无法在 Tailscale 地址上监听。应用的另一个副本可能正在使用它。"
 
 msgid "Could not load"
 msgstr "无法加载"
@@ -15616,6 +15622,9 @@ msgstr "用量限制"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "通过Paradev中继从任何地方连接这台Mac，或启动云工作区。可以从任何客户端连接。"
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "可通过 <0>{address}</0> 访问"
+
 msgid "Reached"
 msgstr "已达到"
 
@@ -19291,6 +19300,9 @@ msgstr "表格，包含"
 msgid "Tabs"
 msgstr "标签页"
 
+msgid "Tailscale is not connected on this device."
+msgstr "此设备上的 Tailscale 未连接。"
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tailwind v4主题参考"
 
@@ -21982,8 +21994,8 @@ msgstr "当购买的 GB 小时低于"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "剩余不足 {topupThreshold} GB 小时时，充值 {topupPrice}（{topupGbHours} GB 小时）。"
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "关闭后，其他设备无法访问本设备上的文件和工具。你仍可以从这里连接到远程沙箱。<0>了解更多<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "关闭后，其他设备无法通过中继访问本设备上的文件和工具。你仍可以从这里连接到远程沙箱。<0>了解更多<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "点击侧边栏中检测到的端口标记时打开的位置。"
@@ -22611,6 +22623,9 @@ msgstr "你的组织为你安装了此插件。你可以停用它，但不能移
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "你的组织已达到云端用量上限。除非提高上限，此工作区将在几分钟后停止。"
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "你的其他设备会直接连接到本设备，不经过中继。两台设备必须使用相同的 Tailscale 登录账号和相同的 Paradev 组织。"
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "你自己的账户。组织的集成让 Paradev 访问其工具；连接你自己的账户后，Paradev 为你完成的工作会以你的名义显示。"

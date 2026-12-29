@@ -67,6 +67,9 @@
 			"dependsOn": ["^build"],
 			"cache": false
 		},
+		"test:integration:tailnet": {
+			"dependsOn": ["^build"]
+		},
 		"build:types": {
 			// Emits declarations from source, so it needs the same upstream
 			// generated inputs a build does — the compiled Lingui catalogs in

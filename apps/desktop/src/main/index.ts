@@ -86,6 +86,7 @@ import { runQuitCleanup } from "./lib/quit-sequence";
 import { startResourceJournal } from "./lib/resource-metrics/resource-journal";
 import { initSentry } from "./lib/sentry";
 import { stopPtyDaemons } from "./lib/stop-pty-daemons";
+import { startTailnet, stopTailnet } from "./lib/tailnet";
 import { stopMigratedV1SessionsOnBoot } from "./lib/terminal";
 import { readMigratedV1WorkspaceIds } from "./lib/terminal/stop-v1-sessions/migrated-v1-workspaces";
 import {
@@ -374,6 +375,7 @@ app.on("before-quit", async (event) => {
 	// Local port-forward listeners hold no state worth draining; drop them so
 	// nothing keeps 127.0.0.1:<port> bound after the app is gone.
 	portForwardManager.stopAll();
+	stopTailnet();
 	// Snapshot all open windows (bounds + org) before they close, so relaunch
 	// restores them. markAppQuitting() stops per-window close handlers from
 	// shrinking the set as windows close one-by-one.
@@ -644,6 +646,7 @@ if (!gotTheLock) {
 			}
 		};
 		void reconcileHostServices();
+		startTailnet();
 		// A new token can belong to a different account. Stop immediately and wait
 		// for that account's session membership before starting anything.
 		authEvents.on("token-saved", () => {

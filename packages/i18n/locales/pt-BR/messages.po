@@ -2600,6 +2600,9 @@ msgstr "Permitir"
 msgid "Allow access through the relay"
 msgstr "Permita o acesso pelo relay"
 
+msgid "Allow direct access over Tailscale"
+msgstr "Permitir acesso direto pelo Tailscale"
+
 msgid "Allow for session"
 msgstr "Permitir nesta sessão"
 
@@ -5756,6 +5759,9 @@ msgstr "Não foi possível sair da fila"
 
 msgid "Could not list directory"
 msgstr "Não foi possível listar o diretório"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Não foi possível escutar no endereço do Tailscale. Outra cópia do app pode estar usando-o."
 
 msgid "Could not load"
 msgstr "Não foi possível carregar"
@@ -15616,6 +15622,9 @@ msgstr "Limites de uso"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Acesse este Mac de qualquer lugar pelo relay do Paradev ou crie áreas de trabalho na nuvem. Conecte-se de qualquer cliente."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Acessível em <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Alcançado"
 
@@ -19291,6 +19300,9 @@ msgstr "tabela com"
 msgid "Tabs"
 msgstr "Abas"
 
+msgid "Tailscale is not connected on this device."
+msgstr "O Tailscale não está conectado neste dispositivo."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Referência de tema do Tailwind v4"
 
@@ -21982,8 +21994,8 @@ msgstr "Quando as GB-horas compradas ficarem abaixo de"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "Quando restarem menos de {topupThreshold} GB-horas, adicionar {topupPrice} ({topupGbHours} GB-horas)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Quando desativado, nada mais consegue acessar os arquivos e ferramentas deste dispositivo. Você ainda pode se conectar a sandboxes remotos daqui. <0>Saiba mais<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Quando desativado, nada consegue acessar os arquivos e ferramentas deste dispositivo pelo relay. Você ainda pode se conectar a sandboxes remotos daqui. <0>Saiba mais<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Onde os selos de porta detectada na barra lateral abrem ao serem clicados."
@@ -22611,6 +22623,9 @@ msgstr "Sua organização instala este plugin para você. Você pode desativá-l
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Sua organização atingiu o limite de uso na nuvem. Esta área de trabalho será interrompida em alguns minutos, a menos que o limite seja aumentado."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Seus outros dispositivos se conectam diretamente a este, sem o relay. Ambos precisam usar o mesmo login do Tailscale e a mesma organização do Paradev."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Suas próprias contas. As integrações da sua organização permitem que o Paradev acesse as ferramentas dela; conectar as suas faz o trabalho que o Paradev faz por você aparecer em seu nome."

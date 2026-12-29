@@ -2600,6 +2600,9 @@ msgstr "Izinkan"
 msgid "Allow access through the relay"
 msgstr "Izinkan akses lewat relay"
 
+msgid "Allow direct access over Tailscale"
+msgstr "Izinkan akses langsung melalui Tailscale"
+
 msgid "Allow for session"
 msgstr "Izinkan untuk sesi ini"
 
@@ -5756,6 +5759,9 @@ msgstr "Tidak bisa keluar dari antrean"
 
 msgid "Could not list directory"
 msgstr "Tidak bisa menampilkan isi direktori"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Tidak dapat menerima koneksi di alamat Tailscale. Salinan lain dari aplikasi mungkin sedang memakainya."
 
 msgid "Could not load"
 msgstr "Tidak dapat memuat"
@@ -15616,6 +15622,9 @@ msgstr "Batas penggunaan"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Jangkau Mac ini dari mana saja lewat relay Paradev, atau jalankan workspace cloud. Hubungkan dari klien mana pun."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Dapat dijangkau di <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Tercapai"
 
@@ -19291,6 +19300,9 @@ msgstr "tabel dengan"
 msgid "Tabs"
 msgstr "Tab"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale tidak terhubung di perangkat ini."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Referensi tema Tailwind v4"
 
@@ -21982,8 +21994,8 @@ msgstr "Saat GB-jam yang dibeli turun di bawah"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "Saat sisa GB-jam kurang dari {topupThreshold}, tambah {topupPrice} ({topupGbHours} GB-jam)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Saat nonaktif, tidak ada yang bisa mengakses file dan alat di perangkat ini. Anda tetap bisa terhubung ke sandbox jarak jauh dari sini. <0>Pelajari lebih lanjut<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Saat nonaktif, tidak ada yang bisa mengakses file dan alat di perangkat ini melalui relay. Anda tetap bisa terhubung ke sandbox jarak jauh dari sini. <0>Pelajari lebih lanjut<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Ke mana badge port yang terdeteksi di sidebar terbuka saat diklik."
@@ -22611,6 +22623,9 @@ msgstr "Organisasi Anda memasang plugin ini untuk Anda. Anda dapat menonaktifkan
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Organisasi Anda telah mencapai batas penggunaan cloud. Workspace ini akan berhenti dalam beberapa menit kecuali batasnya dinaikkan."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Perangkat Anda yang lain terhubung langsung ke perangkat ini, tanpa relay. Keduanya harus memakai login Tailscale dan organisasi Paradev yang sama."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Akun milik Anda sendiri. Integrasi organisasi memungkinkan Paradev menjangkau alat-alatnya; menghubungkan akun Anda membuat pekerjaan yang dilakukan Paradev untuk Anda tampil atas nama Anda."
