@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { pickSidebarTicket, shortTicketId } from "./pickSidebarTicket";
+import { pickSidebarTicket, shortTicketId } from "./workspace-ticket";
 
 const ticket = (
 	identifier: string,

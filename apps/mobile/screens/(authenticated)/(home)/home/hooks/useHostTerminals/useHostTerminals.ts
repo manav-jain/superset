@@ -33,6 +33,21 @@ const ATTENTION_PRIORITY: Record<TerminalAttention, number> = {
 	permission: 4,
 };
 
+export function mostUrgentAttention(
+	attentions: Iterable<TerminalAttention | null | undefined>,
+): TerminalAttention | null {
+	let most: TerminalAttention | null = null;
+	for (const attention of attentions) {
+		if (
+			attention &&
+			(!most || ATTENTION_PRIORITY[attention] > ATTENTION_PRIORITY[most])
+		) {
+			most = attention;
+		}
+	}
+	return most;
+}
+
 export interface TerminalRowData {
 	/** A chat has no PTY: `terminalId` is its chat session id. */
 	kind: "terminal" | "chat";

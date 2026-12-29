@@ -1,5 +1,6 @@
 export {
 	getHostTerminalsQueryKey,
+	mostUrgentAttention,
 	type TerminalAttention,
 	type TerminalRowData,
 	type TerminalsHost,
