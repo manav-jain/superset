@@ -48,6 +48,7 @@ export function itemFromCloudRow(cloud: CloudWorkspaceRow): CloudWorkspaceItem {
 		worktreePath: "",
 		worktreeExists: true,
 		projectName: null,
+		parentWorkspaceId: null,
 		archivedAt: null,
 		archiveReason: null,
 		hostReachable: false,

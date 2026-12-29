@@ -34,6 +34,8 @@ interface WorkspacesFilterStore {
 	hostFilter: string | null;
 	scope: WorkspaceScope;
 	sort: WorkspaceSort;
+	/** Off: one list for every repo on the host. */
+	groupByRepo: boolean;
 	cloudStatus: CloudStatusFilter;
 	cloudCreator: CloudCreatorFilter;
 	/** False until AsyncStorage has answered — the saved filter isn't here yet. */
@@ -41,6 +43,7 @@ interface WorkspacesFilterStore {
 	setHostFilter: (machineId: string | null) => void;
 	setScopeCloud: () => void;
 	setSort: (sort: WorkspaceSort) => void;
+	toggleGroupByRepo: () => void;
 	setCloudStatus: (status: CloudStatusFilter) => void;
 	setCloudCreator: (creator: CloudCreatorFilter) => void;
 }
@@ -51,6 +54,7 @@ export const useWorkspacesFilterStore = create<WorkspacesFilterStore>()(
 			hostFilter: null,
 			scope: "host",
 			sort: "updatedAt",
+			groupByRepo: false,
 			cloudStatus: "active",
 			cloudCreator: "me",
 			hasHydrated: false,
@@ -60,16 +64,25 @@ export const useWorkspacesFilterStore = create<WorkspacesFilterStore>()(
 				set({ hostFilter: machineId, scope: "host" }),
 			setScopeCloud: () => set({ scope: "cloud" }),
 			setSort: (sort) => set({ sort }),
+			toggleGroupByRepo: () =>
+				set(({ groupByRepo }) => ({ groupByRepo: !groupByRepo })),
 			setCloudStatus: (cloudStatus) => set({ cloudStatus }),
 			setCloudCreator: (cloudCreator) => set({ cloudCreator }),
 		}),
 		{
 			name: "workspaces-filter",
+			// Version 0 saved the old grouped default for everyone.
+			version: 1,
+			migrate: (saved) => ({
+				...(saved as WorkspacesFilterStore),
+				groupByRepo: false,
+			}),
 			storage: createJSONStorage(() => AsyncStorage),
-			partialize: ({ hostFilter, scope, sort, cloudCreator }) => ({
+			partialize: ({ hostFilter, scope, sort, groupByRepo, cloudCreator }) => ({
 				hostFilter,
 				scope,
 				sort,
+				groupByRepo,
 				cloudCreator,
 			}),
 			// Rehydration is async — measured at ~165ms on a cold start — so

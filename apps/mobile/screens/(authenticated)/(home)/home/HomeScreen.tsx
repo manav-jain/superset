@@ -7,7 +7,6 @@ import { groupCloudWorkspacesByTime } from "@superset/shared/cloud-workspace-gro
 import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { getWorkspaceActivityTime } from "@superset/shared/workspace-activity";
 import { useQueryClient } from "@tanstack/react-query";
-import { isAfter } from "date-fns";
 import * as Haptics from "expo-haptics";
 import { Stack, useFocusEffect, useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
@@ -47,13 +46,8 @@ import { useSelectedHost } from "@/screens/(authenticated)/(home)/hooks/useSelec
 import { useWorkspaceScope } from "@/screens/(authenticated)/(home)/hooks/useWorkspaceScope";
 import { HeaderNotice } from "@/screens/(authenticated)/components/HeaderNotice";
 import { useOrganizations } from "@/screens/(authenticated)/hooks/useOrganizations";
-import {
-	type OrgPullRequest,
-	usePullRequests,
-} from "@/screens/(authenticated)/hooks/usePullRequests";
 import { useLastWorkspaceStore } from "@/screens/(authenticated)/stores/lastWorkspaceStore";
 import { usePinnedWorkspacesStore } from "@/screens/(authenticated)/stores/pinnedWorkspacesStore";
-import { pullRequestStatus } from "@/screens/(authenticated)/workspace/[id]/utils/pullRequest";
 import { CloudWorkspaceRow as CloudWorkspaceListRow } from "./components/CloudWorkspaceRow";
 import { HostOfflineView } from "./components/HostOfflineView";
 import { NewChatWidget } from "./components/NewChatWidget";
@@ -71,11 +65,13 @@ import { useCloudRepos } from "./hooks/useCloudRepos";
 import { useFirstPaint } from "./hooks/useFirstPaint";
 import { GRID_GAP, useHomeGrid } from "./hooks/useHomeGrid";
 import {
+	mostUrgentAttention,
 	type TerminalsHost,
 	useHostsTerminals,
 } from "./hooks/useHostTerminals";
 import { useNow } from "./hooks/useNow";
-import { useVisibleDiffStats } from "./hooks/useVisibleDiffStats";
+import { useWorkspaceTickets } from "./hooks/useWorkspaceTickets";
+import { useCollapsedMastersStore } from "./stores/collapsedMastersStore";
 import {
 	collapsedProjectKey,
 	useCollapsedProjectsStore,
@@ -85,14 +81,8 @@ import {
 	SORT_OPTIONS,
 	useWorkspacesFilterStore,
 } from "./stores/workspacesFilterStore";
+import { type NestedRow, nestWorkers } from "./utils/nestWorkers";
 import { type GridRow, gridRowKey, toGridRows } from "./utils/toGridRows";
-
-const VIEWABILITY_CONFIG = {
-	itemVisiblePercentThreshold: 50,
-	minimumViewTime: 250,
-};
-
-const MAX_VISIBLE_DIFF_STATS = 20;
 
 const NAVIGATION_BAR_HEIGHT = 44;
 
@@ -119,6 +109,9 @@ type HomeListItem =
 	| {
 			kind: "workspace";
 			workspace: HostWorkspaceItem;
+			nesting: Pick<NestedRow<HostWorkspaceItem>, "depth" | "workers">;
+			/** Set in the ungrouped list, where no header names the repo. */
+			repoName?: string;
 	  }
 	| {
 			kind: "hostOffline";
@@ -167,8 +160,11 @@ export function HomeScreen() {
 	const voiceActive = useVoiceActive();
 	const voiceEnabled = Boolean(useFeatureFlag(FEATURE_FLAGS.MOBILE_VOICE_MODE));
 	const sort = useWorkspacesFilterStore((store) => store.sort);
+	const groupByRepo = useWorkspacesFilterStore((store) => store.groupByRepo);
 	const hasHydrated = useWorkspacesFilterStore((store) => store.hasHydrated);
-	const [visibleIds, setVisibleIds] = useState<string[]>([]);
+	const collapsedMasterIds = useCollapsedMastersStore(
+		(store) => store.collapsedIds,
+	);
 	const [refreshing, setRefreshing] = useState(false);
 	// seq gives each notice its own identity: a repeat copy while "Copied" is
 	// still up remounts HeaderNotice, restarting its timer.
@@ -250,7 +246,6 @@ export function HomeScreen() {
 		projects,
 		enabled: liveActivityEnabled,
 	});
-	const pullRequests = usePullRequests();
 	const { query: hostsQuery, presenceStatus } = useOrgHosts();
 	const presencePending = presenceStatus === "pending";
 	const hostOffline =
@@ -375,6 +370,28 @@ export function HomeScreen() {
 			else byProject.set(projectId, [workspace]);
 		}
 
+		const nestedItems = (
+			rows: HostWorkspaceItem[],
+			repoNameOf?: (workspace: HostWorkspaceItem) => string,
+		): HomeListItem[] =>
+			nestWorkers(
+				rows,
+				(id) => collapsedMasterIds.includes(id),
+				(id) => pinnedAt[id] !== undefined,
+			).map(({ row, depth, workers }) => ({
+				kind: "workspace",
+				workspace: row,
+				nesting: { depth, workers },
+				repoName: repoNameOf?.(row),
+			}));
+
+		if (!groupByRepo) {
+			return nestedItems(
+				[...pool].sort(byPinThenActivity),
+				(workspace) => workspace.projectName ?? t({ message: "Session" }),
+			);
+		}
+
 		const sections = [
 			...projects.map((project) => ({
 				projectId: project.id,
@@ -425,9 +442,7 @@ export function HomeScreen() {
 				collapsed: isCollapsed,
 			});
 			if (isCollapsed) continue;
-			for (const workspace of section.workspaces) {
-				items.push({ kind: "workspace", workspace });
-			}
+			items.push(...nestedItems(section.workspaces));
 		}
 
 		return items;
@@ -447,6 +462,9 @@ export function HomeScreen() {
 		activityTs,
 		collapsed,
 		collapseHydrated,
+		collapsedMasterIds,
+		groupByRepo,
+		pinnedAt,
 		t,
 		hostOffline,
 	]);
@@ -455,77 +473,14 @@ export function HomeScreen() {
 		() => [...workspaces, ...cloudItems],
 		[workspaces, cloudItems],
 	);
-	const workspacesById = useMemo(
-		() =>
-			new Map(composerWorkspaces.map((workspace) => [workspace.id, workspace])),
-		[composerWorkspaces],
-	);
-
-	const pullRequestsByRepoBranch = useMemo(() => {
-		const rank = {
-			closed: 3,
-			draft: 1,
-			merged: 2,
-			open: 0,
-			queued: 0,
-		} as const;
-		const byRepoBranch = new Map<string, OrgPullRequest>();
-		for (const pullRequest of pullRequests) {
-			// Key on repo coordinates from the PR URL — host projects don't
-			// know cloud repo UUIDs.
-			const repoPrefix = pullRequest.url
-				.toLowerCase()
-				.replace(/pull\/\d+.*$/, "");
-			const key = `${repoPrefix}::${pullRequest.headBranch}`;
-			const existing = byRepoBranch.get(key);
-			if (!existing) {
-				byRepoBranch.set(key, pullRequest);
-				continue;
-			}
-			const cmp =
-				rank[pullRequestStatus(pullRequest)] -
-				rank[pullRequestStatus(existing)];
-			if (
-				cmp < 0 ||
-				(cmp === 0 && isAfter(pullRequest.updatedAt, existing.updatedAt))
-			) {
-				byRepoBranch.set(key, pullRequest);
-			}
-		}
-		return byRepoBranch;
-	}, [pullRequests]);
-
-	const resolveAnyHostUrl = useCallback(
-		(hostId: string) =>
-			cache.resolveHostUrl(hostId) ?? cloudCache.resolveHostUrl(hostId),
-		[cache, cloudCache],
-	);
-	const diffStats = useVisibleDiffStats({
-		visibleIds,
-		workspacesById,
-		resolveHostUrl: resolveAnyHostUrl,
-	});
-
-	const onViewableItemsChanged = useCallback(
-		({
-			viewableItems,
-		}: {
-			viewableItems: Array<{ item: HomeListEntry; isViewable: boolean }>;
-		}) => {
-			setVisibleIds(
-				viewableItems
-					.filter((viewable) => viewable.isViewable)
-					.flatMap((viewable) =>
-						viewable.item.kind === "gridRow"
-							? viewable.item.cells
-							: [viewable.item],
-					)
-					.filter((item) => item.kind === "workspace")
-					.slice(0, MAX_VISIBLE_DIFF_STATS)
-					.map((item) => item.workspace.id),
-			);
-		},
-		[],
+	const tickets = useWorkspaceTickets(
+		cloudScope || !selectedHost
+			? null
+			: cache.resolveHostUrl(selectedHost.machineId),
+		useMemo(
+			() => liveWorkspaces.map((workspace) => workspace.id),
+			[liveWorkspaces],
+		),
 	);
 
 	const refreshHostData = useCallback(() => {
@@ -535,7 +490,7 @@ export function HomeScreen() {
 		void queryClient.invalidateQueries({
 			queryKey: ["host-terminals", "list"],
 		});
-		void queryClient.invalidateQueries({ queryKey: ["diff-stats"] });
+		void queryClient.invalidateQueries({ queryKey: ["workspace-tickets"] });
 	}, [queryClient]);
 
 	// Only on RE-focus: the first is the mount, where these queries already
@@ -557,14 +512,11 @@ export function HomeScreen() {
 		await queryClient
 			.refetchQueries({ queryKey: ["host-service", "workspaces", "list"] })
 			.catch(() => {});
-		void queryClient.invalidateQueries({ queryKey: ["diff-stats"] });
+		void queryClient.invalidateQueries({ queryKey: ["workspace-tickets"] });
 		void queryClient.invalidateQueries({ queryKey: ["cloud"] });
 		setRefreshing(false);
 	}, [queryClient]);
 
-	// Projects are fully local: PR rows are matched by repo coordinates
-	// parsed from the PR URL (cloud repo UUIDs aren't known host-side).
-	// Cloud rows' projects come from the API instead.
 	const cloudRepos = useCloudRepos();
 	const cloudPullRequests = useCloudPullRequests({
 		active: listItems.some(
@@ -574,19 +526,6 @@ export function HomeScreen() {
 			(item) => item.kind === "cloudRow" && item.row.status === "deleted",
 		),
 	});
-	const repoPrefixesByProject = useMemo(
-		() =>
-			new Map<string, string | null>([
-				...projects.map((project): [string, string | null] => [
-					project.id,
-					project.repoOwner && project.repoName
-						? `https://github.com/${project.repoOwner}/${project.repoName}/`.toLowerCase()
-						: null,
-				]),
-			]),
-		[projects],
-	);
-
 	const renderListItem = useCallback(
 		(item: HomeListItem, card: boolean) => {
 			if (item.kind === "periodHeader") {
@@ -653,37 +592,33 @@ export function HomeScreen() {
 					/>
 				);
 			}
-			const { workspace } = item;
-			const repoPrefix = workspace.projectId
-				? repoPrefixesByProject.get(workspace.projectId)
-				: undefined;
+			const { workspace, nesting, repoName } = item;
 			return (
 				<WorkspaceRow
 					workspace={workspace}
-					pullRequest={
-						repoPrefix
-							? pullRequestsByRepoBranch.get(
-									`${repoPrefix}::${workspace.branch}`,
-								)
-							: undefined
-					}
-					diffStats={diffStats.get(workspace.id) ?? null}
 					cache={cache}
 					attention={attentionByWorkspace.get(workspace.id) ?? null}
 					sessions={terminalsByWorkspace.get(workspace.id) ?? []}
 					onCopied={handleCopied}
 					card={card}
+					depth={nesting.depth}
+					workers={nesting.workers}
+					workersAttention={mostUrgentAttention(
+						(nesting.workers?.ids ?? []).map((id) =>
+							attentionByWorkspace.get(id),
+						),
+					)}
+					ticket={tickets.get(workspace.id)}
+					repoName={repoName}
 				/>
 			);
 		},
 		[
-			pullRequestsByRepoBranch,
+			tickets,
 			cloudRepos,
 			cloudPullRequests,
 			viewerId,
 			now,
-			repoPrefixesByProject,
-			diffStats,
 			cache,
 			cloudCache,
 			attentionByWorkspace,
@@ -863,8 +798,6 @@ export function HomeScreen() {
 					keyExtractor={homeListEntryKey}
 					renderItem={renderItem}
 					ListHeaderComponent={scopeBar}
-					viewabilityConfig={VIEWABILITY_CONFIG}
-					onViewableItemsChanged={onViewableItemsChanged}
 					refreshControl={
 						<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
 					}
