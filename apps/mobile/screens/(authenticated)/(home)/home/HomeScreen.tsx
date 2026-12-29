@@ -679,6 +679,15 @@ export function HomeScreen() {
 				void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 				router.push("/(authenticated)/(home)/filter/sort");
 			}}
+			onNewSession={
+				!cloudScope && !groupByRepo && selectedHost?.isOnline
+					? () => {
+							void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+							setTargetKey(targetKeyFor(null, selectedHost.machineId));
+							requestComposerFocus();
+						}
+					: undefined
+			}
 		/>
 	);
 
