@@ -4,6 +4,12 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 const PROBE_TIMEOUT_MS = 3_000;
+const PROBE_ATTEMPTS = 2;
+// iOS opens six connections to one computer, so a probe can wait behind slow
+// requests to it. One silent round is not enough to call the computer gone.
+const MISSED_ROUNDS_TO_DROP = 2;
+
+const missedRounds = new Map<string, number>();
 
 interface DirectRoutesState {
 	/** MagicDNS names of the computers to reach without the relay. */
@@ -39,7 +45,7 @@ function baseUrl(address: string): string {
 	return `http://${address}:${TAILNET_GATEWAY_PORT}`;
 }
 
-async function probe(address: string): Promise<string | null> {
+async function probeOnce(address: string): Promise<string | null> {
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
 	try {
@@ -55,6 +61,20 @@ async function probe(address: string): Promise<string | null> {
 	}
 }
 
+async function probe(address: string): Promise<string | null> {
+	for (let attempt = 0; attempt < PROBE_ATTEMPTS; attempt++) {
+		const machineId = await probeOnce(address);
+		if (machineId !== null) {
+			missedRounds.delete(address);
+			return machineId;
+		}
+	}
+	const missed = (missedRounds.get(address) ?? 0) + 1;
+	missedRounds.set(address, missed);
+	if (missed >= MISSED_ROUNDS_TO_DROP) return null;
+	return useDirectRoutesStore.getState().reachable[address] ?? null;
+}
+
 function hydrated(): Promise<void> {
 	const { persist } = useDirectRoutesStore;
 	if (persist.hasHydrated()) return Promise.resolve();
@@ -66,7 +86,7 @@ function hydrated(): Promise<void> {
 	});
 }
 
-/** Finds which computers answer now, and returns their machine ids. */
+/** Finds which computers answer, and returns their machine ids. */
 export async function refreshDirectRoutes(): Promise<Set<string>> {
 	await hydrated();
 	const { addresses } = useDirectRoutesStore.getState();
