@@ -55,6 +55,8 @@ export interface AppState {
 	v1AgentSessions?: Record<string, V1PaneAgentSession>;
 	/** App version at last launch; a mismatch means an update was just installed */
 	lastRunVersion?: string;
+	/** Whether the owner's other devices may reach this one over Tailscale. */
+	tailnetAccessEnabled?: boolean;
 }
 
 export const defaultAppState: AppState = {

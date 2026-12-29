@@ -7,6 +7,7 @@
 		"dev": "EXPO_UNSTABLE_MCP_SERVER=1 expo start",
 		"android": "expo run:android",
 		"ios": "expo run:ios",
+		"ios:mj": "bash scripts/ios-mj.sh",
 		"web": "expo start --web",
 		"storybook": "STORYBOOK_ENABLED=true expo start",
 		"storybook:ios": "STORYBOOK_ENABLED=true expo start --ios",

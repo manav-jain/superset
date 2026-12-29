@@ -9,6 +9,7 @@ import {
 	useRef,
 } from "react";
 import { env } from "renderer/env.renderer";
+import { useRelayEndpoint } from "renderer/hooks/useRelayEndpoint";
 import { authClient, useAuthToken } from "renderer/lib/auth-client";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import {
@@ -18,6 +19,7 @@ import {
 } from "renderer/lib/host-service-auth";
 import type { HostServiceAvailabilityStatus } from "renderer/lib/host-service-unavailable";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
+import { useTailnetRoutesStore } from "renderer/stores/tailnet-routes";
 import { MOCK_ORG_ID } from "shared/constants";
 
 interface LocalHostServiceContextValue {
@@ -206,6 +208,12 @@ export function LocalHostServiceProvider({
 		if (!activeConnection?.port) return;
 		reconnectEventBusIfDown(`http://127.0.0.1:${activeConnection.port}`);
 	}, [activeConnection]);
+
+	const relayUrl = useRelayEndpoint();
+	electronTrpc.tailnet.routes.useSubscription(
+		{ relayUrl },
+		{ onData: (routes) => useTailnetRoutesStore.setState(routes) },
+	);
 
 	const waitForHostReady = useCallback(
 		async (timeoutMs = 20_000): Promise<string | null> => {

@@ -109,6 +109,7 @@ export const SETTING_ITEM_ID = {
 
 	SECURITY_EXPOSE_HOST_SERVICE_VIA_RELAY:
 		"security-expose-host-service-via-relay",
+	SECURITY_TAILSCALE_ACCESS: "security-tailscale-access",
 
 	HOST_MEMBERS: "host-members",
 	HOST_ALLOW_CLOUD_WORKSPACES: "host-allow-cloud-workspaces",
@@ -272,6 +273,7 @@ export const SETTING_ITEM_VARIANT: Record<SettingItemId, SettingVariant> = {
 	[SETTING_ITEM_ID.PERMISSIONS_LOCAL_NETWORK]: "shared",
 
 	[SETTING_ITEM_ID.SECURITY_EXPOSE_HOST_SERVICE_VIA_RELAY]: "shared",
+	[SETTING_ITEM_ID.SECURITY_TAILSCALE_ACCESS]: "shared",
 	[SETTING_ITEM_ID.MOBILE_APP]: "shared",
 
 	[SETTING_ITEM_ID.HOST_MEMBERS]: "shared",
@@ -1915,6 +1917,14 @@ export const SETTINGS_ITEMS: SettingsItem[] = [
 			"tunnel",
 			"attack surface",
 		],
+	},
+	{
+		id: SETTING_ITEM_ID.SECURITY_TAILSCALE_ACCESS,
+		section: "security",
+		title: "Allow direct access over Tailscale",
+		description:
+			"Lets your other devices connect straight to this one, without the relay",
+		keywords: ["security", "tailscale", "tailnet", "vpn", "remote", "direct"],
 	},
 	{
 		id: SETTING_ITEM_ID.HOST_ALLOW_CLOUD_WORKSPACES,

@@ -1991,6 +1991,9 @@ msgstr "Thêm {localizedName}?"
 msgid "Add a comment…"
 msgstr "Thêm bình luận…"
 
+msgid "Add a computer"
+msgstr "Thêm máy tính"
+
 msgid "Add a description"
 msgstr "Thêm mô tả"
 
@@ -2596,6 +2599,9 @@ msgstr "Cho phép"
 
 msgid "Allow access through the relay"
 msgstr "Cho phép truy cập qua relay"
+
+msgid "Allow direct access over Tailscale"
+msgstr "Cho phép truy cập trực tiếp qua Tailscale"
 
 msgid "Allow for session"
 msgstr "Cho phép trong phiên này"
@@ -5204,6 +5210,9 @@ msgstr "Kết nối máy tính này"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Kết nối để thao tác với pull request dưới tên của bạn thay vì dưới tên workspace."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Kết nối không qua relay khi thiết bị này và máy tính đều ở trên Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Kết nối tài khoản {pluginLabel} của bạn, sau đó tải lại trang này."
 
@@ -5750,6 +5759,9 @@ msgstr "Không thể rời hàng đợi"
 
 msgid "Could not list directory"
 msgstr "Không thể liệt kê thư mục"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Không thể lắng nghe trên địa chỉ Tailscale. Có thể một bản khác của ứng dụng đang dùng địa chỉ này."
 
 msgid "Could not load"
 msgstr "Không thể tải"
@@ -7215,6 +7227,9 @@ msgstr "Tin nhắn trực tiếp"
 msgid "Direct mode"
 msgstr "Chế độ trực tiếp"
 
+msgid "Direct over Tailscale"
+msgstr "Trực tiếp qua Tailscale"
+
 msgid "Directory"
 msgstr "Thư mục"
 
@@ -7887,6 +7902,9 @@ msgstr "Nhập một số nguyên"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Nhập số nguyên từ {minHours} đến {maxHours} GB-giờ."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Nhập địa chỉ hiển thị trong Cài đặt → Truy cập từ xa trên máy tính đó."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Nhập mã này khi OpenAI yêu cầu:"
@@ -13165,6 +13183,9 @@ msgstr "Không phải tuyên bố cho 2026"
 msgid "Not a member of this organization"
 msgstr "Không phải thành viên của tổ chức này"
 
+msgid "Not a Tailscale address"
+msgstr "Không phải địa chỉ Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Chưa xác thực. Vui lòng đăng nhập."
 
@@ -13221,6 +13242,9 @@ msgstr "Không có trong phiên bản này"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Không, khi chạy trên máy của bạn. Agent gọi trực tiếp nhà cung cấp và bạn được tính phí ở đó. Trong workspace cloud, khóa của bạn không bao giờ vào sandbox. {companyName} gắn thông tin đăng nhập của bạn vào các yêu cầu gửi đi."
+
+msgid "Not reachable"
+msgstr "Không thể kết nối"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Chưa nhận được sự kiện: Microsoft Graph đã từ chối các đăng ký thông báo. Hãy kiểm tra phần cấp quyền quản trị và phê duyệt API bảo vệ của ứng dụng, rồi kết nối lại."
@@ -15598,6 +15622,9 @@ msgstr "Giới hạn sử dụng"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Truy cập chiếc Mac này từ bất cứ đâu qua relay của Paradev, hoặc khởi tạo workspace trên cloud. Kết nối từ mọi thiết bị."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Có thể truy cập tại <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Đã đạt"
 
@@ -16086,6 +16113,9 @@ msgstr "gỡ agent"
 
 msgid "remove the PR link"
 msgstr "gỡ liên kết PR"
+
+msgid "Remove this address?"
+msgstr "Xóa địa chỉ này?"
 
 msgid "Remove trigger"
 msgstr "Xóa trình kích hoạt"
@@ -19270,6 +19300,9 @@ msgstr "bảng với"
 msgid "Tabs"
 msgstr "Tabs"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale chưa được kết nối trên thiết bị này."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tham chiếu theme Tailwind v4"
 
@@ -21392,6 +21425,9 @@ msgstr "Dùng Paradev trên điện thoại với Pro."
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Dùng gói agent và khóa API bạn đã có. Lệnh gọi mô hình đi thẳng tới nhà cung cấp của bạn."
 
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Dùng tên đầy đủ của máy tính, kết thúc bằng .ts.net."
+
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Dùng ứng dụng máy tính để chạy song song nhiều agent lập trình."
 
@@ -21958,8 +21994,8 @@ msgstr "Khi số GB-giờ đã mua xuống dưới"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "Khi còn ít hơn {topupThreshold} GB-giờ, nạp thêm {topupPrice} ({topupGbHours} GB-giờ)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Khi tắt, không gì khác có thể truy cập tệp và công cụ trên thiết bị này. Bạn vẫn có thể kết nối tới sandbox từ xa từ đây. <0>Tìm hiểu thêm<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Khi tắt, không gì có thể truy cập tệp và công cụ trên thiết bị này qua relay. Bạn vẫn có thể kết nối tới sandbox từ xa từ đây. <0>Tìm hiểu thêm<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Nơi mở khi nhấp vào huy hiệu cổng phát hiện được ở thanh bên."
@@ -22587,6 +22623,9 @@ msgstr "Tổ chức của bạn cài plugin này cho bạn. Bạn có thể tắ
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Tổ chức của bạn đã đạt giới hạn sử dụng cloud. Workspace này sẽ dừng sau vài phút nếu giới hạn không được tăng."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Các thiết bị khác của bạn kết nối thẳng tới thiết bị này, không qua relay. Cả hai phải dùng cùng tài khoản Tailscale và cùng tổ chức Paradev."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Tài khoản của riêng bạn. Các tích hợp của tổ chức giúp Paradev truy cập công cụ của tổ chức; kết nối tài khoản của bạn giúp công việc Paradev làm cho bạn hiển thị dưới tên bạn."

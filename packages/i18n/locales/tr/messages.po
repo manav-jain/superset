@@ -1991,6 +1991,9 @@ msgstr "{localizedName} eklensin mi?"
 msgid "Add a comment…"
 msgstr "Yorum ekle…"
 
+msgid "Add a computer"
+msgstr "Bilgisayar ekle"
+
 msgid "Add a description"
 msgstr "Açıklama ekle"
 
@@ -2596,6 +2599,9 @@ msgstr "İzin ver"
 
 msgid "Allow access through the relay"
 msgstr "Röle üzerinden erişime izin verin"
+
+msgid "Allow direct access over Tailscale"
+msgstr "Tailscale üzerinden doğrudan erişime izin ver"
 
 msgid "Allow for session"
 msgstr "Oturum boyunca izin ver"
@@ -5204,6 +5210,9 @@ msgstr "Bu bilgisayarı bağlayın"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Pull request'lerde çalışma alanı yerine kendi adınıza işlem yapmak için bağlanın."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Bu cihaz ve bilgisayar Tailscale üzerindeyken relay olmadan bağlanın."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "{pluginLabel} hesabınızı bağlayın, ardından bu sayfayı yeniden yükleyin."
 
@@ -5750,6 +5759,9 @@ msgstr "Kuyruktan çıkılamadı"
 
 msgid "Could not list directory"
 msgstr "Dizin listelenemedi"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Tailscale adresi dinlenemedi. Uygulamanın başka bir kopyası kullanıyor olabilir."
 
 msgid "Could not load"
 msgstr "Yüklenemedi"
@@ -7215,6 +7227,9 @@ msgstr "Doğrudan mesajlar"
 msgid "Direct mode"
 msgstr "Doğrudan mod"
 
+msgid "Direct over Tailscale"
+msgstr "Tailscale üzerinden doğrudan"
+
 msgid "Directory"
 msgstr "Dizin"
 
@@ -7887,6 +7902,9 @@ msgstr "Bir tam sayı girin"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "{minHours} ile {maxHours} GB-saat arasında tam sayı girin."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "O bilgisayarda Ayarlar → Uzaktan erişim altında gösterilen adresi girin."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "OpenAI istediğinde bu kodu girin:"
@@ -13165,6 +13183,9 @@ msgstr "2026 iddiası değil"
 msgid "Not a member of this organization"
 msgstr "Bu kuruluşun üyesi değilsiniz"
 
+msgid "Not a Tailscale address"
+msgstr "Bir Tailscale adresi değil"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Kimlik doğrulanmadı. Lütfen oturum açın."
 
@@ -13221,6 +13242,9 @@ msgstr "Bu sürümde yok"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Kendi makinenizde hayır. Ajanlar sağlayıcılarını doğrudan çağırır ve faturalandırma orada yapılır. Bulut çalışma alanlarında anahtarlarınız asla sandbox'a girmez. {companyName}, giden isteklere oturum bilgilerinizi ekler."
+
+msgid "Not reachable"
+msgstr "Erişilemiyor"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Henüz olay alınmıyor: Microsoft Graph bildirim aboneliklerini reddetti. Uygulamanın yönetici onayını ve korumalı API onayını kontrol edip yeniden bağlanın."
@@ -15598,6 +15622,9 @@ msgstr "Kullanım sınırları"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Paradev rölesi üzerinden bu Mac'e her yerden erişin veya bulut çalışma alanları başlatın. Herhangi bir istemciden bağlanın."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "<0>{address}</0> adresinden erişilebilir"
+
 msgid "Reached"
 msgstr "Ulaşıldı"
 
@@ -16086,6 +16113,9 @@ msgstr "ajanı kaldırma"
 
 msgid "remove the PR link"
 msgstr "PR bağlantısını kaldırma"
+
+msgid "Remove this address?"
+msgstr "Bu adres kaldırılsın mı?"
 
 msgid "Remove trigger"
 msgstr "Tetikleyiciyi kaldır"
@@ -19270,6 +19300,9 @@ msgstr "şu sütunlarla tablo"
 msgid "Tabs"
 msgstr "Sekmeler"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale bu cihazda bağlı değil."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tailwind v4 tema referansı"
 
@@ -21392,6 +21425,9 @@ msgstr "Pro ile Paradev’i telefonunuzda kullanın."
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Elinizdeki ajan planlarını ve API anahtarlarını kullanın. Model çağrıları doğrudan sağlayıcınıza gider."
 
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Bilgisayarın .ts.net ile biten tam adını kullanın."
+
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Paralel kodlama ajanları çalıştırmaya başlamak için masaüstü uygulamasını kullanın."
 
@@ -21958,8 +21994,8 @@ msgstr "Satın alınan GB-saat şunun altına düştüğünde"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "{topupThreshold} GB-saatten az kaldığında {topupPrice} ekle ({topupGbHours} GB-saat)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Kapalıyken başka hiçbir şey bu cihazdaki dosya ve araçlara erişemez. Buradan uzak sandbox'lara yine de bağlanabilirsiniz. <0>Daha fazla bilgi<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Kapalıyken hiçbir şey röle üzerinden bu cihazdaki dosya ve araçlara erişemez. Buradan uzak sandbox'lara yine de bağlanabilirsiniz. <0>Daha fazla bilgi<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Kenar çubuğundaki algılanan port rozetlerine tıklandığında nerede açılacağı."
@@ -22587,6 +22623,9 @@ msgstr "Kuruluşunuz bu eklentiyi sizin için yüklüyor. Devre dışı bırakab
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Kuruluşunuz bulut kullanım sınırına ulaştı. Sınır artırılmazsa bu çalışma alanı birkaç dakika içinde durdurulacak."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Diğer cihazlarınız röle olmadan doğrudan buna bağlanır. İkisi de aynı Tailscale girişini ve aynı Paradev organizasyonunu kullanmalıdır."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Kendi hesapların. Organizasyonunun entegrasyonları Paradev'in araçlarına erişmesini sağlar; kendi hesaplarını bağladığında Paradev'in senin için yaptığı işler senin adınla görünür."

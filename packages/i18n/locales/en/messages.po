@@ -1991,6 +1991,9 @@ msgstr "Add {localizedName}?"
 msgid "Add a comment…"
 msgstr "Add a comment…"
 
+msgid "Add a computer"
+msgstr "Add a computer"
+
 msgid "Add a description"
 msgstr "Add a description"
 
@@ -2596,6 +2599,9 @@ msgstr "Allow"
 
 msgid "Allow access through the relay"
 msgstr "Allow access through the relay"
+
+msgid "Allow direct access over Tailscale"
+msgstr "Allow direct access over Tailscale"
 
 msgid "Allow for session"
 msgstr "Allow for session"
@@ -5204,6 +5210,9 @@ msgstr "Connect this computer"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Connect to act on pull requests as yourself instead of as the workspace."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Connect without the relay when this device and the computer are both on Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Connect your {pluginLabel} account, then reload this page."
 
@@ -5750,6 +5759,9 @@ msgstr "Could not leave the queue"
 
 msgid "Could not list directory"
 msgstr "Could not list directory"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Could not listen on the Tailscale address. Another copy of the app may be using it."
 
 msgid "Could not load"
 msgstr "Could not load"
@@ -7215,6 +7227,9 @@ msgstr "Direct messages"
 msgid "Direct mode"
 msgstr "Direct mode"
 
+msgid "Direct over Tailscale"
+msgstr "Direct over Tailscale"
+
 msgid "Directory"
 msgstr "Directory"
 
@@ -7887,6 +7902,9 @@ msgstr "Enter a whole number"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Enter a whole number from {minHours} to {maxHours} GB-hours."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Enter the address shown under Settings → Remote Access on that computer."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Enter this code when OpenAI asks for it:"
@@ -13165,6 +13183,9 @@ msgstr "Not a 2026 claim"
 msgid "Not a member of this organization"
 msgstr "Not a member of this organization"
 
+msgid "Not a Tailscale address"
+msgstr "Not a Tailscale address"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Not authenticated. Please sign in."
 
@@ -13221,6 +13242,9 @@ msgstr "Not on this version"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
+
+msgid "Not reachable"
+msgstr "Not reachable"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
@@ -15598,6 +15622,9 @@ msgstr "Rate limits"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Reachable at <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Reached"
 
@@ -16086,6 +16113,9 @@ msgstr "remove the agent"
 
 msgid "remove the PR link"
 msgstr "remove the PR link"
+
+msgid "Remove this address?"
+msgstr "Remove this address?"
 
 msgid "Remove trigger"
 msgstr "Remove trigger"
@@ -19270,6 +19300,9 @@ msgstr "table with"
 msgid "Tabs"
 msgstr "Tabs"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale is not connected on this device."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tailwind v4 theme reference"
 
@@ -21392,6 +21425,9 @@ msgstr "Use Paradev on your phone with Pro."
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Use the computer's full name, which ends in .ts.net."
+
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Use the desktop app to start running parallel coding agents."
 
@@ -21958,8 +21994,8 @@ msgstr "When bought GB-hours fall below"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Where detected-port badges in the sidebar open when clicked."
@@ -22587,6 +22623,9 @@ msgstr "Your organization installs this plugin for you. You can disable it, but 
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."

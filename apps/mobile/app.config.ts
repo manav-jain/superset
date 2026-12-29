@@ -4,6 +4,7 @@ import { IOS_APP } from "@superset/shared/app-identity";
 import { BRAND } from "@superset/shared/brand";
 import { config } from "dotenv";
 import type { ConfigContext } from "expo/config";
+import { toMjConfig } from "./app.config.mj";
 import { withIosAccentColor } from "./config-plugins/withIosAccentColor";
 import { withSceneLifecycle } from "./config-plugins/withSceneLifecycle";
 
@@ -35,7 +36,7 @@ if (
 	);
 }
 
-export default ({ config }: ConfigContext) => ({
+const baseConfig = ({ config }: ConfigContext) => ({
 	...config,
 	name: "Superset",
 	slug: "superset",
@@ -77,6 +78,17 @@ export default ({ config }: ConfigContext) => ({
 			],
 			ITSAppUsesNonExemptEncryption: false,
 			NSSupportsLiveActivities: true,
+			// A computer reached over Tailscale is served as plain HTTP inside
+			// the encrypted tunnel. Only that network's own names are exempt.
+			NSAppTransportSecurity: {
+				NSAllowsLocalNetworking: true,
+				NSExceptionDomains: {
+					"ts.net": {
+						NSIncludesSubdomains: true,
+						NSExceptionAllowsInsecureHTTPLoads: true,
+					},
+				},
+			},
 			// Voice mode keeps its WebRTC call up with the phone locked.
 			UIBackgroundModes: ["audio"],
 			// Dictation is native now (`modules/composer`), so no config plugin
@@ -192,3 +204,8 @@ export default ({ config }: ConfigContext) => ({
 	},
 	owner: "supserset-sh",
 });
+
+export default (context: ConfigContext) =>
+	process.env.MOBILE_FORK === "mj"
+		? toMjConfig(baseConfig(context))
+		: baseConfig(context);

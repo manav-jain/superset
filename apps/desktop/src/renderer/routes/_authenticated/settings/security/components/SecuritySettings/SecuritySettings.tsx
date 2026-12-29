@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { ExposeViaRelaySection } from "renderer/routes/_authenticated/settings/components/ExposeViaRelaySection";
+import { TailscaleAccessSection } from "renderer/routes/_authenticated/settings/components/TailscaleAccessSection";
 import {
 	isItemVisible,
 	SETTING_ITEM_ID,
@@ -16,6 +17,11 @@ export function SecuritySettings({ visibleItems }: SecuritySettingsProps) {
 		visibleItems,
 	);
 
+	const showTailscaleToggle = isItemVisible(
+		SETTING_ITEM_ID.SECURITY_TAILSCALE_ACCESS,
+		visibleItems,
+	);
+
 	return (
 		<div className="p-6 max-w-4xl w-full">
 			<div className="mb-8">
@@ -29,7 +35,10 @@ export function SecuritySettings({ visibleItems }: SecuritySettingsProps) {
 				</p>
 			</div>
 
-			{showRelayToggle && <ExposeViaRelaySection />}
+			<div className="space-y-6">
+				{showRelayToggle && <ExposeViaRelaySection />}
+				{showTailscaleToggle && <TailscaleAccessSection />}
+			</div>
 		</div>
 	);
 }

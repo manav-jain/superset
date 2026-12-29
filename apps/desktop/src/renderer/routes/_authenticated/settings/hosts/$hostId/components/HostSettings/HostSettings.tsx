@@ -13,7 +13,9 @@ import {
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { ExposeViaRelaySection } from "renderer/routes/_authenticated/settings/components/ExposeViaRelaySection";
 import { HighlightText } from "renderer/routes/_authenticated/settings/components/HighlightText";
+import { TailscaleAccessSection } from "renderer/routes/_authenticated/settings/components/TailscaleAccessSection";
 import { useSettingsSearchQuery } from "renderer/stores/settings-state";
+import { useTailnetRoutesStore } from "renderer/stores/tailnet-routes";
 import type { CandidateRow } from "./components/AddMemberDropdown";
 import { AddMemberDropdown } from "./components/AddMemberDropdown";
 import { CloudWorkspaceAccessSection } from "./components/CloudWorkspaceAccessSection";
@@ -55,6 +57,9 @@ export function HostSettings({ hostId }: HostSettingsProps) {
 		[hosts, hostId],
 	);
 	const hostIsOnline = host?.isOnline ?? false;
+	const isOverTailscale = useTailnetRoutesStore((state) =>
+		state.machineIds.includes(hostId),
+	);
 	const lastSeenAt = useHostLastSeenAt(
 		host,
 		host !== undefined && !hostIsOnline,
@@ -170,6 +175,7 @@ export function HostSettings({ hostId }: HostSettingsProps) {
 			<HostHeader
 				name={host.name}
 				isOnline={hostIsOnline}
+				isOverTailscale={isOverTailscale}
 				machineId={host.machineId}
 				canRename={isOwner}
 			/>
@@ -208,6 +214,7 @@ export function HostSettings({ hostId }: HostSettingsProps) {
 							/>
 						</h3>
 						<ExposeViaRelaySection />
+						<TailscaleAccessSection />
 					</section>
 				)}
 

@@ -1991,6 +1991,9 @@ msgstr "Добавить {localizedName}?"
 msgid "Add a comment…"
 msgstr "Добавьте комментарий…"
 
+msgid "Add a computer"
+msgstr "Добавить компьютер"
+
 msgid "Add a description"
 msgstr "Добавить описание"
 
@@ -2596,6 +2599,9 @@ msgstr "Разрешить"
 
 msgid "Allow access through the relay"
 msgstr "Разрешите доступ через реле"
+
+msgid "Allow direct access over Tailscale"
+msgstr "Разрешить прямой доступ через Tailscale"
 
 msgid "Allow for session"
 msgstr "Разрешить на сессию"
@@ -5204,6 +5210,9 @@ msgstr "Подключите этот компьютер"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Подключитесь, чтобы работать с пул-реквестами от своего имени, а не от имени рабочей области."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Подключение без ретранслятора, когда это устройство и компьютер находятся в сети Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Подключите аккаунт {pluginLabel}, затем перезагрузите эту страницу."
 
@@ -5750,6 +5759,9 @@ msgstr "Не удалось выйти из очереди"
 
 msgid "Could not list directory"
 msgstr "Не удалось прочитать содержимое папки"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Не удалось открыть адрес Tailscale для подключений. Возможно, его использует другая копия приложения."
 
 msgid "Could not load"
 msgstr "Не удалось загрузить"
@@ -7215,6 +7227,9 @@ msgstr "Личные сообщения"
 msgid "Direct mode"
 msgstr "Прямой режим"
 
+msgid "Direct over Tailscale"
+msgstr "Напрямую через Tailscale"
+
 msgid "Directory"
 msgstr "Папка"
 
@@ -7887,6 +7902,9 @@ msgstr "Введите целое число"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Введите целое число от {minHours} до {maxHours} ГБ-часов."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Введите адрес, указанный на этом компьютере в разделе Настройки → Удалённый доступ."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Введите этот код, когда OpenAI попросит:"
@@ -13165,6 +13183,9 @@ msgstr "Не про 2026 год"
 msgid "Not a member of this organization"
 msgstr "Не участник этой организации"
 
+msgid "Not a Tailscale address"
+msgstr "Это не адрес Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Не выполнен вход. Войдите в аккаунт."
 
@@ -13221,6 +13242,9 @@ msgstr "Нет в этой версии"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Не на вашей машине. Агенты обращаются к своим провайдерам напрямую, и оплата идёт там. В облачных рабочих областях ваши ключи никогда не попадают в песочницу. {companyName} добавляет ваш вход к исходящим запросам."
+
+msgid "Not reachable"
+msgstr "Недоступен"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "События пока не приходят: Microsoft Graph отклонил подписки на уведомления. Проверьте согласие администратора и одобрение защищённого API, затем переподключитесь."
@@ -15598,6 +15622,9 @@ msgstr "Лимиты использования"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Достучитесь до этого Mac откуда угодно через реле Paradev или поднимите облачные рабочие области. Подключайтесь с любого клиента."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Доступно по адресу <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Достигнуто"
 
@@ -16086,6 +16113,9 @@ msgstr "удалить агента"
 
 msgid "remove the PR link"
 msgstr "отвязать PR"
+
+msgid "Remove this address?"
+msgstr "Удалить этот адрес?"
 
 msgid "Remove trigger"
 msgstr "Удалить триггер"
@@ -19270,6 +19300,9 @@ msgstr "таблица с"
 msgid "Tabs"
 msgstr "Вкладки"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale не подключён на этом устройстве."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Справочник тем Tailwind v4"
 
@@ -21392,6 +21425,9 @@ msgstr "Используйте Paradev на телефоне с Pro."
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Используйте тарифы агентов и API-ключи, которые у вас уже есть. Запросы к моделям идут напрямую к вашему провайдеру."
 
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Используйте полное имя компьютера, которое заканчивается на .ts.net."
+
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Используйте десктопное приложение, чтобы запускать параллельных кодовых агентов."
 
@@ -21958,8 +21994,8 @@ msgstr "Когда купленных ГБ-часов меньше"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "Когда остаётся меньше {topupThreshold} ГБ-часов, пополнить на {topupPrice} ({topupGbHours} ГБ-часов)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Если выключено, ничто извне не может получить доступ к файлам и инструментам на этом устройстве. Отсюда по-прежнему можно подключаться к удалённым песочницам. <0>Подробнее<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Если выключено, ничто не может получить доступ к файлам и инструментам на этом устройстве через реле. Отсюда по-прежнему можно подключаться к удалённым песочницам. <0>Подробнее<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Куда ведут значки обнаруженных портов в боковой панели при клике."
@@ -22587,6 +22623,9 @@ msgstr "Ваша организация устанавливает этот пл
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Ваша организация достигла лимита использования облака. Эта рабочая область остановится через несколько минут, если лимит не увеличить."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Другие ваши устройства подключаются к этому напрямую, без реле. На обоих должны быть один и тот же вход в Tailscale и одна и та же организация Paradev."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Ваши собственные учётные записи. Интеграции вашей организации дают Paradev доступ к её инструментам; подключив свои, вы увидите работу, которую Paradev делает для вас, под своим именем."

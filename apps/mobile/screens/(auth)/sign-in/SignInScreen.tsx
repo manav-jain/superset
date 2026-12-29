@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { BRAND } from "@superset/shared/brand";
 import { COMPANY } from "@superset/shared/constants";
 import * as AppleAuthentication from "expo-apple-authentication";
+import Constants from "expo-constants";
 import * as Crypto from "expo-crypto";
 import { useState } from "react";
 import { Image, View } from "react-native";
@@ -100,11 +101,13 @@ export function SignInScreen() {
 			</View>
 
 			<View className="w-full items-center gap-3">
-				<SocialButton
-					provider="apple"
-					onPress={handleAppleSignIn}
-					className="w-4/5 max-w-sm"
-				/>
+				{Constants.expoConfig?.ios?.usesAppleSignIn && (
+					<SocialButton
+						provider="apple"
+						onPress={handleAppleSignIn}
+						className="w-4/5 max-w-sm"
+					/>
+				)}
 				<SocialButton
 					provider="github"
 					onPress={() => handleSignIn("github")}

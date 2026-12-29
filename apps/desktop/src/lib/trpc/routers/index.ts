@@ -30,6 +30,7 @@ import { createRingtoneRouter } from "./ringtone";
 import { createScreenshotsRouter } from "./screenshots";
 import { createSettingsRouter } from "./settings";
 import { createSystemRouter } from "./system";
+import { createTailnetRouter } from "./tailnet";
 import { createTerminalRouter } from "./terminal";
 import { createUiStateRouter } from "./ui-state";
 import { createViewerGithubRouter } from "./viewer-github";
@@ -59,6 +60,7 @@ export const createAppRouter = (getWindow: () => BrowserWindow | null) => {
 		plugins: createPluginsRouter(),
 		ports: createPortsRouter(),
 		portForwards: createPortForwardsRouter(),
+		tailnet: createTailnetRouter(),
 		resourceMetrics: createResourceMetricsRouter(),
 		menu: createMenuRouter(),
 		external: createExternalRouter(),

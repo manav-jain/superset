@@ -7,6 +7,7 @@ import { useOptimisticActions } from "renderer/routes/_authenticated/hooks/useOp
 interface HostHeaderProps {
 	name: string;
 	isOnline: boolean;
+	isOverTailscale: boolean;
 	machineId: string;
 	canRename: boolean;
 }
@@ -14,6 +15,7 @@ interface HostHeaderProps {
 export function HostHeader({
 	name,
 	isOnline,
+	isOverTailscale,
 	machineId,
 	canRename,
 }: HostHeaderProps) {
@@ -113,6 +115,11 @@ export function HostHeader({
 			</div>
 			<p className="text-sm text-muted-foreground mt-1">
 				{isOnline ? <Trans>Online</Trans> : <Trans>Offline</Trans>} ·{" "}
+				{isOnline && isOverTailscale && (
+					<>
+						<Trans>Direct over Tailscale</Trans> ·{" "}
+					</>
+				)}
 				<span className="font-mono">{machineId}</span>
 			</p>
 		</div>

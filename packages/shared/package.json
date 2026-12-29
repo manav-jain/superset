@@ -429,6 +429,10 @@
 			"types": "./src/rotating-log.ts",
 			"default": "./src/rotating-log.ts"
 		},
+		"./tailnet": {
+			"types": "./src/tailnet.ts",
+			"default": "./src/tailnet.ts"
+		},
 		"./host-routing": {
 			"types": "./src/host-routing.ts",
 			"default": "./src/host-routing.ts"

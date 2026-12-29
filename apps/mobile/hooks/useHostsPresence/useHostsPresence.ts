@@ -9,6 +9,7 @@ import {
 	getRelayUrl,
 	primeRelayUrl,
 } from "@/lib/host/client";
+import { refreshDirectRoutes } from "@/lib/host/direct-routes";
 import {
 	getPresenceStatus,
 	type HostPresenceStatus,
@@ -125,7 +126,28 @@ function readRelayUrl(): string | undefined {
 	}
 }
 
+/** Asks Tailscale and the relay together; a computer on either is online. */
 async function loadPresence(
+	relayUrl: string | undefined,
+	routingKeys: string[],
+	signal: AbortSignal,
+): Promise<Map<string, HostPresence>> {
+	const [direct, relayed] = await Promise.all([
+		refreshDirectRoutes(),
+		loadRelayPresence(relayUrl, routingKeys, signal).catch(
+			(error: unknown) => ({ error }),
+		),
+	]);
+	if (!(relayed instanceof Map) && direct.size === 0) throw relayed.error;
+	const presence =
+		relayed instanceof Map ? relayed : new Map<string, HostPresence>();
+	for (const machineId of direct) {
+		presence.set(machineId, { online: true, lastSeenAt: null });
+	}
+	return presence;
+}
+
+async function loadRelayPresence(
 	relayUrl: string | undefined,
 	routingKeys: string[],
 	signal: AbortSignal,

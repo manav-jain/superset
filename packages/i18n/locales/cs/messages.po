@@ -1991,6 +1991,9 @@ msgstr "Přidat {localizedName}?"
 msgid "Add a comment…"
 msgstr "Přidat komentář…"
 
+msgid "Add a computer"
+msgstr "Přidat počítač"
+
 msgid "Add a description"
 msgstr "Přidat popis"
 
@@ -2596,6 +2599,9 @@ msgstr "Povolit"
 
 msgid "Allow access through the relay"
 msgstr "Povolte přístup přes relay"
+
+msgid "Allow direct access over Tailscale"
+msgstr "Povolit přímý přístup přes Tailscale"
 
 msgid "Allow for session"
 msgstr "Povolit pro relaci"
@@ -5204,6 +5210,9 @@ msgstr "Připojte tento počítač"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Připojte se, abyste s pull requesty pracovali sami za sebe, ne jako pracovní prostor."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Připojení bez relé, když jsou toto zařízení i počítač v síti Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Připojte svůj účet {pluginLabel} a pak tuto stránku znovu načtěte."
 
@@ -5750,6 +5759,9 @@ msgstr "Nepodařilo se opustit frontu"
 
 msgid "Could not list directory"
 msgstr "Nepodařilo se vypsat adresář"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "Na adrese Tailscale nelze naslouchat. Možná ji používá jiná kopie aplikace."
 
 msgid "Could not load"
 msgstr "Nepodařilo se načíst"
@@ -7215,6 +7227,9 @@ msgstr "Přímé zprávy"
 msgid "Direct mode"
 msgstr "Přímý režim"
 
+msgid "Direct over Tailscale"
+msgstr "Přímo přes Tailscale"
+
 msgid "Directory"
 msgstr "Adresář"
 
@@ -7887,6 +7902,9 @@ msgstr "Zadejte celé číslo"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Zadejte celé číslo od {minHours} do {maxHours} GB-hodin."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Zadejte adresu uvedenou na daném počítači v části Nastavení → Vzdálený přístup."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Až o to OpenAI požádá, zadejte tento kód:"
@@ -13165,6 +13183,9 @@ msgstr "Ne tvrzení pro rok 2026"
 msgid "Not a member of this organization"
 msgstr "Nejste členem této organizace"
 
+msgid "Not a Tailscale address"
+msgstr "Toto není adresa Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Nejste přihlášeni. Přihlaste se prosím."
 
@@ -13221,6 +13242,9 @@ msgstr "Není v této verzi"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Na vašem počítači ne. Agenti volají své poskytovatele přímo a ti vám účtují u sebe. V cloudových pracovních prostorech se vaše klíče nikdy nedostanou do sandboxu. {companyName} přidá vaše přihlášení k odchozím požadavkům."
+
+msgid "Not reachable"
+msgstr "Nedostupné"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Zatím nepřicházejí žádné události: Microsoft Graph odmítl odběry oznámení. Zkontrolujte souhlas administrátora a schválení chráněného API, pak se připojte znovu."
@@ -15598,6 +15622,9 @@ msgstr "Limity využití"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Dosáhněte na tento Mac odkudkoli přes Paradev relay nebo spusťte cloudové pracovní prostory. Připojte se z libovolného klienta."
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "Dostupné na <0>{address}</0>"
+
 msgid "Reached"
 msgstr "Dosaženo"
 
@@ -16086,6 +16113,9 @@ msgstr "odebrat agenta"
 
 msgid "remove the PR link"
 msgstr "odebrat propojení s PR"
+
+msgid "Remove this address?"
+msgstr "Odebrat tuto adresu?"
 
 msgid "Remove trigger"
 msgstr "Odebrat spouštěč"
@@ -19270,6 +19300,9 @@ msgstr "tabulka s"
 msgid "Tabs"
 msgstr "Karty"
 
+msgid "Tailscale is not connected on this device."
+msgstr "Tailscale není na tomto zařízení připojen."
+
 msgid "Tailwind v4 theme reference"
 msgstr "Reference motivu Tailwind v4"
 
@@ -21392,6 +21425,9 @@ msgstr "Používejte Paradev na telefonu s Pro."
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Používejte tarify agentů a API klíče, které už máte. Volání modelů jdou přímo k vašemu poskytovateli."
 
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Použijte celý název počítače, který končí na .ts.net."
+
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Pro spouštění paralelních kódovacích agentů použijte desktopovou aplikaci."
 
@@ -21958,8 +21994,8 @@ msgstr "Když koupené GB-hodiny klesnou pod"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "Když zbývá méně než {topupThreshold} GB-hodin, dobít {topupPrice} ({topupGbHours} GB-hodin)."
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "Když je vypnuto, nic jiného se nedostane k souborům a nástrojům na tomto zařízení. Odsud se stále můžete připojovat ke vzdáleným sandboxům. <0>Zjistit více<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "Když je vypnuto, nic se přes relay nedostane k souborům a nástrojům na tomto zařízení. Odsud se stále můžete připojovat ke vzdáleným sandboxům. <0>Zjistit více<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Kam vedou odznaky rozpoznaných portů v postranním panelu po kliknutí."
@@ -22587,6 +22623,9 @@ msgstr "Vaše organizace pro vás instaluje tento plugin. Můžete jej zakázat,
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Vaše organizace dosáhla limitu využití cloudu. Tento pracovní prostor se za několik minut zastaví, pokud limit nezvýšíte."
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "Vaše ostatní zařízení se připojují přímo k tomuto, bez relay. Obě musí používat stejné přihlášení k Tailscale a stejnou organizaci v Paradev."
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "Vaše vlastní účty. Integrace vaší organizace umožňují Paradevu přístup k jejím nástrojům; když připojíte své účty, práce, kterou pro vás Paradev udělá, se zobrazí pod vaším jménem."

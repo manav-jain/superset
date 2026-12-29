@@ -63,6 +63,24 @@ superset hosts list --org <id|slug|name>
 superset status --org <id|slug|name>
 ```
 
+## Connect Two Desktops Directly over Tailscale
+
+If both computers run the desktop app and Tailscale, they can talk to each other without the relay.
+
+1. Sign both computers in to Tailscale as the same user, and both desktop apps in to the same Paradev organization.
+2. On the computer to reach, open **Settings → Remote Access** and turn on **Allow direct access over Tailscale**. The relay toggle can stay off.
+3. On the other computer, open the **Workspaces** list. The host shows up within about 30 seconds. Its page in **Settings → Hosts** says **Direct over Tailscale**.
+
+The host listens on TCP port 47630, on its Tailscale address only. If your tailnet has access rules, allow that port. Each request still needs a signed-in user who has access to the host.
+
+When Tailscale drops, the app goes back to the relay if the host allows it. Computers owned by another Tailscale user, tagged machines, and hosts started with the CLI use the relay.
+
+### From an iPhone or iPad
+
+1. Sign the phone in to the Tailscale app as the same user, and turn on **Allow direct access over Tailscale** on the computer.
+2. In the mobile app, open **Settings → Hosts → Add a computer** and enter the `.ts.net` address shown under that toggle. This needs MagicDNS, which Tailscale turns on by default.
+3. The address says **Connected** when the phone reaches the computer. Otherwise the app uses the relay.
+
 ## Set Up a Host Over SSH
 
 In the desktop app, open **Settings → Hosts** and choose **Set up a host over SSH**. Enter the SSH destination (`user@box` or a Host alias). The dialog runs [`superset hosts add`](/cli/cli-reference) in an embedded terminal, so password, host-key, and install prompts work as in any terminal. When it finishes, the new host appears in the list. If it fails, edit the destination and retry.

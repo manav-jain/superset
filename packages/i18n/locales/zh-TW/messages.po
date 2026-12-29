@@ -1991,6 +1991,9 @@ msgstr "要新增「{localizedName}」嗎？"
 msgid "Add a comment…"
 msgstr "新增留言…"
 
+msgid "Add a computer"
+msgstr "新增電腦"
+
 msgid "Add a description"
 msgstr "新增說明"
 
@@ -2596,6 +2599,9 @@ msgstr "允許"
 
 msgid "Allow access through the relay"
 msgstr "允許通過中繼存取"
+
+msgid "Allow direct access over Tailscale"
+msgstr "允許透過 Tailscale 直接存取"
 
 msgid "Allow for session"
 msgstr "本次會話內允許"
@@ -5204,6 +5210,9 @@ msgstr "連線至這台電腦"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "連接後，將以你自己的身分而非工作區的身分處理拉取請求。"
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "當此裝置和電腦都在 Tailscale 上時，無需中繼即可連線。"
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "連線你的 {pluginLabel} 帳戶，然後重新載入此頁面。"
 
@@ -5750,6 +5759,9 @@ msgstr "無法移出佇列"
 
 msgid "Could not list directory"
 msgstr "無法列出目錄"
+
+msgid "Could not listen on the Tailscale address. Another copy of the app may be using it."
+msgstr "無法在 Tailscale 位址上監聽。應用程式的另一個副本可能正在使用它。"
 
 msgid "Could not load"
 msgstr "無法載入"
@@ -7215,6 +7227,9 @@ msgstr "私訊"
 msgid "Direct mode"
 msgstr "直接模式"
 
+msgid "Direct over Tailscale"
+msgstr "透過 Tailscale 直接連線"
+
 msgid "Directory"
 msgstr "目錄"
 
@@ -7887,6 +7902,9 @@ msgstr "輸入整數"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "請輸入 {minHours} 到 {maxHours} 之間的整數 GB 小時。"
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "輸入該電腦上「設定 → 遠端存取」中顯示的位址。"
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "OpenAI 要求時輸入此代碼："
@@ -13165,6 +13183,9 @@ msgstr "不是2026年的主張"
 msgid "Not a member of this organization"
 msgstr "不是此組織的成員"
 
+msgid "Not a Tailscale address"
+msgstr "不是 Tailscale 位址"
+
 msgid "Not authenticated. Please sign in."
 msgstr "未通過身份驗證。請登入。"
 
@@ -13221,6 +13242,9 @@ msgstr "不在此版本中"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "在你的機器上不會。代理程式直接呼叫各自的供應商，並由供應商向你計費。在雲端工作區中，你的金鑰永遠不會進入沙箱，{companyName} 會把你的登入憑證加到送出的請求中。"
+
+msgid "Not reachable"
+msgstr "無法連線"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "尚未接收到事件：Microsoft Graph拒絕了通知訂閱。請檢查應用的管理員同意和受保護API的審批，然後重新連線。"
@@ -15598,6 +15622,9 @@ msgstr "用量限制"
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "通過Paradev中繼從任何地方連上這臺Mac，或啟動雲端工作區。可從任意客戶端連線。"
 
+msgid "Reachable at <0>{address}</0>"
+msgstr "可透過 <0>{address}</0> 存取"
+
 msgid "Reached"
 msgstr "已達到"
 
@@ -16086,6 +16113,9 @@ msgstr "移除代理程式"
 
 msgid "remove the PR link"
 msgstr "移除PR連結"
+
+msgid "Remove this address?"
+msgstr "移除此位址？"
 
 msgid "Remove trigger"
 msgstr "移除觸發條件"
@@ -19270,6 +19300,9 @@ msgstr "表格，包含"
 msgid "Tabs"
 msgstr "分頁"
 
+msgid "Tailscale is not connected on this device."
+msgstr "此裝置上的 Tailscale 未連線。"
+
 msgid "Tailwind v4 theme reference"
 msgstr "Tailwind v4主題參考"
 
@@ -21392,6 +21425,9 @@ msgstr "透過 Pro 在手機上使用 Paradev。"
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "使用你已有的代理程式方案和 API 金鑰。模型呼叫直接送到你的服務商。"
 
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "請使用電腦的完整名稱，以 .ts.net 結尾。"
+
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "使用桌面應用程式開始並行執行編碼代理程式。"
 
@@ -21958,8 +21994,8 @@ msgstr "當購買的 GB 小時低於"
 msgid "When fewer than {topupThreshold} GB-hours remain, add {topupPrice} ({topupGbHours} GB-hours)."
 msgstr "剩餘不足 {topupThreshold} GB 小時時，加值 {topupPrice}（{topupGbHours} GB 小時）。"
 
-msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
-msgstr "關閉後，任何其他來源都無法存取此裝置上的檔案和工具。你仍可從這裡連線到遠端沙箱。<0>瞭解更多<1/></0>"
+msgid "When off, nothing can reach the files and tools on this device through the relay. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
+msgstr "關閉後，任何來源都無法透過中繼存取此裝置上的檔案和工具。你仍可從這裡連線到遠端沙箱。<0>瞭解更多<1/></0>"
 
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "點選側邊欄中檢測到的埠標記時開啟的位置。"
@@ -22587,6 +22623,9 @@ msgstr "你的組織為你安裝了此外掛。你可以停用它，但不能移
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "你的組織已達到雲端用量上限。除非提高上限，此工作區將在幾分鐘後停止。"
+
+msgid "Your other devices connect straight to this one, without the relay. Both must use the same Tailscale login and the same Paradev organization."
+msgstr "你的其他裝置會直接連線到此裝置，不經過中繼。兩台裝置必須使用相同的 Tailscale 登入帳號和相同的 Paradev 組織。"
 
 msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
 msgstr "你自己的帳戶。組織的整合讓 Paradev 存取其工具；連結你自己的帳戶後，Paradev 為你完成的工作會以你的名義顯示。"
