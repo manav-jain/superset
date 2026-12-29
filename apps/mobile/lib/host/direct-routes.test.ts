@@ -20,13 +20,19 @@ const {
 const MAC = "mac.example.ts.net";
 const realFetch = globalThis.fetch;
 let online = true;
+let failures = 0;
 
 beforeEach(() => {
 	online = true;
+	failures = 0;
 	useDirectRoutesStore.setState({ addresses: [], reachable: {} });
 	globalThis.fetch = (async (url: string) => {
 		if (!online || url !== `http://${MAC}:47630/health`) {
 			throw new Error("unreachable");
+		}
+		if (failures > 0) {
+			failures--;
+			throw new Error("timed out");
 		}
 		return Response.json({ machineId: "machine-1" });
 	}) as unknown as typeof fetch;
@@ -58,6 +64,25 @@ describe("parseTailnetAddress", () => {
 });
 
 describe("direct routes", () => {
+	it("finds a computer that answers only the second probe", async () => {
+		addDirectAddress(MAC);
+		failures = 1;
+		expect(await refreshDirectRoutes()).toEqual(new Set(["machine-1"]));
+	});
+
+	it("keeps the route through one silent round and drops it on the next", async () => {
+		addDirectAddress(MAC);
+		await refreshDirectRoutes();
+		online = false;
+		expect(await refreshDirectRoutes()).toEqual(new Set(["machine-1"]));
+		expect(await refreshDirectRoutes()).toEqual(new Set());
+
+		online = true;
+		await refreshDirectRoutes();
+		online = false;
+		expect(await refreshDirectRoutes()).toEqual(new Set(["machine-1"]));
+	});
+
 	it("goes direct only while the computer answers", async () => {
 		addDirectAddress(MAC);
 		addDirectAddress("asleep.example.ts.net");
@@ -66,6 +91,7 @@ describe("direct routes", () => {
 		expect(directBaseUrl("machine-2")).toBeNull();
 
 		online = false;
+		await refreshDirectRoutes();
 		await refreshDirectRoutes();
 		expect(directBaseUrl("machine-1")).toBeNull();
 	});

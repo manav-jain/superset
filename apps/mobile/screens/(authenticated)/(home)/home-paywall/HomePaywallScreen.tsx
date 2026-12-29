@@ -85,6 +85,16 @@ export function HomePaywallScreen() {
 						<Trans>Upgrade on {COMPANY.DOMAIN}</Trans>
 					</Text>
 				</Button>
+				<Button
+					size="lg"
+					variant="outline"
+					className="w-4/5 max-w-sm"
+					onPress={() => router.push("/(authenticated)/settings/hosts")}
+				>
+					<Text>
+						<Trans>Direct over Tailscale</Trans>
+					</Text>
+				</Button>
 			</View>
 		</>
 	);

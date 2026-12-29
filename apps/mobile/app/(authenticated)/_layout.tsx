@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { Redirect, Stack, usePathname } from "expo-router";
 import { View } from "react-native";
+import { useNeedsPlan } from "@/hooks/useNeedsPlan";
 import { usePrimeRelayUrl } from "@/hooks/usePrimeRelayUrl";
 import { useRealtimeNudges } from "@/hooks/useRealtimeNudges";
-import { useSession } from "@/lib/auth/client";
 import { glassHeaderOptions, sheetDetents } from "@/lib/navigation";
 import { VoiceLayer } from "@/screens/(authenticated)/voice/VoiceLayer";
 
@@ -25,7 +25,7 @@ export default function AuthenticatedLayout() {
 	useRealtimeNudges();
 
 	const { t } = useLingui();
-	const { data: session } = useSession();
+	const unpaid = useNeedsPlan();
 	const pathname = usePathname();
 
 	// Unpaid sessions may only see home (which renders the paywall) and
@@ -33,7 +33,6 @@ export default function AuthenticatedLayout() {
 	// deletion to stay reachable behind a gate, and settings is the only route
 	// to all three. Leaving it out sealed unpaid accounts in: it mounted and
 	// was redirected away in the same frame.
-	const unpaid = !!session && !session.session.plan;
 	if (unpaid && pathname !== "/" && !pathname.startsWith("/settings")) {
 		return <Redirect href="/(authenticated)/(home)" />;
 	}
