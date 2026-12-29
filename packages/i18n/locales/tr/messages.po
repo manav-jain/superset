@@ -1991,6 +1991,9 @@ msgstr "{localizedName} eklensin mi?"
 msgid "Add a comment…"
 msgstr "Yorum ekle…"
 
+msgid "Add a computer"
+msgstr "Bilgisayar ekle"
+
 msgid "Add a description"
 msgstr "Açıklama ekle"
 
@@ -5204,6 +5207,9 @@ msgstr "Bu bilgisayarı bağlayın"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Pull request'lerde çalışma alanı yerine kendi adınıza işlem yapmak için bağlanın."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Bu cihaz ve bilgisayar Tailscale üzerindeyken relay olmadan bağlanın."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "{pluginLabel} hesabınızı bağlayın, ardından bu sayfayı yeniden yükleyin."
 
@@ -7215,6 +7221,9 @@ msgstr "Doğrudan mesajlar"
 msgid "Direct mode"
 msgstr "Doğrudan mod"
 
+msgid "Direct over Tailscale"
+msgstr "Tailscale üzerinden doğrudan"
+
 msgid "Directory"
 msgstr "Dizin"
 
@@ -7887,6 +7896,9 @@ msgstr "Bir tam sayı girin"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "{minHours} ile {maxHours} GB-saat arasında tam sayı girin."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "O bilgisayarda Ayarlar → Uzaktan erişim altında gösterilen adresi girin."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "OpenAI istediğinde bu kodu girin:"
@@ -13165,6 +13177,9 @@ msgstr "2026 iddiası değil"
 msgid "Not a member of this organization"
 msgstr "Bu kuruluşun üyesi değilsiniz"
 
+msgid "Not a Tailscale address"
+msgstr "Bir Tailscale adresi değil"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Kimlik doğrulanmadı. Lütfen oturum açın."
 
@@ -13221,6 +13236,9 @@ msgstr "Bu sürümde yok"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Kendi makinenizde hayır. Ajanlar sağlayıcılarını doğrudan çağırır ve faturalandırma orada yapılır. Bulut çalışma alanlarında anahtarlarınız asla sandbox'a girmez. {companyName}, giden isteklere oturum bilgilerinizi ekler."
+
+msgid "Not reachable"
+msgstr "Erişilemiyor"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Henüz olay alınmıyor: Microsoft Graph bildirim aboneliklerini reddetti. Uygulamanın yönetici onayını ve korumalı API onayını kontrol edip yeniden bağlanın."
@@ -16086,6 +16104,9 @@ msgstr "ajanı kaldırma"
 
 msgid "remove the PR link"
 msgstr "PR bağlantısını kaldırma"
+
+msgid "Remove this address?"
+msgstr "Bu adres kaldırılsın mı?"
 
 msgid "Remove trigger"
 msgstr "Tetikleyiciyi kaldır"
@@ -21391,6 +21412,9 @@ msgstr "Pro ile Paradev’i telefonunuzda kullanın."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Elinizdeki ajan planlarını ve API anahtarlarını kullanın. Model çağrıları doğrudan sağlayıcınıza gider."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Bilgisayarın .ts.net ile biten tam adını kullanın."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Paralel kodlama ajanları çalıştırmaya başlamak için masaüstü uygulamasını kullanın."

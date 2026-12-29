@@ -1991,6 +1991,9 @@ msgstr "Add {localizedName}?"
 msgid "Add a comment…"
 msgstr "Add a comment…"
 
+msgid "Add a computer"
+msgstr "Add a computer"
+
 msgid "Add a description"
 msgstr "Add a description"
 
@@ -5204,6 +5207,9 @@ msgstr "Connect this computer"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Connect to act on pull requests as yourself instead of as the workspace."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Connect without the relay when this device and the computer are both on Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Connect your {pluginLabel} account, then reload this page."
 
@@ -7215,6 +7221,9 @@ msgstr "Direct messages"
 msgid "Direct mode"
 msgstr "Direct mode"
 
+msgid "Direct over Tailscale"
+msgstr "Direct over Tailscale"
+
 msgid "Directory"
 msgstr "Directory"
 
@@ -7887,6 +7896,9 @@ msgstr "Enter a whole number"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Enter a whole number from {minHours} to {maxHours} GB-hours."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Enter the address shown under Settings → Remote Access on that computer."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Enter this code when OpenAI asks for it:"
@@ -13165,6 +13177,9 @@ msgstr "Not a 2026 claim"
 msgid "Not a member of this organization"
 msgstr "Not a member of this organization"
 
+msgid "Not a Tailscale address"
+msgstr "Not a Tailscale address"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Not authenticated. Please sign in."
 
@@ -13221,6 +13236,9 @@ msgstr "Not on this version"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
+
+msgid "Not reachable"
+msgstr "Not reachable"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
@@ -16086,6 +16104,9 @@ msgstr "remove the agent"
 
 msgid "remove the PR link"
 msgstr "remove the PR link"
+
+msgid "Remove this address?"
+msgstr "Remove this address?"
 
 msgid "Remove trigger"
 msgstr "Remove trigger"
@@ -21391,6 +21412,9 @@ msgstr "Use Paradev on your phone with Pro."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Use the agent plans and API keys you already have. Model calls go straight to your provider."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Use the computer's full name, which ends in .ts.net."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Use the desktop app to start running parallel coding agents."

@@ -1991,6 +1991,9 @@ msgstr "要添加“{localizedName}”吗？"
 msgid "Add a comment…"
 msgstr "添加评论…"
 
+msgid "Add a computer"
+msgstr "添加计算机"
+
 msgid "Add a description"
 msgstr "添加描述"
 
@@ -5204,6 +5207,9 @@ msgstr "连接这台电脑"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "连接后，将以你自己的身份而非工作区的身份处理拉取请求。"
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "当此设备和计算机都在 Tailscale 上时，无需中继即可连接。"
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "连接你的 {pluginLabel} 账户，然后重新加载此页面。"
 
@@ -7215,6 +7221,9 @@ msgstr "私信"
 msgid "Direct mode"
 msgstr "直接模式"
 
+msgid "Direct over Tailscale"
+msgstr "通过 Tailscale 直连"
+
 msgid "Directory"
 msgstr "目录"
 
@@ -7887,6 +7896,9 @@ msgstr "输入整数"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "请输入 {minHours} 到 {maxHours} 之间的整数 GB 小时。"
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "输入该计算机上“设置 → 远程访问”中显示的地址。"
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "OpenAI 要求时输入此代码："
@@ -13165,6 +13177,9 @@ msgstr "不是2026年的主张"
 msgid "Not a member of this organization"
 msgstr "不是此组织的成员"
 
+msgid "Not a Tailscale address"
+msgstr "不是 Tailscale 地址"
+
 msgid "Not authenticated. Please sign in."
 msgstr "未通过身份验证。请登录。"
 
@@ -13221,6 +13236,9 @@ msgstr "不在此版本中"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "在你的机器上不会。智能体直接调用各自的提供商，并由提供商向你计费。在云工作区中，你的密钥永远不会进入沙箱，{companyName} 会把你的登录凭据添加到发出的请求中。"
+
+msgid "Not reachable"
+msgstr "无法访问"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "尚未接收到事件：Microsoft Graph拒绝了通知订阅。请检查应用的管理员同意和受保护API的审批，然后重新连接。"
@@ -16086,6 +16104,9 @@ msgstr "移除智能体"
 
 msgid "remove the PR link"
 msgstr "移除PR链接"
+
+msgid "Remove this address?"
+msgstr "移除此地址？"
 
 msgid "Remove trigger"
 msgstr "移除触发器"
@@ -21391,6 +21412,9 @@ msgstr "通过 Pro 在手机上使用 Paradev。"
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "使用你已有的智能体套餐和 API 密钥。模型调用直接发往你的服务商。"
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "请使用计算机的完整名称，以 .ts.net 结尾。"
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "使用桌面应用开始并行运行编码智能体。"

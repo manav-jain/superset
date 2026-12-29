@@ -7,7 +7,12 @@ import Foundation
 struct AgentActivityAttributes: ActivityAttributes {
 	/// The App Group both targets read and write. The Live Activity sandbox
 	/// has no network, so project icons arrive as files, never as URLs.
-	static let appGroup = "group.sh.superset.mobile"
+	/// Named after the app. The extension's bundle id adds one part to it.
+	static let appGroup: String = {
+		let parts = (Bundle.main.bundleIdentifier ?? "").split(separator: ".")
+		let isExtension = Bundle.main.bundleURL.pathExtension == "appex"
+		return "group." + parts.dropLast(isExtension ? 1 : 0).joined(separator: ".")
+	}()
 
 	struct AgentRow: Codable, Hashable, Identifiable {
 		/// Terminal id. Identity for ForEach, and the tab the link selects.

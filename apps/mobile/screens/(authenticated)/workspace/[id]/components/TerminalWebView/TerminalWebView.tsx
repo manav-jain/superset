@@ -1,4 +1,3 @@
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect } from "expo-router";
 import {
@@ -14,7 +13,8 @@ import { AppState } from "react-native";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import { withUniwind } from "uniwind";
 import { useOpenLink } from "@/hooks/useOpenLink";
-import { getHostAuthToken, getRelayUrl } from "@/lib/host/client";
+import { getHostAuthToken } from "@/lib/host/client";
+import { hostServiceUrl } from "@/lib/host-service/client";
 import { ensureSandboxAccess, isSandboxHost } from "@/lib/sandbox-access";
 import {
 	readWarmTerminal,
@@ -183,12 +183,8 @@ export const TerminalWebView = forwardRef<
 				return `${access.url.replace(/^http/, "ws")}${path}?${query.join("&")}`;
 			}
 			query.push(`token=${encodeURIComponent(await getHostAuthToken())}`);
-			const base = getRelayUrl().replace(/^http/, "ws");
-			const routingKey = buildHostRoutingKey(
-				host.organizationId,
-				host.machineId,
-			);
-			return `${base}/hosts/${routingKey}${path}?${query.join("&")}`;
+			const base = hostServiceUrl(host.organizationId, host.machineId);
+			return `${base.replace(/^http/, "ws")}${path}?${query.join("&")}`;
 		},
 		[host.machineId, host.organizationId, workspaceId],
 	);

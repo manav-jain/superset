@@ -1991,6 +1991,9 @@ msgstr "Tambahkan {localizedName}?"
 msgid "Add a comment…"
 msgstr "Tambahkan komentar…"
 
+msgid "Add a computer"
+msgstr "Tambahkan komputer"
+
 msgid "Add a description"
 msgstr "Tambahkan deskripsi"
 
@@ -5204,6 +5207,9 @@ msgstr "Hubungkan komputer ini"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Hubungkan untuk bertindak pada pull request sebagai diri Anda, bukan sebagai workspace."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Terhubung tanpa relay saat perangkat ini dan komputer sama-sama berada di Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Hubungkan akun {pluginLabel} Anda, lalu muat ulang halaman ini."
 
@@ -7215,6 +7221,9 @@ msgstr "Pesan langsung"
 msgid "Direct mode"
 msgstr "Mode langsung"
 
+msgid "Direct over Tailscale"
+msgstr "Langsung melalui Tailscale"
+
 msgid "Directory"
 msgstr "Direktori"
 
@@ -7887,6 +7896,9 @@ msgstr "Masukkan bilangan bulat"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Masukkan bilangan bulat dari {minHours} sampai {maxHours} GB-jam."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Masukkan alamat yang ditampilkan di Pengaturan → Akses Jarak Jauh pada komputer tersebut."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Masukkan kode ini saat OpenAI memintanya:"
@@ -13165,6 +13177,9 @@ msgstr "Bukan klaim 2026"
 msgid "Not a member of this organization"
 msgstr "Bukan anggota organisasi ini"
 
+msgid "Not a Tailscale address"
+msgstr "Bukan alamat Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Belum terautentikasi. Silakan masuk."
 
@@ -13221,6 +13236,9 @@ msgstr "Tidak ada di versi ini"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Tidak di mesin Anda. Agen memanggil penyedianya secara langsung dan menagih Anda di sana. Di workspace cloud, kunci Anda tidak pernah masuk ke sandbox. {companyName} menambahkan info masuk Anda ke permintaan keluar."
+
+msgid "Not reachable"
+msgstr "Tidak dapat dijangkau"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Belum menerima event: Microsoft Graph menolak langganan notifikasi. Periksa persetujuan admin aplikasi dan persetujuan protected API, lalu hubungkan ulang."
@@ -16086,6 +16104,9 @@ msgstr "menghapus agen"
 
 msgid "remove the PR link"
 msgstr "menghapus tautan PR"
+
+msgid "Remove this address?"
+msgstr "Hapus alamat ini?"
 
 msgid "Remove trigger"
 msgstr "Hapus pemicu"
@@ -21391,6 +21412,9 @@ msgstr "Gunakan Paradev di ponsel dengan Pro."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Gunakan paket agen dan kunci API yang sudah Anda punya. Panggilan model langsung ke penyedia Anda."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Gunakan nama lengkap komputer, yang berakhiran .ts.net."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Pakai aplikasi desktop untuk mulai menjalankan agen coding paralel."

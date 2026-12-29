@@ -1991,6 +1991,9 @@ msgstr "Добавить {localizedName}?"
 msgid "Add a comment…"
 msgstr "Добавьте комментарий…"
 
+msgid "Add a computer"
+msgstr "Добавить компьютер"
+
 msgid "Add a description"
 msgstr "Добавить описание"
 
@@ -5204,6 +5207,9 @@ msgstr "Подключите этот компьютер"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Подключитесь, чтобы работать с пул-реквестами от своего имени, а не от имени рабочей области."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Подключение без ретранслятора, когда это устройство и компьютер находятся в сети Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Подключите аккаунт {pluginLabel}, затем перезагрузите эту страницу."
 
@@ -7215,6 +7221,9 @@ msgstr "Личные сообщения"
 msgid "Direct mode"
 msgstr "Прямой режим"
 
+msgid "Direct over Tailscale"
+msgstr "Напрямую через Tailscale"
+
 msgid "Directory"
 msgstr "Папка"
 
@@ -7887,6 +7896,9 @@ msgstr "Введите целое число"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Введите целое число от {minHours} до {maxHours} ГБ-часов."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Введите адрес, указанный на этом компьютере в разделе Настройки → Удалённый доступ."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Введите этот код, когда OpenAI попросит:"
@@ -13165,6 +13177,9 @@ msgstr "Не про 2026 год"
 msgid "Not a member of this organization"
 msgstr "Не участник этой организации"
 
+msgid "Not a Tailscale address"
+msgstr "Это не адрес Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Не выполнен вход. Войдите в аккаунт."
 
@@ -13221,6 +13236,9 @@ msgstr "Нет в этой версии"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Не на вашей машине. Агенты обращаются к своим провайдерам напрямую, и оплата идёт там. В облачных рабочих областях ваши ключи никогда не попадают в песочницу. {companyName} добавляет ваш вход к исходящим запросам."
+
+msgid "Not reachable"
+msgstr "Недоступен"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "События пока не приходят: Microsoft Graph отклонил подписки на уведомления. Проверьте согласие администратора и одобрение защищённого API, затем переподключитесь."
@@ -16086,6 +16104,9 @@ msgstr "удалить агента"
 
 msgid "remove the PR link"
 msgstr "отвязать PR"
+
+msgid "Remove this address?"
+msgstr "Удалить этот адрес?"
 
 msgid "Remove trigger"
 msgstr "Удалить триггер"
@@ -21391,6 +21412,9 @@ msgstr "Используйте Paradev на телефоне с Pro."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Используйте тарифы агентов и API-ключи, которые у вас уже есть. Запросы к моделям идут напрямую к вашему провайдеру."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Используйте полное имя компьютера, которое заканчивается на .ts.net."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Используйте десктопное приложение, чтобы запускать параллельных кодовых агентов."

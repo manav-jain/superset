@@ -12,6 +12,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { openUrl } from "@/lib/open-url";
 import { HostStatusDot } from "@/screens/(authenticated)/components/HostStatusDot";
 import { ListRow } from "@/screens/(authenticated)/components/ListRow";
+import { TailscaleSection } from "./components/TailscaleSection";
 
 export function HostsSettingsScreen() {
 	const { t } = useLingui();
@@ -79,6 +80,7 @@ export function HostsSettingsScreen() {
 						isLast={index === hostRows.length - 1}
 					/>
 				))}
+				<TailscaleSection />
 			</SafeAreaView>
 		</ScrollView>
 	);

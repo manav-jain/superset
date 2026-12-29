@@ -1991,6 +1991,9 @@ msgstr "Aggiungere {localizedName}?"
 msgid "Add a comment…"
 msgstr "Aggiungi un commento…"
 
+msgid "Add a computer"
+msgstr "Aggiungi un computer"
+
 msgid "Add a description"
 msgstr "Aggiungi una descrizione"
 
@@ -5204,6 +5207,9 @@ msgstr "Collega questo computer"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Collegati per agire sulle pull request a tuo nome invece che come workspace."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Connettiti senza relay quando questo dispositivo e il computer sono entrambi su Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Collega il tuo account {pluginLabel}, poi ricarica questa pagina."
 
@@ -7215,6 +7221,9 @@ msgstr "Messaggi diretti"
 msgid "Direct mode"
 msgstr "Modalità diretta"
 
+msgid "Direct over Tailscale"
+msgstr "Diretto tramite Tailscale"
+
 msgid "Directory"
 msgstr "Directory"
 
@@ -7887,6 +7896,9 @@ msgstr "Inserisci un numero intero"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Inserisci un numero intero da {minHours} a {maxHours} GB-ore."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Inserisci l'indirizzo mostrato in Impostazioni → Accesso remoto su quel computer."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Inserisci questo codice quando OpenAI lo chiede:"
@@ -13165,6 +13177,9 @@ msgstr "Non una previsione per il 2026"
 msgid "Not a member of this organization"
 msgstr "Non sei membro di questa organizzazione"
 
+msgid "Not a Tailscale address"
+msgstr "Non è un indirizzo Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Non autenticato. Effettua l'accesso."
 
@@ -13221,6 +13236,9 @@ msgstr "Non presente in questa versione"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Non sulla tua macchina. Gli agenti chiamano direttamente i loro provider, che ti addebitano i costi. Nei workspace cloud, le tue chiavi non entrano mai nella sandbox. {companyName} aggiunge il tuo accesso alle richieste in uscita."
+
+msgid "Not reachable"
+msgstr "Non raggiungibile"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Non stai ancora ricevendo eventi: Microsoft Graph ha rifiutato le sottoscrizioni alle notifiche. Controlla il consenso amministrativo dell'app e l'approvazione delle API protette, poi ricollegati."
@@ -16086,6 +16104,9 @@ msgstr "rimuovere l'agente"
 
 msgid "remove the PR link"
 msgstr "rimuovere il link alla PR"
+
+msgid "Remove this address?"
+msgstr "Rimuovere questo indirizzo?"
 
 msgid "Remove trigger"
 msgstr "Rimuovi trigger"
@@ -21391,6 +21412,9 @@ msgstr "Usa Paradev sul telefono con Pro."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Usa i piani degli agenti e le chiavi API che hai già. Le chiamate ai modelli vanno dritte al tuo provider."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Usa il nome completo del computer, che termina con .ts.net."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Usa l'app desktop per iniziare a eseguire agenti di programmazione in parallelo."

@@ -22,6 +22,8 @@ export const posthogConfig = {
  */
 export const posthog = new PostHog(posthogConfig.apiKey, {
 	host: posthogConfig.host,
+	// A personal build has no project of its own to report to.
+	disabled: posthogConfig.apiKey === "disabled",
 	enableSessionReplay: posthogConfig.options.enableSessionReplay,
 	sessionReplayConfig: posthogConfig.options.sessionReplayConfig,
 	// The provider only defaults this on when it builds the client itself.

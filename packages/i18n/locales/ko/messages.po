@@ -1991,6 +1991,9 @@ msgstr "{localizedName}을(를) 추가하시겠습니까?"
 msgid "Add a comment…"
 msgstr "댓글 추가…"
 
+msgid "Add a computer"
+msgstr "컴퓨터 추가"
+
 msgid "Add a description"
 msgstr "설명 추가"
 
@@ -5204,6 +5207,9 @@ msgstr "이 컴퓨터에 연결"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "연결하면 워크스페이스가 아닌 본인 계정으로 풀 리퀘스트를 처리할 수 있습니다."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "이 기기와 컴퓨터가 모두 Tailscale에 있을 때 릴레이 없이 연결합니다."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "{pluginLabel} 계정을 연결한 다음 이 페이지를 새로 고치세요."
 
@@ -7215,6 +7221,9 @@ msgstr "다이렉트 메시지"
 msgid "Direct mode"
 msgstr "다이렉트 모드"
 
+msgid "Direct over Tailscale"
+msgstr "Tailscale로 직접 연결"
+
 msgid "Directory"
 msgstr "디렉터리"
 
@@ -7887,6 +7896,9 @@ msgstr "정수 입력"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "{minHours}에서 {maxHours} GB 시간 사이의 정수를 입력하세요."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "해당 컴퓨터의 설정 → 원격 액세스에 표시된 주소를 입력하세요."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "OpenAI가 요청하면 이 코드를 입력하세요:"
@@ -13165,6 +13177,9 @@ msgstr "2026년에 대한 전망은 아님"
 msgid "Not a member of this organization"
 msgstr "이 조직의 멤버가 아닙니다"
 
+msgid "Not a Tailscale address"
+msgstr "Tailscale 주소가 아닙니다"
+
 msgid "Not authenticated. Please sign in."
 msgstr "인증되지 않았습니다. 로그인해 주세요."
 
@@ -13221,6 +13236,9 @@ msgstr "이 버전에는 없음"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "내 컴퓨터에서는 하지 않습니다. 에이전트가 각 제공업체를 직접 호출하고 요금도 그쪽에서 청구됩니다. 클라우드 워크스페이스에서는 키가 샌드박스에 들어가지 않으며, {companyName}가 나가는 요청에 로그인 정보를 추가합니다."
+
+msgid "Not reachable"
+msgstr "연결할 수 없음"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "아직 이벤트를 받지 못하고 있습니다. Microsoft Graph가 알림 구독을 거부했습니다. 앱의 관리자 동의와 보호된 API 승인을 확인한 뒤 다시 연결하세요."
@@ -16086,6 +16104,9 @@ msgstr "에이전트를 제거할"
 
 msgid "remove the PR link"
 msgstr "PR 링크를 제거할"
+
+msgid "Remove this address?"
+msgstr "이 주소를 제거할까요?"
 
 msgid "Remove trigger"
 msgstr "트리거 제거"
@@ -21391,6 +21412,9 @@ msgstr "Pro로 휴대폰에서 Paradev를 사용하세요."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "이미 가진 에이전트 플랜과 API 키를 사용하세요. 모델 호출은 제공업체로 바로 갑니다."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr ".ts.net으로 끝나는 컴퓨터의 전체 이름을 사용하세요."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "데스크톱 앱에서 병렬 코딩 에이전트를 실행하세요."

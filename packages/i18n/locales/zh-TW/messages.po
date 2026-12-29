@@ -1991,6 +1991,9 @@ msgstr "要新增「{localizedName}」嗎？"
 msgid "Add a comment…"
 msgstr "新增留言…"
 
+msgid "Add a computer"
+msgstr "新增電腦"
+
 msgid "Add a description"
 msgstr "新增說明"
 
@@ -5204,6 +5207,9 @@ msgstr "連線至這台電腦"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "連接後，將以你自己的身分而非工作區的身分處理拉取請求。"
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "當此裝置和電腦都在 Tailscale 上時，無需中繼即可連線。"
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "連線你的 {pluginLabel} 帳戶，然後重新載入此頁面。"
 
@@ -7215,6 +7221,9 @@ msgstr "私訊"
 msgid "Direct mode"
 msgstr "直接模式"
 
+msgid "Direct over Tailscale"
+msgstr "透過 Tailscale 直接連線"
+
 msgid "Directory"
 msgstr "目錄"
 
@@ -7887,6 +7896,9 @@ msgstr "輸入整數"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "請輸入 {minHours} 到 {maxHours} 之間的整數 GB 小時。"
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "輸入該電腦上「設定 → 遠端存取」中顯示的位址。"
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "OpenAI 要求時輸入此代碼："
@@ -13165,6 +13177,9 @@ msgstr "不是2026年的主張"
 msgid "Not a member of this organization"
 msgstr "不是此組織的成員"
 
+msgid "Not a Tailscale address"
+msgstr "不是 Tailscale 位址"
+
 msgid "Not authenticated. Please sign in."
 msgstr "未通過身份驗證。請登入。"
 
@@ -13221,6 +13236,9 @@ msgstr "不在此版本中"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "在你的機器上不會。代理程式直接呼叫各自的供應商，並由供應商向你計費。在雲端工作區中，你的金鑰永遠不會進入沙箱，{companyName} 會把你的登入憑證加到送出的請求中。"
+
+msgid "Not reachable"
+msgstr "無法連線"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "尚未接收到事件：Microsoft Graph拒絕了通知訂閱。請檢查應用的管理員同意和受保護API的審批，然後重新連線。"
@@ -16086,6 +16104,9 @@ msgstr "移除代理程式"
 
 msgid "remove the PR link"
 msgstr "移除PR連結"
+
+msgid "Remove this address?"
+msgstr "移除此位址？"
 
 msgid "Remove trigger"
 msgstr "移除觸發條件"
@@ -21391,6 +21412,9 @@ msgstr "透過 Pro 在手機上使用 Paradev。"
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "使用你已有的代理程式方案和 API 金鑰。模型呼叫直接送到你的服務商。"
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "請使用電腦的完整名稱，以 .ts.net 結尾。"
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "使用桌面應用程式開始並行執行編碼代理程式。"

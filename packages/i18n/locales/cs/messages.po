@@ -1991,6 +1991,9 @@ msgstr "Přidat {localizedName}?"
 msgid "Add a comment…"
 msgstr "Přidat komentář…"
 
+msgid "Add a computer"
+msgstr "Přidat počítač"
+
 msgid "Add a description"
 msgstr "Přidat popis"
 
@@ -5204,6 +5207,9 @@ msgstr "Připojte tento počítač"
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Připojte se, abyste s pull requesty pracovali sami za sebe, ne jako pracovní prostor."
 
+msgid "Connect without the relay when this device and the computer are both on Tailscale."
+msgstr "Připojení bez relé, když jsou toto zařízení i počítač v síti Tailscale."
+
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "Připojte svůj účet {pluginLabel} a pak tuto stránku znovu načtěte."
 
@@ -7215,6 +7221,9 @@ msgstr "Přímé zprávy"
 msgid "Direct mode"
 msgstr "Přímý režim"
 
+msgid "Direct over Tailscale"
+msgstr "Přímo přes Tailscale"
+
 msgid "Directory"
 msgstr "Adresář"
 
@@ -7887,6 +7896,9 @@ msgstr "Zadejte celé číslo"
 
 msgid "Enter a whole number from {minHours} to {maxHours} GB-hours."
 msgstr "Zadejte celé číslo od {minHours} do {maxHours} GB-hodin."
+
+msgid "Enter the address shown under Settings → Remote Access on that computer."
+msgstr "Zadejte adresu uvedenou na daném počítači v části Nastavení → Vzdálený přístup."
 
 msgid "Enter this code when OpenAI asks for it:"
 msgstr "Až o to OpenAI požádá, zadejte tento kód:"
@@ -13165,6 +13177,9 @@ msgstr "Ne tvrzení pro rok 2026"
 msgid "Not a member of this organization"
 msgstr "Nejste členem této organizace"
 
+msgid "Not a Tailscale address"
+msgstr "Toto není adresa Tailscale"
+
 msgid "Not authenticated. Please sign in."
 msgstr "Nejste přihlášeni. Přihlaste se prosím."
 
@@ -13221,6 +13236,9 @@ msgstr "Není v této verzi"
 
 msgid "Not on your machine. Agents call their providers directly and bill you there. In cloud workspaces, your keys never enter the sandbox. {companyName} adds your sign-in to outgoing requests."
 msgstr "Na vašem počítači ne. Agenti volají své poskytovatele přímo a ti vám účtují u sebe. V cloudových pracovních prostorech se vaše klíče nikdy nedostanou do sandboxu. {companyName} přidá vaše přihlášení k odchozím požadavkům."
+
+msgid "Not reachable"
+msgstr "Nedostupné"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Zatím nepřicházejí žádné události: Microsoft Graph odmítl odběry oznámení. Zkontrolujte souhlas administrátora a schválení chráněného API, pak se připojte znovu."
@@ -16086,6 +16104,9 @@ msgstr "odebrat agenta"
 
 msgid "remove the PR link"
 msgstr "odebrat propojení s PR"
+
+msgid "Remove this address?"
+msgstr "Odebrat tuto adresu?"
 
 msgid "Remove trigger"
 msgstr "Odebrat spouštěč"
@@ -21391,6 +21412,9 @@ msgstr "Používejte Paradev na telefonu s Pro."
 
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Používejte tarify agentů a API klíče, které už máte. Volání modelů jdou přímo k vašemu poskytovateli."
+
+msgid "Use the computer's full name, which ends in .ts.net."
+msgstr "Použijte celý název počítače, který končí na .ts.net."
 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Pro spouštění paralelních kódovacích agentů použijte desktopovou aplikaci."

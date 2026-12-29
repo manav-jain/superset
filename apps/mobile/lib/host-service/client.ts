@@ -8,6 +8,7 @@ import superjson from "superjson";
 import { getJwt } from "../auth/client";
 import { transportRetryLink } from "../errors";
 import { getRelayUrl } from "../host/client";
+import { directBaseUrl } from "../host/direct-routes";
 import { getSandboxAccess, sandboxToken } from "../sandbox-access";
 
 export type HostServiceClient = TRPCClient<AppRouter>;
@@ -29,8 +30,8 @@ export type HostProjectRow = RouterOutputs["project"]["list"][number];
 const clientCache = new Map<string, HostServiceClient>();
 
 /**
- * Where host-service answers for a host. A machine is reached through the
- * relay by routing key; a cloud workspace's sandbox is its own host — keyed
+ * Where host-service answers for a host. A machine is reached by routing key,
+ * over Tailscale when it answers there and through the relay otherwise; a cloud workspace's sandbox is its own host — keyed
  * by the workspace's id — and is reached directly at the address the cloud
  * brokered for it, so anything addressing hosts by id works for both.
  */
@@ -40,7 +41,8 @@ export function hostServiceUrl(
 ): string {
 	const sandbox = getSandboxAccess(machineId);
 	if (sandbox) return sandbox.url;
-	return `${getRelayUrl()}/hosts/${buildHostRoutingKey(organizationId, machineId)}`;
+	const base = directBaseUrl(machineId) ?? getRelayUrl();
+	return `${base}/hosts/${buildHostRoutingKey(organizationId, machineId)}`;
 }
 
 export function getHostServiceClientByUrl(hostUrl: string): HostServiceClient {
