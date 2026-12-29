@@ -6112,6 +6112,9 @@ msgstr "Không thể chuyển agent con sang chạy nền"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "Không thể tự động đặt tên cho \"{name}\""
 
+msgid "Couldn't open as chat"
+msgstr "Không thể mở dưới dạng cuộc trò chuyện"
+
 msgid "Couldn't open the screenshot"
 msgstr "Không thể mở ảnh chụp màn hình"
 
@@ -13711,6 +13714,9 @@ msgstr "Vẫn mở"
 msgid "Open App Store"
 msgstr "Mở App Store"
 
+msgid "Open as chat"
+msgstr "Mở dưới dạng cuộc trò chuyện"
+
 msgid "Open as comment pane"
 msgstr "Mở dạng khung bình luận"
 
@@ -14108,6 +14114,9 @@ msgstr "Đang mở {appName}…"
 
 msgid "Opening {what}"
 msgstr "Đang mở {what}"
+
+msgid "Opening as chat…"
+msgstr "Đang mở dưới dạng cuộc trò chuyện…"
 
 msgid "Opening files"
 msgstr "Mở tệp"

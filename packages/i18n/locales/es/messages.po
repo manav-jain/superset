@@ -6112,6 +6112,9 @@ msgstr "No se pudo mover el subagente a segundo plano"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "No se pudo nombrar «{name}» automáticamente"
 
+msgid "Couldn't open as chat"
+msgstr "No se pudo abrir como chat"
+
 msgid "Couldn't open the screenshot"
 msgstr "No se pudo abrir la captura de pantalla"
 
@@ -13711,6 +13714,9 @@ msgstr "Abrir igualmente"
 msgid "Open App Store"
 msgstr "Abrir App Store"
 
+msgid "Open as chat"
+msgstr "Abrir como chat"
+
 msgid "Open as comment pane"
 msgstr "Abrir como panel de comentarios"
 
@@ -14108,6 +14114,9 @@ msgstr "Abriendo {appName}…"
 
 msgid "Opening {what}"
 msgstr "Abriendo {what}"
+
+msgid "Opening as chat…"
+msgstr "Abriendo como chat…"
 
 msgid "Opening files"
 msgstr "Abrir archivos"

@@ -6112,6 +6112,9 @@ msgstr "无法将子智能体移到后台"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "无法自动命名“{name}”"
 
+msgid "Couldn't open as chat"
+msgstr "无法以聊天方式打开"
+
 msgid "Couldn't open the screenshot"
 msgstr "无法打开截图"
 
@@ -13711,6 +13714,9 @@ msgstr "仍然打开"
 msgid "Open App Store"
 msgstr "打开 App Store"
 
+msgid "Open as chat"
+msgstr "以聊天方式打开"
+
 msgid "Open as comment pane"
 msgstr "作为评论面板打开"
 
@@ -14108,6 +14114,9 @@ msgstr "正在打开 {appName}…"
 
 msgid "Opening {what}"
 msgstr "正在打开 {what}"
+
+msgid "Opening as chat…"
+msgstr "正在以聊天方式打开…"
 
 msgid "Opening files"
 msgstr "打开文件"

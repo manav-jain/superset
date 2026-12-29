@@ -6112,6 +6112,9 @@ msgstr "Alt ajan arka plana taşınamadı"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "\"{name}\" otomatik olarak adlandırılamadı"
 
+msgid "Couldn't open as chat"
+msgstr "Sohbet olarak açılamadı"
+
 msgid "Couldn't open the screenshot"
 msgstr "Ekran görüntüsü açılamadı"
 
@@ -13711,6 +13714,9 @@ msgstr "Yine de aç"
 msgid "Open App Store"
 msgstr "App Store’u aç"
 
+msgid "Open as chat"
+msgstr "Sohbet olarak aç"
+
 msgid "Open as comment pane"
 msgstr "Yorum bölmesi olarak aç"
 
@@ -14108,6 +14114,9 @@ msgstr "{appName} açılıyor…"
 
 msgid "Opening {what}"
 msgstr "{what} açılıyor"
+
+msgid "Opening as chat…"
+msgstr "Sohbet olarak açılıyor…"
 
 msgid "Opening files"
 msgstr "Dosyaları açma"
