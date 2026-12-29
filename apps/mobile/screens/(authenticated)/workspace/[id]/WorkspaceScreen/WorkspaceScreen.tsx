@@ -13,6 +13,7 @@ import { hostReadsAttachmentParts } from "@superset/shared/host-version";
 import { TitlePress } from "@superset/title-press";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
+import { randomUUID } from "expo-crypto";
 import {
 	Stack,
 	useFocusEffect,
@@ -68,6 +69,7 @@ import {
 	anchorOf,
 	ToolbarAnchor,
 } from "@/screens/(authenticated)/components/ToolbarAnchor";
+import { useAcpChatEnabled } from "@/screens/(authenticated)/hooks/useAcpChatEnabled";
 import { useAgentIconUris } from "@/screens/(authenticated)/hooks/useAgentIconUris";
 import { useCreateTerminalWorkspace } from "@/screens/(authenticated)/hooks/useCreateTerminalWorkspace";
 import { useSlashCommands } from "@/screens/(authenticated)/hooks/useSlashCommands";
@@ -101,7 +103,12 @@ import { usePullRequestDiffstat } from "../hooks/usePullRequestDiffstat";
 import { usePullRequestIconUri } from "../hooks/usePullRequestIconUri";
 import { useWorkspaceHeaderActions } from "../hooks/useWorkspaceHeaderActions";
 import { useWorkspacePullRequests } from "../hooks/useWorkspacePullRequest";
+import { openDesktopChatTab } from "../new-session/utils/openDesktopChatTab";
 import { useActiveChat } from "../stores/activeChatStore";
+import {
+	canForkTerminalIntoChat,
+	forkTerminalIntoChat,
+} from "../utils/forkTerminalIntoChat";
 import { keyboardOverlap } from "../utils/keyboardOverlap";
 import { orderTerminalRows } from "../utils/orderTerminalRows";
 import { PULL_REQUEST_SYMBOL, pullRequestStatus } from "../utils/pullRequest";
@@ -528,6 +535,7 @@ export function WorkspaceScreen() {
 	// the bridge can read a Metro asset reference.
 	const agentIds = useMemo(() => rows.map((row) => row.agentId), [rows]);
 	const agentIconUris = useAgentIconUris(agentIds);
+	const chatEnabled = useAcpChatEnabled();
 	const sessionTabs = useMemo<ComposerSessionTab[]>(
 		() =>
 			rows.map((row) => ({
@@ -536,8 +544,9 @@ export function WorkspaceScreen() {
 				iconUri: row.agentId ? agentIconUris[row.agentId] : undefined,
 				selected: row.terminalId === activeTerminalId,
 				attention: row.attention ?? undefined,
+				canOpenAsChat: chatEnabled && canForkTerminalIntoChat(row),
 			})),
-		[rows, activeTerminalId, agentIconUris],
+		[rows, activeTerminalId, agentIconUris, chatEnabled],
 	);
 
 	const invalidateTerminals = useCallback(() => {
@@ -743,6 +752,48 @@ export function WorkspaceScreen() {
 			posthog.capture("session_id_copied", { workspace_id: id ?? null });
 		},
 		[handleCopied, id],
+	);
+
+	// Press and hold a tab → Open as chat. The terminal keeps running: the chat
+	// is a fork of its agent's conversation, not a move.
+	const openTerminalAsChat = useCallback(
+		(terminalId: string) => {
+			const row = rows.find((candidate) => candidate.terminalId === terminalId);
+			if (!hostUrl || !id || !row?.agentId || !row.agentSessionId) return;
+			setNotice((prev) => ({
+				text: t({ message: "Opening as chat…" }),
+				seq: (prev?.seq ?? 0) + 1,
+			}));
+			void forkTerminalIntoChat({
+				transport: getChatTransport(hostUrl),
+				workspaceId: id,
+				agentId: row.agentId,
+				agentSessionId: row.agentSessionId,
+				newId: randomUUID,
+			})
+				.then((sessionId) => {
+					if (!sessionId) {
+						Alert.alert(
+							t({ message: "This agent can't branch a conversation" }),
+						);
+						return;
+					}
+					openDesktopChatTab(getHostServiceClientByUrl(hostUrl), id, sessionId);
+					openSession(sessionId);
+					posthog.capture("terminal_opened_as_chat", {
+						workspace_id: id,
+						agent: row.agentId,
+					});
+				})
+				.catch((cause: unknown) =>
+					Alert.alert(
+						t({ message: "Couldn't open as chat" }),
+						errorCopy(cause),
+					),
+				)
+				.finally(hideNotice);
+		},
+		[rows, hostUrl, id, openSession, hideNotice, t],
 	);
 
 	useEffect(() => {
@@ -1316,6 +1367,7 @@ export function WorkspaceScreen() {
 					onSessionTabClose={confirmCloseTerminal}
 					onSessionTabRename={promptRenameTerminal}
 					onSessionTabCopyId={copyTerminalId}
+					onSessionTabOpenAsChat={openTerminalAsChat}
 					onNewSessionPress={openAddMenu}
 					onAllSessionsPress={openSessions}
 					quickKeysAction={activeIsChat ? undefined : pullRequestAction}

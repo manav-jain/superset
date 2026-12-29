@@ -6112,6 +6112,9 @@ msgstr "無法將子代理程式移到背景"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "無法自動命名「{name}」"
 
+msgid "Couldn't open as chat"
+msgstr "無法以聊天方式開啟"
+
 msgid "Couldn't open the screenshot"
 msgstr "無法開啟螢幕擷取畫面"
 
@@ -13711,6 +13714,9 @@ msgstr "仍然開啟"
 msgid "Open App Store"
 msgstr "開啟 App Store"
 
+msgid "Open as chat"
+msgstr "以聊天方式開啟"
+
 msgid "Open as comment pane"
 msgstr "作為評論面板開啟"
 
@@ -14108,6 +14114,9 @@ msgstr "正在開啟 {appName}…"
 
 msgid "Opening {what}"
 msgstr "正在開啟 {what}"
+
+msgid "Opening as chat…"
+msgstr "正在以聊天方式開啟…"
 
 msgid "Opening files"
 msgstr "開啟檔案"

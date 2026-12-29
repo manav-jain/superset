@@ -6112,6 +6112,9 @@ msgstr "Impossible de passer le sous-agent en arrière-plan"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "Impossible de nommer « {name} » automatiquement"
 
+msgid "Couldn't open as chat"
+msgstr "Impossible d’ouvrir en discussion"
+
 msgid "Couldn't open the screenshot"
 msgstr "Impossible d'ouvrir la capture d'écran"
 
@@ -13711,6 +13714,9 @@ msgstr "Ouvrir quand même"
 msgid "Open App Store"
 msgstr "Ouvrir l’App Store"
 
+msgid "Open as chat"
+msgstr "Ouvrir en discussion"
+
 msgid "Open as comment pane"
 msgstr "Ouvrir comme panneau de commentaires"
 
@@ -14108,6 +14114,9 @@ msgstr "Ouverture de {appName}…"
 
 msgid "Opening {what}"
 msgstr "Ouverture de {what}"
+
+msgid "Opening as chat…"
+msgstr "Ouverture en discussion…"
 
 msgid "Opening files"
 msgstr "Ouverture des fichiers"

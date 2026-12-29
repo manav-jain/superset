@@ -6112,6 +6112,9 @@ msgstr "서브 에이전트를 백그라운드로 옮기지 못했습니다"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "\"{name}\"의 이름을 자동으로 지정하지 못했습니다"
 
+msgid "Couldn't open as chat"
+msgstr "채팅으로 열 수 없습니다"
+
 msgid "Couldn't open the screenshot"
 msgstr "스크린샷을 열 수 없습니다"
 
@@ -13711,6 +13714,9 @@ msgstr "그래도 열기"
 msgid "Open App Store"
 msgstr "App Store 열기"
 
+msgid "Open as chat"
+msgstr "채팅으로 열기"
+
 msgid "Open as comment pane"
 msgstr "코멘트 패널으로 열기"
 
@@ -14108,6 +14114,9 @@ msgstr "{appName}을(를) 여는 중…"
 
 msgid "Opening {what}"
 msgstr "{what} 여는 중"
+
+msgid "Opening as chat…"
+msgstr "채팅으로 여는 중…"
 
 msgid "Opening files"
 msgstr "파일 열기"

@@ -6112,6 +6112,9 @@ msgstr "サブエージェントをバックグラウンドに移動できませ
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "「{name}」に自動で名前を付けられませんでした"
 
+msgid "Couldn't open as chat"
+msgstr "チャットとして開けませんでした"
+
 msgid "Couldn't open the screenshot"
 msgstr "スクリーンショットを開けませんでした"
 
@@ -13711,6 +13714,9 @@ msgstr "それでも開く"
 msgid "Open App Store"
 msgstr "App Store を開く"
 
+msgid "Open as chat"
+msgstr "チャットとして開く"
+
 msgid "Open as comment pane"
 msgstr "コメントペインとして開く"
 
@@ -14108,6 +14114,9 @@ msgstr "{appName} を開いています…"
 
 msgid "Opening {what}"
 msgstr "{what} を開いています"
+
+msgid "Opening as chat…"
+msgstr "チャットとして開いています…"
 
 msgid "Opening files"
 msgstr "ファイルを開く"
