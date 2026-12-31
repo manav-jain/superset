@@ -1,5 +1,8 @@
-import { ScrollView } from "react-native";
+import { Trans } from "@lingui/react/macro";
+import { Plus } from "lucide-react-native";
+import { Pressable, ScrollView } from "react-native";
 import { Icon } from "@/components/ui/icon";
+import { Text } from "@/components/ui/text";
 import type { WorkspaceScope } from "@/screens/(authenticated)/(home)/home/stores/workspacesFilterStore";
 import { CloudIcon } from "@/screens/(authenticated)/components/CloudIcon";
 import { HostStatusDot } from "@/screens/(authenticated)/components/HostStatusDot";
@@ -13,6 +16,8 @@ interface ScopeBarProps {
 	sortLabel: string | null;
 	onPressScope: () => void;
 	onPressSort: () => void;
+	/** Set when no project header carries a "+" to start a session from. */
+	onNewSession?: () => void;
 }
 
 /**
@@ -33,6 +38,7 @@ export function ScopeBar({
 	sortLabel,
 	onPressScope,
 	onPressSort,
+	onNewSession,
 }: ScopeBarProps) {
 	const cloud = scope === "cloud";
 	return (
@@ -61,6 +67,18 @@ export function ScopeBar({
 			) : null}
 			{cloud ? <CloudFilterChips /> : null}
 			{sortLabel ? <Chip label={sortLabel} onPress={onPressSort} /> : null}
+			{onNewSession ? (
+				<Pressable
+					onPress={onNewSession}
+					ph-label="scope-new-session"
+					className="bg-secondary/60 flex-row items-center gap-1 rounded-full py-1.5 pl-2.5 pr-3 active:opacity-60"
+				>
+					<Icon as={Plus} className="text-muted-foreground size-3.5" />
+					<Text className="text-foreground text-xs">
+						<Trans>New session</Trans>
+					</Text>
+				</Pressable>
+			) : null}
 		</ScrollView>
 	);
 }

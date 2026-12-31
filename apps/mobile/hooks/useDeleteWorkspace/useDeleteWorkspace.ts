@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { collectWorkers } from "@superset/shared/workspace-workers";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { Alert } from "react-native";
@@ -102,18 +103,29 @@ export function useDeleteWorkspace() {
 
 			const sharesProjectCheckout = ["local", "main"].includes(target.type);
 			const workspaceName = target.name;
+			const workers = collectWorkers(
+				queryClient.getQueryData<HostWorkspaceRow[]>(listKey) ?? [],
+				target.id,
+			);
+			const removedIds = new Set([target.id, ...workers.map(({ id }) => id)]);
+			const consequence = sharesProjectCheckout
+				? t({
+						message:
+							"This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are.",
+					})
+				: t({
+						message: `Delete "${target.name}"? This removes its worktree from the host.`,
+					});
+			const workerNames = workers
+				.map((worker) => worker.name || worker.branch)
+				.join(", ");
 			Alert.alert(
 				sharesProjectCheckout
 					? t({ message: `Delete workspace "${workspaceName}"?` })
 					: t({ message: "Delete workspace" }),
-				sharesProjectCheckout
-					? t({
-							message:
-								"This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are.",
-						})
-					: t({
-							message: `Delete "${target.name}"? This removes its worktree from the host.`,
-						}),
+				workers.length > 0
+					? `${consequence}\n\n${t({ message: "Workers deleted too:" })} ${workerNames}`
+					: consequence,
 				[
 					{
 						style: "cancel",
@@ -125,7 +137,7 @@ export function useDeleteWorkspace() {
 							// milliseconds and every later refetch agrees; a failure
 							// un-archives and the invalidate above brings it back.
 							queryClient.setQueryData<HostWorkspaceRow[]>(listKey, (rows) =>
-								rows?.filter((row) => row.id !== target.id),
+								rows?.filter((row) => !removedIds.has(row.id)),
 							);
 							onConfirmed?.();
 							void destroy(false);

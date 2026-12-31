@@ -6106,6 +6106,9 @@ msgstr "Не вдалося перевести субагента у фонов�
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "Не вдалося автоматично назвати «{name}»"
 
+msgid "Couldn't open as chat"
+msgstr "Не вдалося відкрити як чат"
+
 msgid "Couldn't open the screenshot"
 msgstr "Не вдалося відкрити знімок екрана"
 
@@ -13705,6 +13708,9 @@ msgstr "Усе одно відкрити"
 msgid "Open App Store"
 msgstr "Відкрити App Store"
 
+msgid "Open as chat"
+msgstr "Відкрити як чат"
+
 msgid "Open as comment pane"
 msgstr "Відкрити як панель коментарів"
 
@@ -14102,6 +14108,9 @@ msgstr "Відкриття {appName}…"
 
 msgid "Opening {what}"
 msgstr "Відкриття {what}"
+
+msgid "Opening as chat…"
+msgstr "Відкриття як чату…"
 
 msgid "Opening files"
 msgstr "Відкриття файлів"

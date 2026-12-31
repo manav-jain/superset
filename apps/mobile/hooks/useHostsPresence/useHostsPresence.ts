@@ -4,6 +4,7 @@ import {
 } from "@superset/shared/host-routing";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
+import { useSession } from "@/lib/auth/client";
 import {
 	getHostAuthToken,
 	getRelayUrl,
@@ -32,6 +33,8 @@ export interface HostPresence {
 // Covers the token as well as the request: with the API black-holed the
 // token fetch never settles, and an unsettled query stays "pending" forever.
 const PRESENCE_DEADLINE_MS = 8_000;
+// Shorter, so a relay that hangs cannot discard what Tailscale answered.
+const RELAY_DEADLINE_MS = 7_000;
 
 interface PresenceResponse {
 	hosts: Record<string, HostPresence>;
@@ -80,18 +83,23 @@ export function useHostsPresence(targets: HostPresenceTarget[]): {
 		},
 	});
 	const relayUrl = primedRelayUrl ?? readRelayUrl();
+	const { data: session } = useSession();
+	const relayAllowed = !!session?.session.plan;
 
 	const enabled = routingKeys.length > 0 && relayUrl !== undefined;
 
 	const presenceKey = `${relayUrl}|${routingKeys.join(",")}`;
 	const { data, failureCount, dataUpdatedAt } = useQuery({
-		queryKey: ["hosts-presence", relayUrl, routingKeys.join(",")],
+		queryKey: ["hosts-presence", relayUrl, relayAllowed, routingKeys.join(",")],
 		enabled,
 		refetchInterval: 30_000,
 		refetchOnWindowFocus: true,
 		queryFn: ({ signal }): Promise<Map<string, HostPresence>> =>
 			withDeadline(
-				(requestSignal) => loadPresence(relayUrl, routingKeys, requestSignal),
+				(requestSignal) =>
+					relayAllowed
+						? loadPresence(relayUrl, routingKeys, requestSignal)
+						: loadDirectPresence(),
 				PRESENCE_DEADLINE_MS,
 				signal,
 			),
@@ -126,6 +134,16 @@ function readRelayUrl(): string | undefined {
 	}
 }
 
+async function loadDirectPresence(): Promise<Map<string, HostPresence>> {
+	const direct = await refreshDirectRoutes();
+	return new Map(
+		[...direct].map((machineId) => [
+			machineId,
+			{ online: true, lastSeenAt: null },
+		]),
+	);
+}
+
 /** Asks Tailscale and the relay together; a computer on either is online. */
 async function loadPresence(
 	relayUrl: string | undefined,
@@ -134,9 +152,11 @@ async function loadPresence(
 ): Promise<Map<string, HostPresence>> {
 	const [direct, relayed] = await Promise.all([
 		refreshDirectRoutes(),
-		loadRelayPresence(relayUrl, routingKeys, signal).catch(
-			(error: unknown) => ({ error }),
-		),
+		withDeadline(
+			(relaySignal) => loadRelayPresence(relayUrl, routingKeys, relaySignal),
+			RELAY_DEADLINE_MS,
+			signal,
+		).catch((error: unknown) => ({ error })),
 	]);
 	if (!(relayed instanceof Map) && direct.size === 0) throw relayed.error;
 	const presence =

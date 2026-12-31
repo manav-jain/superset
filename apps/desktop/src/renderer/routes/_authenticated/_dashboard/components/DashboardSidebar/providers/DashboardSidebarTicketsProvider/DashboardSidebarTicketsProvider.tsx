@@ -1,13 +1,13 @@
+import {
+	pickSidebarTicket,
+	type SidebarTicket,
+} from "@superset/shared/workspace-ticket";
 import { useQuery } from "@tanstack/react-query";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useVisibleSidebarWorkspaceIds } from "renderer/routes/_authenticated/hooks/useVisibleSidebarWorkspaceIds";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import {
-	pickSidebarTicket,
-	type SidebarTicket,
-} from "./utils/pickSidebarTicket";
 
 const TICKETS_REFETCH_INTERVAL_MS = 60_000;
 

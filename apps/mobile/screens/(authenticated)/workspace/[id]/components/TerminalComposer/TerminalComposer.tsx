@@ -74,6 +74,8 @@ interface TerminalComposerProps {
 	onSessionTabRename: (terminalId: string) => void;
 	/** Copy id was chosen from the press-and-hold menu. */
 	onSessionTabCopyId: (terminalId: string) => void;
+	/** Open as chat was chosen from the press-and-hold menu. */
+	onSessionTabOpenAsChat: (terminalId: string) => void;
 	onNewSessionPress: () => void;
 	onAllSessionsPress: () => void;
 	/**
@@ -130,6 +132,7 @@ export const TerminalComposer = forwardRef<
 		onSessionTabClose,
 		onSessionTabRename,
 		onSessionTabCopyId,
+		onSessionTabOpenAsChat,
 		onNewSessionPress,
 		onAllSessionsPress,
 		quickKeysAction,
@@ -283,6 +286,9 @@ export const TerminalComposer = forwardRef<
 					copyId: t({
 						message: "Copy session ID",
 					}),
+					openAsChat: t({
+						message: "Open as chat",
+					}),
 					close: t({
 						message: "Close session",
 					}),
@@ -300,6 +306,7 @@ export const TerminalComposer = forwardRef<
 				onSessionTabClose={onSessionTabClose}
 				onSessionTabRename={onSessionTabRename}
 				onSessionTabCopyId={onSessionTabCopyId}
+				onSessionTabOpenAsChat={onSessionTabOpenAsChat}
 				onNewSessionPress={onNewSessionPress}
 				onAllSessionsPress={onAllSessionsPress}
 				quickKeysAction={quickKeysAction}

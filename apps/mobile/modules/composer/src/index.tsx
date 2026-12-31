@@ -44,6 +44,7 @@ interface NativeComposerViewProps {
 	onSessionTabClose?: (event: { nativeEvent: { id: string } }) => void;
 	onSessionTabRename?: (event: { nativeEvent: { id: string } }) => void;
 	onSessionTabCopyId?: (event: { nativeEvent: { id: string } }) => void;
+	onSessionTabOpenAsChat?: (event: { nativeEvent: { id: string } }) => void;
 	onNewSessionPress?: () => void;
 	onAllSessionsPress?: () => void;
 	onQuickKeysActionPress?: () => void;
@@ -185,6 +186,8 @@ export interface ComposerSessionTab {
 	selected?: boolean;
 	/** Desktop's StatusIndicator states; omit for a session with nothing to say. */
 	attention?: "permission" | "working" | "failed" | "review";
+	/** Offers "Open as chat" in the press-and-hold menu. */
+	canOpenAsChat?: boolean;
 }
 
 /**
@@ -230,6 +233,8 @@ export interface ComposerSessionTabLabels {
 	rename: string;
 	/** Context menu: copies the session's id to the pasteboard. */
 	copyId: string;
+	/** Context menu: continues the terminal's agent session in a chat. */
+	openAsChat: string;
 	/** Context menu, destructive, and the close disc's accessibility label. */
 	close: string;
 	newSession: string;
@@ -408,6 +413,8 @@ interface ComposerBaseProps {
 	 * matches every other copy on the screen.
 	 */
 	onSessionTabCopyId?: (id: string) => void;
+	/** "Open as chat" was chosen from the press-and-hold menu. */
+	onSessionTabOpenAsChat?: (id: string) => void;
 	onNewSessionPress?: () => void;
 	onAllSessionsPress?: () => void;
 	/**
@@ -500,6 +507,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(
 			onSessionTabClose,
 			onSessionTabRename,
 			onSessionTabCopyId,
+			onSessionTabOpenAsChat,
 			onNewSessionPress,
 			onAllSessionsPress,
 			onQuickKeysActionPress,
@@ -566,6 +574,9 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(
 				}
 				onSessionTabCopyId={(event) =>
 					onSessionTabCopyId?.(event.nativeEvent.id)
+				}
+				onSessionTabOpenAsChat={(event) =>
+					onSessionTabOpenAsChat?.(event.nativeEvent.id)
 				}
 				onNewSessionPress={onNewSessionPress}
 				onAllSessionsPress={onAllSessionsPress}

@@ -6112,6 +6112,9 @@ msgstr "Subagenta se nepodařilo přesunout na pozadí"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "Nepodařilo se automaticky pojmenovat „{name}“"
 
+msgid "Couldn't open as chat"
+msgstr "Nepodařilo se otevřít jako chat"
+
 msgid "Couldn't open the screenshot"
 msgstr "Snímek obrazovky se nepodařilo otevřít"
 
@@ -13711,6 +13714,9 @@ msgstr "Přesto otevřít"
 msgid "Open App Store"
 msgstr "Otevřít App Store"
 
+msgid "Open as chat"
+msgstr "Otevřít jako chat"
+
 msgid "Open as comment pane"
 msgstr "Otevřít jako panel komentářů"
 
@@ -14108,6 +14114,9 @@ msgstr "Otevírá se {appName}…"
 
 msgid "Opening {what}"
 msgstr "Otevírám {what}"
+
+msgid "Opening as chat…"
+msgstr "Otevírání jako chatu…"
 
 msgid "Opening files"
 msgstr "Otevírání souborů"
