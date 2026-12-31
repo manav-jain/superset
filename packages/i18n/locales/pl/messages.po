@@ -6112,6 +6112,9 @@ msgstr "Nie udało się przenieść subagenta w tło"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "Nie udało się automatycznie nazwać „{name}”"
 
+msgid "Couldn't open as chat"
+msgstr "Nie udało się otworzyć jako czat"
+
 msgid "Couldn't open the screenshot"
 msgstr "Nie udało się otworzyć zrzutu ekranu"
 
@@ -13711,6 +13714,9 @@ msgstr "Otwórz mimo to"
 msgid "Open App Store"
 msgstr "Otwórz App Store"
 
+msgid "Open as chat"
+msgstr "Otwórz jako czat"
+
 msgid "Open as comment pane"
 msgstr "Otwórz jako panel komentarzy"
 
@@ -14108,6 +14114,9 @@ msgstr "Otwieranie {appName}…"
 
 msgid "Opening {what}"
 msgstr "Otwieram {what}"
+
+msgid "Opening as chat…"
+msgstr "Otwieranie jako czat…"
 
 msgid "Opening files"
 msgstr "Otwieranie plików"

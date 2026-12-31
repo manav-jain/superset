@@ -66,6 +66,8 @@ export interface TerminalRowData {
 	agentId: string | null;
 	/** Specific agent definition (a custom config id, or the preset id). */
 	definitionId: string | null;
+	/** The agent's own session id while it still runs in this terminal; null for a chat or shell. */
+	agentSessionId: string | null;
 	attention: TerminalAttention | null;
 }
 
@@ -215,6 +217,10 @@ export function useHostsTerminals(
 					lastEventAt: binding?.lastEventAt ?? null,
 					agentId: binding?.agentId ?? null,
 					definitionId: binding?.definitionId ?? binding?.agentId ?? null,
+					agentSessionId:
+						binding && !binding.endedAt
+							? (binding.agentSessionId ?? null)
+							: null,
 					attention,
 				};
 				const group = terminalsByWorkspace.get(session.workspaceId);
@@ -251,6 +257,7 @@ export function useHostsTerminals(
 					lastEventAt: chat.updatedAt,
 					agentId,
 					definitionId: agentId,
+					agentSessionId: null,
 					attention,
 				};
 				const group = terminalsByWorkspace.get(chat.workspaceId);

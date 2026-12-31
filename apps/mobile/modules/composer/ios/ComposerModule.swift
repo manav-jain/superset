@@ -53,6 +53,7 @@ public final class ComposerModule: Module {
         "onSessionTabClose",
         "onSessionTabRename",
         "onSessionTabCopyId",
+        "onSessionTabOpenAsChat",
         "onQuickKeysActionPress",
         "onNewSessionPress",
         "onAllSessionsPress",
@@ -267,6 +268,7 @@ final class ComposerAnchorView: ExpoView {
   private let onSessionTabClose = EventDispatcher()
   private let onSessionTabRename = EventDispatcher()
   private let onSessionTabCopyId = EventDispatcher()
+  private let onSessionTabOpenAsChat = EventDispatcher()
   private let onQuickKeysActionPress = EventDispatcher()
   private let onNewSessionPress = EventDispatcher()
   private let onAllSessionsPress = EventDispatcher()
@@ -307,6 +309,9 @@ final class ComposerAnchorView: ExpoView {
     }
     overlay.model.onSessionTabCopyId = { [weak self] id in
       self?.onSessionTabCopyId(["id": id])
+    }
+    overlay.model.onSessionTabOpenAsChat = { [weak self] id in
+      self?.onSessionTabOpenAsChat(["id": id])
     }
     overlay.model.onQuickKeysActionPress = { [weak self] in
       self?.onQuickKeysActionPress([:])

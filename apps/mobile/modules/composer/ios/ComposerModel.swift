@@ -142,6 +142,7 @@ final class ComposerModel {
   @ObservationIgnored var onSessionTabClose: ((String) -> Void)?
   @ObservationIgnored var onSessionTabRename: ((String) -> Void)?
   @ObservationIgnored var onSessionTabCopyId: ((String) -> Void)?
+  @ObservationIgnored var onSessionTabOpenAsChat: ((String) -> Void)?
   @ObservationIgnored var onNewSessionPress: (() -> Void)?
   @ObservationIgnored var onAllSessionsPress: (() -> Void)?
   /// The control beside the quick keys was pressed. Where it goes is React

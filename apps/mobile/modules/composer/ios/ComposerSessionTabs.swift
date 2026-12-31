@@ -19,6 +19,7 @@ struct ComposerSessionTabs: View {
   let onClose: (String) -> Void
   let onRename: (String) -> Void
   let onCopyId: (String) -> Void
+  let onOpenAsChat: (String) -> Void
   let onNewSession: () -> Void
   let onAllSessions: () -> Void
 
@@ -44,7 +45,8 @@ struct ComposerSessionTabs: View {
                 onSelect: { onSelect(tab.id) },
                 onClose: { onClose(tab.id) },
                 onRename: { onRename(tab.id) },
-                onCopyId: { onCopyId(tab.id) }
+                onCopyId: { onCopyId(tab.id) },
+                onOpenAsChat: { onOpenAsChat(tab.id) }
               )
               .id(tab.id)
             }
@@ -137,6 +139,7 @@ private struct ComposerSessionTabPill: View {
   let onClose: () -> Void
   let onRename: () -> Void
   let onCopyId: () -> Void
+  let onOpenAsChat: () -> Void
 
   private var shape: RoundedRectangle {
     RoundedRectangle(cornerRadius: ComposerMetrics.sessionTabRadius, style: .continuous)
@@ -260,6 +263,11 @@ private struct ComposerSessionTabPill: View {
       }
       Button(action: onCopyId) {
         Label(labels.copyId, systemImage: "doc.on.doc")
+      }
+      if tab.canOpenAsChat {
+        Button(action: onOpenAsChat) {
+          Label(labels.openAsChat, systemImage: "bubble.left.and.text.bubble.right")
+        }
       }
       Button(role: .destructive, action: onClose) {
         Label(labels.close, systemImage: "xmark")

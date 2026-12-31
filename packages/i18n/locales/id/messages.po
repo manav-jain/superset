@@ -6112,6 +6112,9 @@ msgstr "Tidak dapat memindahkan subagen ke latar belakang"
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "Tidak dapat menamai \"{name}\" secara otomatis"
 
+msgid "Couldn't open as chat"
+msgstr "Tidak dapat membuka sebagai obrolan"
+
 msgid "Couldn't open the screenshot"
 msgstr "Tidak dapat membuka tangkapan layar"
 
@@ -13711,6 +13714,9 @@ msgstr "Tetap Buka"
 msgid "Open App Store"
 msgstr "Buka App Store"
 
+msgid "Open as chat"
+msgstr "Buka sebagai obrolan"
+
 msgid "Open as comment pane"
 msgstr "Buka sebagai panel komentar"
 
@@ -14108,6 +14114,9 @@ msgstr "Membuka {appName}…"
 
 msgid "Opening {what}"
 msgstr "Membuka {what}"
+
+msgid "Opening as chat…"
+msgstr "Membuka sebagai obrolan…"
 
 msgid "Opening files"
 msgstr "Membuka file"

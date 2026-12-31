@@ -23,6 +23,10 @@ struct ComposerSessionTab: Record, Identifiable, Equatable {
   /// composer's, the same split every other field here uses.
   @Field var attention: String? = nil
 
+  /// Whether the press-and-hold menu offers "Open as chat". React Native
+  /// decides it: only it knows the agent and whether its session can fork.
+  @Field var canOpenAsChat: Bool = false
+
   /// The initial the mark falls back to when the session has no brand — a
   /// plain shell. Mirrors `ComposerMenuOption.initial`.
   var initial: String {
@@ -32,6 +36,7 @@ struct ComposerSessionTab: Record, Identifiable, Equatable {
   static func == (lhs: ComposerSessionTab, rhs: ComposerSessionTab) -> Bool {
     lhs.id == rhs.id && lhs.label == rhs.label && lhs.iconUri == rhs.iconUri
       && lhs.selected == rhs.selected && lhs.attention == rhs.attention
+      && lhs.canOpenAsChat == rhs.canOpenAsChat
   }
 }
 
@@ -47,6 +52,8 @@ struct ComposerSessionTabLabels: Record, Equatable {
   @Field var rename: String = ""
   /// Menu item: puts the session's terminal id on the pasteboard.
   @Field var copyId: String = ""
+  /// Menu item: continues the terminal's agent session in a chat.
+  @Field var openAsChat: String = ""
   /// Menu item, destructive. React Native still confirms before killing.
   @Field var close: String = ""
   /// Accessibility label for the trailing `+`.
@@ -58,7 +65,8 @@ struct ComposerSessionTabLabels: Record, Equatable {
   @Field var scrollToStart: String = ""
 
   static func == (lhs: ComposerSessionTabLabels, rhs: ComposerSessionTabLabels) -> Bool {
-    lhs.rename == rhs.rename && lhs.copyId == rhs.copyId && lhs.close == rhs.close
+    lhs.rename == rhs.rename && lhs.copyId == rhs.copyId
+      && lhs.openAsChat == rhs.openAsChat && lhs.close == rhs.close
       && lhs.newSession == rhs.newSession && lhs.allSessions == rhs.allSessions
       && lhs.scrollToStart == rhs.scrollToStart
   }
