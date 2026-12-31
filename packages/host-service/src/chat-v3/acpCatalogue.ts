@@ -13,6 +13,8 @@ export type AcpHarness = {
 	clientApprovalModes?: boolean;
 	/** Forks a session up to a given message (JetBrains AIR fork point), so a rewind keeps the agent's own history. */
 	forkAtMessage?: boolean;
+	/** The newest ACP version to ask for; absent asks for the newest the client speaks. */
+	maxProtocolVersion?: number;
 	note: string;
 } & AcpTranslator;
 
@@ -29,7 +31,8 @@ export const ACP_HARNESSES: Record<string, AcpHarness> = {
 		upgrade: "npm i -g @anthropic-ai/claude-code@latest",
 		fullAccessModeId: "bypassPermissions",
 		forkAtMessage: true,
-		note: "2.1.226 verified against adapter 0.85.0: session/new returns the same modes and configOptions as 2.1.286.",
+		maxProtocolVersion: 1,
+		note: "2.1.226 verified against adapter 0.85.0: session/new returns the same modes and configOptions as 2.1.286. Adapter 0.99.1 answers v2 with capabilities.session, which the client does not read yet, so it stays on v1.",
 	},
 	"codex-acp": {
 		registryId: "codex-acp",

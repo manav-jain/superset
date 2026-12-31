@@ -231,6 +231,8 @@ export type AcpAdapterOptions = SpawnAcpOptions & {
 	defaultModeId?: string;
 	clientApprovalModes?: boolean;
 	forkAtMessage?: boolean;
+	/** Caps the protocol version asked for, for an agent whose newer version this adapter does not read yet. */
+	maxProtocolVersion?: number;
 	shellPollMs?: number;
 	startupTimeoutMs?: number;
 	requestTimeoutMs?: number;
@@ -959,7 +961,10 @@ export class AcpAdapter implements HarnessAdapter {
 		const initialized = await client.request(
 			"initialize",
 			{
-				protocolVersion: LATEST_PROTOCOL_VERSION,
+				protocolVersion: Math.min(
+					LATEST_PROTOCOL_VERSION,
+					this.options.maxProtocolVersion ?? LATEST_PROTOCOL_VERSION,
+				),
 				// v2 requires `info` and renamed `clientCapabilities` to
 				// `capabilities`, so both names go out and one request serves either
 				// side of the bump.

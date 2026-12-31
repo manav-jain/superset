@@ -1367,6 +1367,26 @@ describe("AcpAdapter", () => {
 		await adapter.dispose();
 	});
 
+	it("asks for no newer version than the harness allows", async () => {
+		const agent = new FakeAcpAgent();
+		const adapter = new AcpAdapter({
+			command: "fake",
+			maxProtocolVersion: 1,
+			createTransport: (_opts, handlers) => agent.transport(handlers),
+			now: () => 1,
+			mintId: () => "x",
+		});
+		void collect(adapter.start({ cwd: "/work" }), []);
+		await flush();
+
+		const initialize = agent.sent.find((f) => f.method === "initialize");
+		expect(
+			(initialize?.params as { protocolVersion?: number })?.protocolVersion,
+		).toBe(1);
+
+		await adapter.dispose();
+	});
+
 	// An agent that only speaks v1 answers 1, and the session has to run on
 	// that rather than on what was asked for.
 	it("runs on the version the agent answers with", async () => {
