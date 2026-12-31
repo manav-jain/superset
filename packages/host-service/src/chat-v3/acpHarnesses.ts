@@ -46,6 +46,9 @@ export function acpHarnessFactory(
 				: {}),
 			...(entry.clientApprovalModes ? { clientApprovalModes: true } : {}),
 			...(entry.forkAtMessage ? { forkAtMessage: true } : {}),
+			...(entry.maxProtocolVersion
+				? { maxProtocolVersion: entry.maxProtocolVersion }
+				: {}),
 			onSpawn: (pid) => agents?.spawned(options.sessionId, pid),
 			launch: async () => {
 				const cli = await resolveAgentCli({
